@@ -24,7 +24,7 @@ from cardtrader_api import CardTraderClient
 
 CONFIG_FILE = "config.json"
 INDEX_FILE = "cards_index.json"
-INDEX_VERSION = 3
+INDEX_VERSION = 4
 
 
 def normalize(name: str) -> str:
@@ -70,6 +70,31 @@ def find_image(bp):
     return best
 
 
+YGOPRODECK_SETS = "https://db.ygoprodeck.com/api/v7/cardsets.php"
+
+
+def load_set_dates():
+    """{codice set (minuscolo): data di uscita TCG 'AAAA-MM-GG'} da YGOPRODeck.
+    Serve a capire quali set sono usciti fino ad Abyss Rising, dove vanno
+    bene tutte le rarità. Se il sito non risponde ritorna {}."""
+    import requests
+    try:
+        resp = requests.get(YGOPRODECK_SETS, timeout=60)
+        resp.raise_for_status()
+        sets = resp.json()
+    except Exception as e:
+        print(f"  ! Date dei set da YGOPRODeck non disponibili: {e}")
+        return {}
+    dates = {}
+    for st in sets:
+        code, date = (st.get("set_code") or "").strip().lower(), st.get("tcg_date")
+        if code and date and (code not in dates or date < dates[code]):
+            dates[code] = date
+    by_name = {(st.get("set_name") or "").strip().lower(): st.get("tcg_date") for st in sets if st.get("tcg_date")}
+    print(f"  -> date di uscita di {len(dates)} set da YGOPRODeck (Abyss Rising: {dates.get('abyr')})")
+    return {"by_code": dates, "by_name": by_name}
+
+
 def cards_fingerprint(config) -> str:
     names = sorted(normalize(c) for c in config["cards"])
     return hashlib.sha1(json.dumps(names).encode()).hexdigest()[:12]
@@ -109,6 +134,7 @@ def main():
     expansions = client.get_expansions(game_id)
     print(f"  -> {len(expansions)} espansioni trovate")
 
+    set_dates = load_set_dates()
     out = {}
     total = 0
     for i, exp in enumerate(expansions, 1):
@@ -140,6 +166,8 @@ def main():
             out[str(exp_id)] = {
                 "name": exp_name,
                 "code": (exp.get("code") or "").lower(),
+                "release": (set_dates.get("by_code", {}).get((exp.get("code") or "").lower())
+                            or set_dates.get("by_name", {}).get(exp_name.strip().lower())),
                 "blueprints": kept,
             }
             total += len(kept)
@@ -148,6 +176,7 @@ def main():
     print("\n=== RISULTATO ===")
     print(f"Carte trovate: {len(wanted_names) - len(missing)}/{len(wanted_names)}")
     print(f"Versioni (blueprint): {total} in {len(out)} espansioni")
+    print(f"Espansioni con data di uscita: {sum(1 for e in out.values() if e.get('release'))}/{len(out)}")
     with_img = sum(1 for e in out.values() for b in e["blueprints"].values() if b.get("image"))
     print(f"Versioni con immagine: {with_img}/{total}")
     if missing:
