@@ -1,12 +1,13 @@
 {
- "version": 3,
- "fingerprint": "b52eb07d7647",
- "built_at": "2026-11-23T13:40:59+00:00",
+ "version": 4,
+ "fingerprint": "ca7c6c5b3d74",
+ "built_at": "2026-11-28T15:29:54+00:00",
  "missing": [],
  "expansions": {
   "1016": {
    "name": "Promos",
    "code": "prom",
+   "release": null,
    "blueprints": {
     "169257": {
      "name": "United We Stand",
@@ -19,6 +20,7 @@
   "1020": {
    "name": "Duelist League Promos Upperdeck",
    "code": "dulg",
+   "release": null,
    "blueprints": {
     "83749": {
      "name": "Thousand-Eyes Restrict",
@@ -37,6 +39,7 @@
   "1023": {
    "name": "Shonen Jump Magazine",
    "code": "jump",
+   "release": "2006-05-01",
    "blueprints": {
     "87059": {
      "name": "Blue-Eyes White Dragon",
@@ -121,6 +124,7 @@
   "1024": {
    "name": "Hobby League 4",
    "code": "hl04",
+   "release": "2007-01-01",
    "blueprints": {
     "85424": {
      "name": "Exiled Force",
@@ -163,6 +167,7 @@
   "1025": {
    "name": "Banzai Promos!",
    "code": "bnz",
+   "release": null,
    "blueprints": {
     "73801": {
      "name": "Blue-Eyes White Dragon",
@@ -175,6 +180,7 @@
   "1026": {
    "name": "Hobby League 3",
    "code": "hl03",
+   "release": "2006-01-01",
    "blueprints": {
     "76574": {
      "name": "Trap Hole",
@@ -205,6 +211,7 @@
   "1027": {
    "name": "Hobby League 5",
    "code": "hl05",
+   "release": "2007-01-01",
    "blueprints": {
     "67483": {
      "name": "Dekoichi the Battlechanted Locomotive",
@@ -223,6 +230,7 @@
   "1028": {
    "name": "Hobby League 2",
    "code": "hl2",
+   "release": "2006-01-01",
    "blueprints": {
     "72056": {
      "name": "Cyber Jar",
@@ -259,6 +267,7 @@
   "1030": {
    "name": "Legend of Blue Eyes White Dragon",
    "code": "lob",
+   "release": "2002-03-08",
    "blueprints": {
     "80697": {
      "name": "Blue-Eyes White Dragon",
@@ -325,6 +334,7 @@
   "1031": {
    "name": "Dark Duel Stories",
    "code": "dds",
+   "release": "2002-03-19",
    "blueprints": {
     "81032": {
      "name": "Blue-Eyes White Dragon",
@@ -343,6 +353,7 @@
   "1032": {
    "name": "Starter Deck: Yugi",
    "code": "sdy",
+   "release": "2001-01-01",
    "blueprints": {
     "79773": {
      "name": "Dark Hole",
@@ -385,6 +396,7 @@
   "1033": {
    "name": "Starter Deck: Kaiba",
    "code": "sdk",
+   "release": "2002-03-29",
    "blueprints": {
     "62664": {
      "name": "Blue-Eyes White Dragon",
@@ -415,6 +427,7 @@
   "1035": {
    "name": "Spell Ruler",
    "code": "srl",
+   "release": "2002-09-16",
    "blueprints": {
     "85104": {
      "name": "Dragoness the Wicked Knight",
@@ -475,6 +488,7 @@
   "1036": {
    "name": "Magic Ruler",
    "code": "mrl",
+   "release": "2002-09-16",
    "blueprints": {
     "82340": {
      "name": "Pot of Greed",
@@ -535,6 +549,7 @@
   "1037": {
    "name": "Tournament Pack 2",
    "code": "tp2",
+   "release": "2002-10-01",
    "blueprints": {
     "73434": {
      "name": "Morphing Jar",
@@ -547,6 +562,7 @@
   "1038": {
    "name": "Booster Pack Tin",
    "code": "bpt",
+   "release": "2002-10-04",
    "blueprints": {
     "67630": {
      "name": "Blue-Eyes White Dragon",
@@ -571,6 +587,7 @@
   "1040": {
    "name": "Pharaoh's Servant",
    "code": "psv",
+   "release": "2002-10-20",
    "blueprints": {
     "77760": {
      "name": "Jinzo",
@@ -643,6 +660,7 @@
   "1043": {
    "name": "Labyrinth of Nightmare",
    "code": "lon",
+   "release": "2003-03-01",
    "blueprints": {
     "71956": {
      "name": "Mask of Restrict",
@@ -697,6 +715,7 @@
   "1044": {
    "name": "Tournament Pack 3",
    "code": "tp3",
+   "release": "2003-03-01",
    "blueprints": {
     "78237": {
      "name": "Pot of Greed",
@@ -715,6 +734,7 @@
   "1045": {
    "name": "Starter Deck: Joey",
    "code": "sdj",
+   "release": "2003-03-30",
    "blueprints": {
     "63080": {
      "name": "Magician of Faith",
@@ -775,6 +795,7 @@
   "1046": {
    "name": "Starter Deck: Pegasus",
    "code": "sdp",
+   "release": "2003-03-30",
    "blueprints": {
     "78805": {
      "name": "Dark Hole",
@@ -829,6 +850,7 @@
   "1047": {
    "name": "Stairway to the Destined Duel",
    "code": "sdd",
+   "release": "2003-04-15",
    "blueprints": {
     "73845": {
      "name": "Acid Trap Hole",
@@ -847,6 +869,7 @@
   "1048": {
    "name": "Pharaonic Guardian",
    "code": "pgd",
+   "release": "2003-07-18",
    "blueprints": {
     "65462": {
      "name": "Ring of Destruction",
@@ -931,6 +954,7 @@
   "1049": {
    "name": "Metal Raiders",
    "code": "mrd",
+   "release": "2002-06-26",
    "blueprints": {
     "77946": {
      "name": "Roaring Ocean Snake",
@@ -1009,6 +1033,7 @@
   "1050": {
    "name": "World Championship Series Promos",
    "code": "wcs",
+   "release": "2004-07-25",
    "blueprints": {
     "349900": {
      "name": "Breaker the Magical Warrior",
@@ -1027,6 +1052,7 @@
   "1051": {
    "name": "Duelist of the Roses",
    "code": "dor",
+   "release": "2003-02-16",
    "blueprints": {
     "70988": {
      "name": "Blue-Eyes White Dragon",
@@ -1039,6 +1065,7 @@
   "1052": {
    "name": "Tournament Pack 4",
    "code": "tp4",
+   "release": "2003-10-01",
    "blueprints": {
     "87937": {
      "name": "Morphing Jar",
@@ -1063,6 +1090,7 @@
   "1053": {
    "name": "Magician's Force",
    "code": "mfc",
+   "release": "2003-10-10",
    "blueprints": {
     "78436": {
      "name": "Roulette Barrel",
@@ -1105,6 +1133,7 @@
   "1055": {
    "name": "The Falsebound Kingdom Promos",
    "code": "tfk",
+   "release": "2003-11-04",
    "blueprints": {
     "64189": {
      "name": "Sinister Serpent",
@@ -1123,6 +1152,7 @@
   "1056": {
    "name": "Power of Chaos: Yugi the Destiny",
    "code": "pcy",
+   "release": "2003-11-18",
    "blueprints": {
     "75577": {
      "name": "Kuriboh",
@@ -1135,6 +1165,7 @@
   "1057": {
    "name": "Dark Crisis",
    "code": "dcr",
+   "release": "2003-12-01",
    "blueprints": {
     "84725": {
      "name": "Dark Flare Knight",
@@ -1177,6 +1208,7 @@
   "1059": {
    "name": "Starter Deck: Yugi Evolution",
    "code": "sye",
+   "release": "2004-03-01",
    "blueprints": {
     "71632": {
      "name": "Sangan",
@@ -1261,6 +1293,7 @@
   "1060": {
    "name": "Starter Deck: Kaiba Evolution",
    "code": "ske",
+   "release": "2004-03-01",
    "blueprints": {
     "70746": {
      "name": "Premature Burial",
@@ -1315,6 +1348,7 @@
   "1061": {
    "name": "Power of Chaos: Kaiba the Revenge",
    "code": "pck",
+   "release": "2004-04-06",
    "blueprints": {
     "73798": {
      "name": "Blue-Eyes White Dragon",
@@ -1327,6 +1361,7 @@
   "1062": {
    "name": "World Championship 2004",
    "code": "wc4",
+   "release": "2004-02-10",
    "blueprints": {
     "75339": {
      "name": "Cipher Soldier",
@@ -1345,6 +1380,7 @@
   "1063": {
    "name": "Ancient Sanctuary",
    "code": "ast",
+   "release": "2004-06-01",
    "blueprints": {
     "75243": {
      "name": "Legendary Jujitsu Master",
@@ -1370,6 +1406,12 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75263/show_enemy-controller-ancient-sanctuary.jpg"
     },
+    "75279": {
+     "name": "Beckoning Light",
+     "number": "053",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/75279/show_beckoning-light-ancient-sanctuary.jpg"
+    },
     "75306": {
      "name": "Night Assailant",
      "number": "080",
@@ -1381,6 +1423,7 @@
   "1066": {
    "name": "Exclusive Pack 1",
    "code": "ep1",
+   "release": "2004-05-15",
    "blueprints": {
     "71217": {
      "name": "Return From The Different Dimension",
@@ -1393,6 +1436,7 @@
   "1068": {
    "name": "Collector's Tins 2004",
    "code": "ct1",
+   "release": "2004-09-01",
    "blueprints": {
     "69074": {
      "name": "Blade Knight",
@@ -1405,6 +1449,7 @@
   "1070": {
    "name": "Soul of the Duelist",
    "code": "sod",
+   "release": "2004-10-01",
    "blueprints": {
     "67803": {
      "name": "Mystic Swordsman LV2",
@@ -1477,6 +1522,7 @@
   "1071": {
    "name": "Tournament Pack 5",
    "code": "tp5",
+   "release": "2004-11-01",
    "blueprints": {
     "75596": {
      "name": "Kycoo the Ghost Destroyer",
@@ -1489,12 +1535,19 @@
   "1074": {
    "name": "Legacy of Darkness",
    "code": "lod",
+   "release": "2003-06-06",
    "blueprints": {
     "63714": {
      "name": "Dark Balter The Terrible",
      "number": "002",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/63714/show_dark-balter-the-terrible-legacy-of-darkness.jpg"
+    },
+    "63716": {
+     "name": "Possessed Dark Soul",
+     "number": "004",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/63716/show_possessed-dark-soul-legacy-of-darkness.jpg"
     },
     "63731": {
      "name": "Ryu Senshi",
@@ -1561,6 +1614,7 @@
   "1075": {
    "name": "Rise of Destiny",
    "code": "rds",
+   "release": "2004-11-20",
    "blueprints": {
     "72554": {
      "name": "Dekoichi the Battlechanted Locomotive",
@@ -1609,6 +1663,7 @@
   "1076": {
    "name": "Master Collection Vol. 1",
    "code": "mc1",
+   "release": "2004-12-01",
    "blueprints": {
     "73854": {
      "name": "Thousand-Eyes Restrict",
@@ -1621,6 +1676,7 @@
   "1077": {
    "name": "Shonen Jump Championship Series",
    "code": "sjcs",
+   "release": "2007-01-27",
    "blueprints": {
     "87752": {
      "name": "Shrink",
@@ -1651,6 +1707,7 @@
   "1078": {
    "name": "Dark Beginning 1",
    "code": "db1",
+   "release": "2004-10-12",
    "blueprints": {
     "65158": {
      "name": "Upstart Goblin",
@@ -1831,6 +1888,7 @@
   "1079": {
    "name": "Structure Deck: Dragon's Roar",
    "code": "sd1",
+   "release": "2005-01-01",
    "blueprints": {
     "75020": {
      "name": "Snatch Steal",
@@ -1903,6 +1961,7 @@
   "1080": {
    "name": "Structure Deck: Zombie Madness",
    "code": "sd2",
+   "release": "2005-01-01",
    "blueprints": {
     "69324": {
      "name": "Heavy Storm",
@@ -1987,6 +2046,7 @@
   "1082": {
    "name": "World Championship 2005",
    "code": "wc5",
+   "release": "2005-02-15",
    "blueprints": {
     "86558": {
      "name": "Mind Control",
@@ -1999,6 +2059,7 @@
   "1084": {
    "name": "Dark Revelation 1",
    "code": "dr1",
+   "release": "2005-03-19",
    "blueprints": {
     "85546": {
      "name": "Gravekeeper's Spy",
@@ -2107,6 +2168,7 @@
   "1085": {
    "name": "Flaming Eternity",
    "code": "fet",
+   "release": "2005-03-01",
    "blueprints": {
     "84856": {
      "name": "Rescue Cat",
@@ -2185,6 +2247,7 @@
   "1086": {
    "name": "Structure Deck: Fury From The Deep",
    "code": "sd4",
+   "release": "2005-05-09",
    "blueprints": {
     "70962": {
      "name": "Tribe-Infecting Virus",
@@ -2275,6 +2338,7 @@
   "1087": {
    "name": "Structure Deck: Blaze of Destruction",
    "code": "sd3",
+   "release": "2005-05-09",
    "blueprints": {
     "66514": {
      "name": "Jar of Greed",
@@ -2335,6 +2399,7 @@
   "1088": {
    "name": "Dark Beginning 2",
    "code": "db2",
+   "release": "2005-07-27",
    "blueprints": {
     "70361": {
      "name": "Kycoo the Ghost Destroyer",
@@ -2437,6 +2502,12 @@
      "number": "125",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/70484/show_dark-balter-the-terrible-dark-beginning-2.jpg"
+    },
+    "70486": {
+     "name": "Possessed Dark Soul",
+     "number": "127",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/70486/show_possessed-dark-soul-dark-beginning-2.jpg"
     },
     "70498": {
      "name": "Ryu Senshi",
@@ -2545,6 +2616,7 @@
   "1089": {
    "name": "Tournament Pack 6",
    "code": "tp6",
+   "release": "2005-06-01",
    "blueprints": {
     "67757": {
      "name": "Royal Decree",
@@ -2575,6 +2647,7 @@
   "1090": {
    "name": "The Lost Millennium",
    "code": "tlm",
+   "release": "2005-06-01",
    "blueprints": {
     "86142": {
      "name": "Brain Control",
@@ -2593,6 +2666,7 @@
   "1092": {
    "name": "Cybernetic Revolution",
    "code": "crv",
+   "release": "2005-08-17",
    "blueprints": {
     "80068": {
      "name": "Cyber Dragon",
@@ -2635,6 +2709,7 @@
   "1095": {
    "name": "Destiny Board Traveler",
    "code": "dbt",
+   "release": "2004-10-26",
    "blueprints": {
     "74524": {
      "name": "D.D. Assailant",
@@ -2647,6 +2722,7 @@
   "1096": {
    "name": "Structure Deck: Spellcaster's Judgment",
    "code": "sd6",
+   "release": "2006-01-18",
    "blueprints": {
     "83957": {
      "name": "Magician of Faith",
@@ -2731,6 +2807,7 @@
   "1097": {
    "name": "Dark Revelation 2",
    "code": "dr2",
+   "release": "2005-10-20",
    "blueprints": {
     "67264": {
      "name": "Berserk Gorilla",
@@ -2792,6 +2869,12 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/67400/show_enemy-controller-dark-revelation-2.jpg"
     },
+    "67416": {
+     "name": "Beckoning Light",
+     "number": "165",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/67416/show_beckoning-light-dark-revelation-2.jpg"
+    },
     "67444": {
      "name": "Night Assailant",
      "number": "193",
@@ -2803,6 +2886,7 @@
   "1098": {
    "name": "Forbidden Legacy 1",
    "code": "fl1",
+   "release": "2005-10-01",
    "blueprints": {
     "70005": {
      "name": "Kuriboh",
@@ -2821,6 +2905,7 @@
   "1099": {
    "name": "Invasion of Chaos",
    "code": "ioc",
+   "release": "2004-03-01",
    "blueprints": {
     "67486": {
      "name": "Magic Cylinder",
@@ -2875,6 +2960,7 @@
   "1100": {
    "name": "Master Collection Vol. 2",
    "code": "mc2",
+   "release": "2005-10-18",
    "blueprints": {
     "64830": {
      "name": "Breaker the Magical Warrior",
@@ -2893,6 +2979,7 @@
   "1101": {
    "name": "Structure Deck: Warrior's Triumph",
    "code": "sd5",
+   "release": "2005-10-28",
    "blueprints": {
     "77874": {
      "name": "Exiled Force",
@@ -2971,6 +3058,7 @@
   "1102": {
    "name": "Tournament Pack 7",
    "code": "tp7",
+   "release": "2005-11-01",
    "blueprints": {
     "81622": {
      "name": "Breaker the Magical Warrior",
@@ -3001,6 +3089,7 @@
   "1103": {
    "name": "Elemental Energy",
    "code": "een",
+   "release": "2005-11-16",
    "blueprints": {
     "77434": {
      "name": "Pot of Avarice",
@@ -3019,6 +3108,7 @@
   "1105": {
    "name": "Duelist Pack: Chazz Princeton",
    "code": "dp2",
+   "release": "2006-02-08",
    "blueprints": {
     "81795": {
      "name": "Ojama King",
@@ -3031,6 +3121,7 @@
   "1106": {
    "name": "Shadow of Infinity",
    "code": "soi",
+   "release": "2006-02-18",
    "blueprints": {
     "62975": {
      "name": "Acid Trap Hole",
@@ -3073,6 +3164,7 @@
   "1108": {
    "name": "Starter Deck: GX 2006",
    "code": "ysd",
+   "release": "2006-03-01",
    "blueprints": {
     "71700": {
      "name": "Heavy Storm",
@@ -3151,6 +3243,7 @@
   "1110": {
    "name": "Tournament Pack 8",
    "code": "tp8",
+   "release": "2006-04-28",
    "blueprints": {
     "74155": {
      "name": "Zaborg the Thunder Monarch",
@@ -3175,6 +3268,7 @@
   "1111": {
    "name": "Enemy of Justice",
    "code": "eoj",
+   "release": "2006-05-17",
    "blueprints": {
     "84186": {
      "name": "E - Emergency Call",
@@ -3205,6 +3299,7 @@
   "1112": {
    "name": "Structure Deck: Invincible Fortress",
    "code": "sd7",
+   "release": "2006-05-15",
    "blueprints": {
     "70336": {
      "name": "Compulsory Evacuation Device",
@@ -3253,6 +3348,7 @@
   "1113": {
    "name": "Structure Deck: Lord of the Storm",
    "code": "sd8",
+   "release": "2006-07-12",
    "blueprints": {
     "73779": {
      "name": "Card Destruction",
@@ -3319,6 +3415,7 @@
   "1115": {
    "name": "Power of the Duelist",
    "code": "potd",
+   "release": "2006-08-16",
    "blueprints": {
     "86329": {
      "name": "Future Fusion",
@@ -3337,6 +3434,7 @@
   "1116": {
    "name": "Collector's Tins 2006",
    "code": "ct03",
+   "release": "2006-09-11",
    "blueprints": {
     "66155": {
      "name": "Cyber Dragon",
@@ -3349,6 +3447,7 @@
   "1117": {
    "name": "Structure Deck: Dinosaur's Rage",
    "code": "sd09",
+   "release": "2006-10-20",
    "blueprints": {
     "86354": {
      "name": "Five-Headed Dragon",
@@ -3379,6 +3478,7 @@
   "1118": {
    "name": "Pharaoh Tour 2006",
    "code": "pt02",
+   "release": "2006-10-28",
    "blueprints": {
     "86353": {
      "name": "Shrink",
@@ -3391,6 +3491,7 @@
   "1120": {
    "name": "Champion Pack: Game One",
    "code": "cp01",
+   "release": "2006-11-11",
    "blueprints": {
     "73983": {
      "name": "My Body as a Shield",
@@ -3463,6 +3564,7 @@
   "1121": {
    "name": "Cyberdark Impact",
    "code": "cdip",
+   "release": "2006-11-15",
    "blueprints": {
     "71879": {
      "name": "Vanity's Fiend",
@@ -3499,6 +3601,7 @@
   "1122": {
    "name": "Dark Revelation 3",
    "code": "dr3",
+   "release": "2006-11-25",
    "blueprints": {
     "63851": {
      "name": "Mystic Swordsman LV2",
@@ -3613,6 +3716,7 @@
   "1125": {
    "name": "Pharaoh Tour 2007",
    "code": "pt03",
+   "release": "2007-10-13",
    "blueprints": {
     "78121": {
      "name": "Gold Sarcophagus",
@@ -3631,6 +3735,7 @@
   "1126": {
    "name": "Structure Deck: Machine Re-Volt",
    "code": "sd10",
+   "release": "2007-01-17",
    "blueprints": {
     "69434": {
      "name": "Mystical Space Typhoon",
@@ -3673,6 +3778,7 @@
   "1127": {
    "name": "Champion Pack: Game Two",
    "code": "cp02",
+   "release": "2007-02-06",
    "blueprints": {
     "62834": {
      "name": "Magical Stone Excavation",
@@ -3727,6 +3833,7 @@
   "1128": {
    "name": "Duelist Pack: Jaden Yuki 2",
    "code": "dp03",
+   "release": "2007-02-07",
    "blueprints": {
     "77730": {
      "name": "Card Trooper",
@@ -3751,6 +3858,7 @@
   "1129": {
    "name": "Duelist Pack: Aster Phoenix",
    "code": "dp05",
+   "release": "2007-02-07",
    "blueprints": {
     "82913": {
      "name": "Destiny HERO - Malicious",
@@ -3763,6 +3871,7 @@
   "1130": {
    "name": "Strike of Neos",
    "code": "ston",
+   "release": "2007-02-24",
    "blueprints": {
     "82015": {
      "name": "Shrink",
@@ -3811,6 +3920,7 @@
   "1132": {
    "name": "Duelist Pack: Zane Truesdale",
    "code": "dp04",
+   "release": "2007-03-07",
    "blueprints": {
     "74493": {
      "name": "Cyber Dragon",
@@ -3853,6 +3963,7 @@
   "1135": {
    "name": "Force of the Breaker",
    "code": "fotb",
+   "release": "2007-05-05",
    "blueprints": {
     "81278": {
      "name": "Raiza the Storm Monarch",
@@ -3871,6 +3982,7 @@
   "1136": {
    "name": "Champion Pack: Game Three",
    "code": "cp03",
+   "release": "2007-05-15",
    "blueprints": {
     "73393": {
      "name": "Spirit Reaper",
@@ -3895,6 +4007,7 @@
   "1137": {
    "name": "Starter Deck: Syrus",
    "code": "ysds",
+   "release": "2007-07-25",
    "blueprints": {
     "73567": {
      "name": "Dekoichi the Battlechanted Locomotive",
@@ -3979,6 +4092,7 @@
   "1138": {
    "name": "Starter Deck: Jaden Yuki",
    "code": "ysdj",
+   "release": "2007-07-25",
    "blueprints": {
     "80894": {
      "name": "Exiled Force",
@@ -4063,6 +4177,7 @@
   "1139": {
    "name": "Tactical Evolution",
    "code": "taev",
+   "release": "2007-08-04",
    "blueprints": {
     "83658": {
      "name": "Necro Gardna",
@@ -4093,6 +4208,7 @@
   "1141": {
    "name": "Champion Pack: Game Four",
    "code": "cp04",
+   "release": "2007-09-06",
    "blueprints": {
     "63815": {
      "name": "Bottomless Trap Hole",
@@ -4129,6 +4245,7 @@
   "1142": {
    "name": "Structure Deck: Rise of the Dragon Lords",
    "code": "sdrl",
+   "release": "2007-10-24",
    "blueprints": {
     "64790": {
      "name": "Morphing Jar",
@@ -4213,6 +4330,7 @@
   "1143": {
    "name": "Premium Pack 1",
    "code": "pp01",
+   "release": "2007-07-26",
    "blueprints": {
     "86860": {
      "name": "Legacy of Yata-Garasu",
@@ -4231,6 +4349,7 @@
   "1144": {
    "name": "Dark Revelation 4",
    "code": "dr04",
+   "release": "2007-11-14",
    "blueprints": {
     "69093": {
      "name": "Cyber Dragon",
@@ -4309,6 +4428,7 @@
   "1148": {
    "name": "Gladiator's Assault",
    "code": "glas",
+   "release": "2007-11-03",
    "blueprints": {
     "77617": {
      "name": "Vortex Trooper",
@@ -4381,6 +4501,7 @@
   "1153": {
    "name": "Hobby League 6",
    "code": "hl06",
+   "release": "2008-01-01",
    "blueprints": {
     "64766": {
      "name": "Nobleman of Crossout",
@@ -4423,6 +4544,7 @@
   "1154": {
    "name": "GX Manga Promos",
    "code": "yg0x",
+   "release": null,
    "blueprints": {
     "74937": {
      "name": "Elemental HERO Absolute Zero",
@@ -4435,6 +4557,7 @@
   "1155": {
    "name": "Champion Pack: Game Five",
    "code": "cp05",
+   "release": "2008-01-08",
    "blueprints": {
     "74910": {
      "name": "Pulling the Rug",
@@ -4471,6 +4594,7 @@
   "1157": {
    "name": "Duelist Pack: Jaden Yuki 3",
    "code": "dp06",
+   "release": "2008-01-26",
    "blueprints": {
     "72642": {
      "name": "Elemental HERO Neos Alius",
@@ -4495,6 +4619,7 @@
   "1158": {
    "name": "Phantom Darkness",
    "code": "ptdn",
+   "release": "2008-01-26",
    "blueprints": {
     "66035": {
      "name": "Dark Grepher",
@@ -4520,17 +4645,17 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66062/show_armageddon-knight-phantom-darkness.jpg"
     },
-    "66067": {
-     "name": "Gigaplant",
-     "number": "026",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/66067/show_gigaplant-phantom-darkness.jpg"
-    },
     "66072": {
      "name": "Gladiator Beast Darius",
      "number": "031",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66072/show_gladiator-beast-darius-phantom-darkness.jpg"
+    },
+    "66115": {
+     "name": "Dark Illusion",
+     "number": "071",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66115/show_dark-illusion-phantom-darkness.jpg"
     },
     "66130": {
      "name": "Allure of Darkness",
@@ -4561,6 +4686,7 @@
   "1159": {
    "name": "Starter Deck: 2008",
    "code": "ysd3",
+   "release": null,
    "blueprints": {
     "77264": {
      "name": "Junk Warrior",
@@ -4621,6 +4747,7 @@
   "1160": {
    "name": "World Championship 2008",
    "code": "wc08",
+   "release": "2007-12-04",
    "blueprints": {
     "78592": {
      "name": "Dimensional Prison",
@@ -4633,6 +4760,7 @@
   "1161": {
    "name": "Gold Series 1",
    "code": "gld1",
+   "release": "2008-04-02",
    "blueprints": {
     "66164": {
      "name": "D.D. Warrior Lady",
@@ -4717,6 +4845,7 @@
   "1162": {
    "name": "Structure Deck: The Dark Emperor",
    "code": "sdde",
+   "release": "2008-04-02",
    "blueprints": {
     "77298": {
      "name": "Caius the Shadow Monarch",
@@ -4843,6 +4972,7 @@
   "1163": {
    "name": "Light of Destruction",
    "code": "lodt",
+   "release": "2008-05-03",
    "blueprints": {
     "63602": {
      "name": "Honest",
@@ -4969,6 +5099,7 @@
   "1164": {
    "name": "Champion Pack: Game Six",
    "code": "cp06",
+   "release": "2008-05-12",
    "blueprints": {
     "85236": {
      "name": "Elemental HERO Stratos",
@@ -4999,6 +5130,7 @@
   "1165": {
    "name": "Hobby League 7",
    "code": "hl07",
+   "release": "2008-01-01",
    "blueprints": {
     "76696": {
      "name": "Dark Dust Spirit",
@@ -5011,6 +5143,7 @@
   "1167": {
    "name": "Retro Pack",
    "code": "rp01",
+   "release": "2008-07-08",
    "blueprints": {
     "74207": {
      "name": "Blue-Eyes White Dragon",
@@ -5131,6 +5264,7 @@
   "1168": {
    "name": "Starter Deck: Yu-Gi-Oh! 5D's",
    "code": "5ds1",
+   "release": "2008-08-05",
    "blueprints": {
     "78250": {
      "name": "Junk Synchron",
@@ -5209,6 +5343,7 @@
   "1169": {
    "name": "Collector's Tins 2008",
    "code": "ct05",
+   "release": "2008-08-18",
    "blueprints": {
     "82785": {
      "name": "Goyo Guardian",
@@ -5239,6 +5374,7 @@
   "1170": {
    "name": "Duel Terminal Preview",
    "code": "dtp1",
+   "release": "2008-08-04",
    "blueprints": {
     "67913": {
      "name": "Blue-Eyes White Dragon",
@@ -5287,6 +5423,7 @@
   "1171": {
    "name": "The Duelist Genesis",
    "code": "tdgs",
+   "release": "2008-08-09",
    "blueprints": {
     "81127": {
      "name": "Gladiator Beast War Chariot",
@@ -5311,6 +5448,18 @@
      "number": "024",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81159/show_gladiator-beast-equeste-the-duelist-genesis.jpg"
+    },
+    "81169": {
+     "name": "Krebons",
+     "number": "018",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81169/show_krebons-the-duelist-genesis.jpg"
+    },
+    "81173": {
+     "name": "Herald of Orange Light",
+     "number": "082",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81173/show_herald-of-orange-light-the-duelist-genesis.jpg"
     },
     "81186": {
      "name": "Red Dragon Archfiend",
@@ -5360,11 +5509,23 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81203/show_stardust-dragon-the-duelist-genesis.jpg"
     },
+    "81204": {
+     "name": "Avenging Knight Parshath",
+     "number": "000sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81204/show_avenging-knight-parshath-the-duelist-genesis.jpg"
+    },
     "81207": {
      "name": "Red Dragon Archfiend",
      "number": "041ul",
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81207/show_red-dragon-archfiend-ultimate-rare-the-duelist-genesis.jpg"
+    },
+    "81208": {
+     "name": "Avenging Knight Parshath",
+     "number": "001",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81208/show_avenging-knight-parshath-the-duelist-genesis-81208.jpg"
     },
     "81210": {
      "name": "Thought Ruler Archfiend",
@@ -5377,6 +5538,7 @@
   "1172": {
    "name": "Champion Pack: Game Seven",
    "code": "cp07",
+   "release": "2008-09-01",
    "blueprints": {
     "70996": {
      "name": "Legendary Jujitsu Master",
@@ -5425,6 +5587,7 @@
   "1173": {
    "name": "Structure Deck: Zombie World",
    "code": "sdzw",
+   "release": "2008-10-21",
    "blueprints": {
     "77538": {
      "name": "Magical Stone Excavation",
@@ -5491,24 +5654,13 @@
   "1174": {
    "name": "Crossroads of Chaos",
    "code": "csoc",
+   "release": "2008-11-01",
    "blueprints": {
     "75407": {
      "name": "Black Rose Dragon",
      "number": "039gh",
      "rarity": "Ghost Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75407/show_black-rose-dragon-ghost-rare-crossroads-of-chaos.jpg"
-    },
-    "75412": {
-     "name": "Copy Plant",
-     "number": "005",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75412/show_copy-plant-crossroads-of-chaos.jpg"
-    },
-    "75431": {
-     "name": "Nettles",
-     "number": "024",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75431/show_nettles-crossroads-of-chaos.jpg"
     },
     "75436": {
      "name": "Tytannial, Princess of Camellias",
@@ -5570,12 +5722,6 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75461/show_mark-of-the-rose-crossroads-of-chaos-75461.jpg"
     },
-    "75472": {
-     "name": "Miracle Fertilizer",
-     "number": "057",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75472/show_miracle-fertilizer-crossroads-of-chaos.jpg"
-    },
     "75502": {
      "name": "Gladiator Beast Retiari",
      "number": "086sec",
@@ -5593,6 +5739,7 @@
   "1175": {
    "name": "Dark Legends",
    "code": "dlg1",
+   "release": "2008-11-21",
    "blueprints": {
     "62854": {
      "name": "Gorz the Emissary of Darkness",
@@ -5731,6 +5878,7 @@
   "1176": {
    "name": "Anniversary Pack",
    "code": "yap1",
+   "release": "2008-12-08",
    "blueprints": {
     "72044": {
      "name": "Blue-Eyes White Dragon",
@@ -5749,6 +5897,7 @@
   "1177": {
    "name": "Champion Pack: Game Eight",
    "code": "cp08",
+   "release": "2009-01-05",
    "blueprints": {
     "86561": {
      "name": "Mind Crush",
@@ -5785,12 +5934,19 @@
      "number": "013",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86571/show_royal-oppression-champion-pack-game-eight.jpg"
+    },
+    "86572": {
+     "name": "Beckoning Light",
+     "number": "014",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86572/show_beckoning-light-champion-pack-game-eight.jpg"
     }
    }
   },
   "1178": {
    "name": "Duelist Pack: Yusei Fudo",
    "code": "dp08",
+   "release": "2009-02-24",
    "blueprints": {
     "73115": {
      "name": "Junk Synchron",
@@ -5821,6 +5977,7 @@
   "1179": {
    "name": "Crimson Crisis",
    "code": "crms",
+   "release": "2009-02-28",
    "blueprints": {
     "73260": {
      "name": "Debris Dragon",
@@ -5875,18 +6032,13 @@
      "number": "041",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73306/show_blackwing-armor-master-crimson-crisis-73306.jpg"
-    },
-    "73325": {
-     "name": "Super Solar Nutrient",
-     "number": "058",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/73325/show_super-solar-nutrient-crimson-crisis.jpg"
     }
    }
   },
   "1180": {
    "name": "Starter Deck: 2009",
    "code": "5ds2",
+   "release": "2009-06-09",
    "blueprints": {
     "65024": {
      "name": "Junk Synchron",
@@ -5935,6 +6087,7 @@
   "1181": {
    "name": "Structure Deck: Spellcaster's Command",
    "code": "sdsc",
+   "release": "2009-03-31",
    "blueprints": {
     "68903": {
      "name": "Skilled Dark Magician",
@@ -5989,6 +6142,7 @@
   "1185": {
    "name": "Gold Series 2",
    "code": "gld2",
+   "release": "2009-04-21",
    "blueprints": {
     "79304": {
      "name": "Giant Trunade",
@@ -6109,6 +6263,7 @@
   "1186": {
    "name": "Raging Battle",
    "code": "rgbt",
+   "release": "2009-03-10",
    "blueprints": {
     "70123": {
      "name": "Allure of Darkness",
@@ -6247,6 +6402,7 @@
   "1187": {
    "name": "Duelist Pack: Yugi",
    "code": "dpyg",
+   "release": "2009-07-07",
    "blueprints": {
     "71679": {
      "name": "Mirror Force",
@@ -6277,6 +6433,7 @@
   "1188": {
    "name": "Retro Pack 2",
    "code": "rp02",
+   "release": "2009-07-28",
    "blueprints": {
     "87651": {
      "name": "Gorz the Emissary of Darkness",
@@ -6439,6 +6596,7 @@
   "1189": {
    "name": "Turbo Pack",
    "code": "tu01",
+   "release": "2009-08-15",
    "blueprints": {
     "74472": {
      "name": "Judgment Dragon",
@@ -6512,6 +6670,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/74488/show_book-of-moon-turbo-pack.jpg"
     },
+    "74491": {
+     "name": "Krebons",
+     "number": "003",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/74491/show_krebons-turbo-pack.jpg"
+    },
     "74492": {
      "name": "Ryko, Lightsworn Hunter",
      "number": "019",
@@ -6523,6 +6687,7 @@
   "1190": {
    "name": "Collector's Tins 2009",
    "code": "ct06",
+   "release": "2009-08-18",
    "blueprints": {
     "64823": {
      "name": "XX-Saber Gottoms",
@@ -6553,6 +6718,7 @@
   "1191": {
    "name": "Duelist League 09",
    "code": "dl09",
+   "release": "2009-08-15",
    "blueprints": {
     "69028": {
      "name": "Blue-Eyes White Dragon",
@@ -6583,6 +6749,12 @@
      "number": "009c-u",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/69036/show_zaborg-the-thunder-monarch-blue-duelist-league-09.jpg"
+    },
+    "69037": {
+     "name": "Krebons",
+     "number": "010c-u",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/69037/show_krebons-blue-duelist-league-09.jpg"
     },
     "69038": {
      "name": "Blackwing - Bora the Spear",
@@ -6686,11 +6858,29 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201281/show_legendary-jujitsu-master-silver-duelist-league-09.jpg"
     },
+    "201282": {
+     "name": "Krebons",
+     "number": "010c-g",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/201282/show_krebons-green-duelist-league-09.jpg"
+    },
     "201283": {
      "name": "Zaborg the Thunder Monarch",
      "number": "009c-s",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201283/show_zaborg-the-thunder-monarch-silver-duelist-league-09.jpg"
+    },
+    "201284": {
+     "name": "Krebons",
+     "number": "010c-b",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/201284/show_krebons-bronze-duelist-league-09.jpg"
+    },
+    "201285": {
+     "name": "Krebons",
+     "number": "010c-s",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/201285/show_krebons-silver-duelist-league-09.jpg"
     },
     "201286": {
      "name": "Blackwing - Bora the Spear",
@@ -6895,6 +7085,7 @@
   "1192": {
    "name": "Duelist League Demo 2010",
    "code": "dldi",
+   "release": "2009-08-01",
    "blueprints": {
     "68516": {
      "name": "Enemy Controller",
@@ -6913,6 +7104,7 @@
   "1193": {
    "name": "Ancient Prophecy",
    "code": "anpr",
+   "release": "2009-08-15",
    "blueprints": {
     "64197": {
      "name": "Solar Recharge",
@@ -6979,6 +7171,7 @@
   "1194": {
    "name": "Structure Deck: Warrior's Strike",
    "code": "sdws",
+   "release": "2009-10-23",
    "blueprints": {
     "66630": {
      "name": "D.D. Warrior Lady",
@@ -7010,12 +7203,6 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66647/show_hidden-armory-structure-deck-warrior-s-strike.jpg"
     },
-    "66650": {
-     "name": "Supervise",
-     "number": "017",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/66650/show_supervise-structure-deck-warrior-s-strike.jpg"
-    },
     "66656": {
      "name": "Exiled Force",
      "number": "008",
@@ -7039,6 +7226,7 @@
   "1195": {
    "name": "Hidden Arsenal",
    "code": "ha01",
+   "release": "2009-11-05",
    "blueprints": {
     "79225": {
      "name": "Brionac, Dragon of the Ice Barrier",
@@ -7075,6 +7263,7 @@
   "1197": {
    "name": "Stardust Overdrive",
    "code": "sovr",
+   "release": "2009-11-01",
    "blueprints": {
     "75044": {
      "name": "Tempest Magician",
@@ -7123,6 +7312,7 @@
   "1199": {
    "name": "Duelist Pack: Yusei Fudo 2",
    "code": "dp09",
+   "release": "2010-01-15",
    "blueprints": {
     "79595": {
      "name": "One for One",
@@ -7141,6 +7331,7 @@
   "1200": {
    "name": "Twilight Edition",
    "code": "twed",
+   "release": "2010-01-05",
    "blueprints": {
     "85807": {
      "name": "Honest",
@@ -7153,6 +7344,7 @@
   "1201": {
    "name": "Turbo Pack: Booster Two",
    "code": "tu02",
+   "release": "2010-01-09",
    "blueprints": {
     "81215": {
      "name": "Gladiator Beast Heraklinos",
@@ -7189,12 +7381,19 @@
      "number": "008",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81226/show_magical-stone-excavation-turbo-pack-booster-two.jpg"
+    },
+    "81227": {
+     "name": "Beckoning Light",
+     "number": "005",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81227/show_beckoning-light-turbo-pack-booster-two.jpg"
     }
    }
   },
   "1202": {
    "name": "Duel Terminal 1",
    "code": "dt01",
+   "release": "2010-01-29",
    "blueprints": {
     "83227": {
      "name": "Blue-Eyes White Dragon",
@@ -7279,6 +7478,7 @@
   "1203": {
    "name": "Absolute Powerforce",
    "code": "abpf",
+   "release": "2010-02-06",
    "blueprints": {
     "79070": {
      "name": "Dandylion",
@@ -7333,6 +7533,7 @@
   "1204": {
    "name": "Structure Deck: Machina Mayhem",
    "code": "sdmm",
+   "release": "2010-02-19",
    "blueprints": {
     "71171": {
      "name": "Machina Fortress",
@@ -7399,6 +7600,7 @@
   "1206": {
    "name": "Duelist Pack Collection Tin 2010",
    "code": "dpct",
+   "release": "2008-03-11",
    "blueprints": {
     "85460": {
      "name": "One for One",
@@ -7429,6 +7631,7 @@
   "1207": {
    "name": "Duelist Pack: Kaiba",
    "code": "dpkb",
+   "release": "2010-04-16",
    "blueprints": {
     "86894": {
      "name": "The White Stone of Legend",
@@ -7471,6 +7674,7 @@
   "1210": {
    "name": "Starter Deck: Duelist Toolbox",
    "code": "5ds3",
+   "release": "2010-05-28",
    "blueprints": {
     "73812": {
      "name": "Junk Synchron",
@@ -7561,6 +7765,7 @@
   "1211": {
    "name": "Duel Terminal 2",
    "code": "dt02",
+   "release": "2010-05-25",
    "blueprints": {
     "74565": {
      "name": "Enemy Controller",
@@ -7591,6 +7796,7 @@
   "1212": {
    "name": "Gold Series 3",
    "code": "gld3",
+   "release": "2010-06-18",
    "blueprints": {
     "82991": {
      "name": "Amazoness Archer",
@@ -7717,6 +7923,7 @@
   "1214": {
    "name": "Turbo Pack: Booster Three",
    "code": "tu03",
+   "release": "2010-07-10",
    "blueprints": {
     "76156": {
      "name": "Dark Grepher",
@@ -7783,6 +7990,7 @@
   "1215": {
    "name": "Duelist Revolution",
    "code": "drev",
+   "release": "2010-08-07",
    "blueprints": {
     "67643": {
      "name": "Gold Sarcophagus",
@@ -7831,6 +8039,7 @@
   "1216": {
    "name": "Collector's Tins 2010",
    "code": "ct07",
+   "release": "2010-08-31",
    "blueprints": {
     "75888": {
      "name": "Elemental HERO Stratos",
@@ -7885,6 +8094,7 @@
   "1217": {
    "name": "Legendary Collection",
    "code": "lc01",
+   "release": "2010-10-01",
    "blueprints": {
     "82656": {
      "name": "Blue-Eyes White Dragon",
@@ -7897,6 +8107,7 @@
   "1218": {
    "name": "Duel Terminal 3",
    "code": "dt03",
+   "release": "2010-09-25",
    "blueprints": {
     "87948": {
      "name": "Blackwing - Bora the Spear",
@@ -8011,6 +8222,7 @@
   "1219": {
    "name": "Structure Deck: Marik",
    "code": "sdma",
+   "release": "2010-10-15",
    "blueprints": {
     "77340": {
      "name": "Gravekeeper's Spy",
@@ -8071,12 +8283,19 @@
      "number": "035",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/77368/show_malevolent-catastrophe-structure-deck-marik.jpg"
+    },
+    "77369": {
+     "name": "Dark Illusion",
+     "number": "036",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/77369/show_dark-illusion-structure-deck-marik.jpg"
     }
    }
   },
   "1221": {
    "name": "Starstrike Blast",
    "code": "stbl",
+   "release": "2010-11-06",
    "blueprints": {
     "68066": {
      "name": "Vanity's Emptiness",
@@ -8089,6 +8308,7 @@
   "1222": {
    "name": "Turbo Pack: Booster Four",
    "code": "tu04",
+   "release": "2010-11-13",
    "blueprints": {
     "73917": {
      "name": "Tragoedia",
@@ -8131,6 +8351,7 @@
   "1224": {
    "name": "Hidden Arsenal 3",
    "code": "ha03",
+   "release": "2010-12-02",
    "blueprints": {
     "85916": {
      "name": "Ally of Justice Cycle Reader",
@@ -8143,6 +8364,7 @@
   "1226": {
    "name": "Duelist League 11",
    "code": "dl11",
+   "release": "2010-12-01",
    "blueprints": {
     "80646": {
      "name": "Morphing Jar",
@@ -8293,6 +8515,7 @@
   "1227": {
    "name": "Duelist Pack: Yusei Fudo 3",
    "code": "dp10",
+   "release": "2011-01-21",
    "blueprints": {
     "69398": {
      "name": "Cards of Consonance",
@@ -8317,6 +8540,7 @@
   "1229": {
    "name": "Duel Terminal 4",
    "code": "dt04",
+   "release": "2011-01-25",
    "blueprints": {
     "82555": {
      "name": "Blade Knight",
@@ -8377,6 +8601,7 @@
   "1230": {
    "name": "Storm of Ragnarok",
    "code": "stor",
+   "release": "2011-02-05",
    "blueprints": {
     "80214": {
      "name": "Forbidden Lance",
@@ -8395,6 +8620,7 @@
   "1232": {
    "name": "Demo Pack",
    "code": "dem1",
+   "release": "2011-02-12",
    "blueprints": {
     "79192": {
      "name": "Exiled Force",
@@ -8431,6 +8657,7 @@
   "1233": {
    "name": "Structure Deck: Dragunity Legion",
    "code": "sddl",
+   "release": "2011-03-04",
    "blueprints": {
     "72621": {
      "name": "United We Stand",
@@ -8491,6 +8718,7 @@
   "1236": {
    "name": "Turbo Pack: Booster Five",
    "code": "tu05",
+   "release": "2011-04-09",
    "blueprints": {
     "67872": {
      "name": "Colossal Fighter",
@@ -8539,6 +8767,7 @@
   "1238": {
    "name": "Extreme Victory",
    "code": "exvc",
+   "release": "2011-04-30",
    "blueprints": {
     "82195": {
      "name": "Debunk",
@@ -8551,6 +8780,7 @@
   "1239": {
    "name": "Duelist Pack: Crow",
    "code": "dp11",
+   "release": "2011-05-27",
    "blueprints": {
     "69708": {
      "name": "Blackwing - Gale the Whirlwind",
@@ -8605,6 +8835,7 @@
   "1241": {
    "name": "Duel Terminal 5",
    "code": "dt05",
+   "release": "2011-05-29",
    "blueprints": {
     "80462": {
      "name": "D.D. Crow",
@@ -8642,6 +8873,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/80505/show_trap-stun-duel-terminal-5.jpg"
     },
+    "80521": {
+     "name": "Krebons",
+     "number": "062",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/80521/show_krebons-duel-terminal-5.jpg"
+    },
     "80546": {
      "name": "Magical Android",
      "number": "087",
@@ -8665,6 +8902,7 @@
   "1242": {
    "name": "Structure Deck: Lost Sanctuary",
    "code": "sdls",
+   "release": "2011-06-10",
    "blueprints": {
     "75549": {
      "name": "Shining Angel",
@@ -8708,6 +8946,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75569/show_torrential-tribute-structure-deck-lost-sanctuary.jpg"
     },
+    "75570": {
+     "name": "Beckoning Light",
+     "number": "036",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/75570/show_beckoning-light-structure-deck-lost-sanctuary.jpg"
+    },
     "75572": {
      "name": "Solemn Judgment",
      "number": "038",
@@ -8719,6 +8963,7 @@
   "1243": {
    "name": "Gold Series 4: Pyramids Edition",
    "code": "gld4",
+   "release": "2011-06-24",
    "blueprints": {
     "74945": {
      "name": "Morphing Jar",
@@ -8839,6 +9084,7 @@
   "1244": {
    "name": "Duelist League 12",
    "code": "dl12",
+   "release": "2011-06-01",
    "blueprints": {
     "74134": {
      "name": "Jinzo",
@@ -8864,12 +9110,6 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/74143/show_salvage-blue-duelist-league-12.jpg"
     },
-    "74146": {
-     "name": "Super Solar Nutrient",
-     "number": "017c-u",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/74146/show_super-solar-nutrient-blue-duelist-league-12.jpg"
-    },
     "74147": {
      "name": "Call of the Haunted",
      "number": "018c-u",
@@ -8894,29 +9134,11 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201359/show_salvage-red-duelist-league-12.jpg"
     },
-    "201365": {
-     "name": "Super Solar Nutrient",
-     "number": "017c-g",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/201365/show_super-solar-nutrient-green-duelist-league-12.jpg"
-    },
-    "201366": {
-     "name": "Super Solar Nutrient",
-     "number": "017c-p",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/201366/show_super-solar-nutrient-purple-duelist-league-12.jpg"
-    },
     "201367": {
      "name": "Magic Cylinder",
      "number": "019c-g",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201367/show_magic-cylinder-green-duelist-league-12.jpg"
-    },
-    "201368": {
-     "name": "Super Solar Nutrient",
-     "number": "017c-r",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/201368/show_super-solar-nutrient-red-duelist-league-12.jpg"
     },
     "201369": {
      "name": "Call of the Haunted",
@@ -9013,6 +9235,7 @@
   "1246": {
    "name": "ZEXAL Manga Promos",
    "code": "yzxx",
+   "release": null,
    "blueprints": {
     "69354": {
      "name": "Number 50: Blackship of Corn",
@@ -9025,6 +9248,7 @@
   "1247": {
    "name": "R Comic Book Promos",
    "code": "yrxx",
+   "release": null,
    "blueprints": {
     "70002": {
      "name": "Gorz the Emissary of Darkness",
@@ -9037,6 +9261,7 @@
   "1249": {
    "name": "Starter Deck: Dawn of the Xyz",
    "code": "ys11",
+   "release": "2011-07-08",
    "blueprints": {
     "68991": {
      "name": "Shining Angel",
@@ -9103,6 +9328,7 @@
   "1251": {
    "name": "Generation Force",
    "code": "genf",
+   "release": "2011-08-06",
    "blueprints": {
     "75723": {
      "name": "Elemental HERO Absolute Zero",
@@ -9145,6 +9371,7 @@
   "1252": {
    "name": "Turbo Pack: Booster Six",
    "code": "tu06",
+   "release": "2011-08-04",
    "blueprints": {
     "69795": {
      "name": "Dark Armed Dragon",
@@ -9199,6 +9426,7 @@
   "1253": {
    "name": "Collector's Tins 2011",
    "code": "ct08",
+   "release": "2011-08-25",
    "blueprints": {
     "82772": {
      "name": "Pot of Duality",
@@ -9235,6 +9463,7 @@
   "1254": {
    "name": "Structure Deck: Gates of the Underworld",
    "code": "sdgu",
+   "release": "2011-10-13",
    "blueprints": {
     "86929": {
      "name": "Tragoedia",
@@ -9289,6 +9518,7 @@
   "1255": {
    "name": "Advent Calendar 2011",
    "code": "ac11",
+   "release": null,
    "blueprints": {
     "76664": {
      "name": "Junk Synchron",
@@ -9343,6 +9573,7 @@
   "1256": {
    "name": "Legendary Collection 2: Mega Pack",
    "code": "lcgx",
+   "release": "2011-10-04",
    "blueprints": {
     "76195": {
      "name": "Card Trooper",
@@ -9565,6 +9796,7 @@
   "1258": {
    "name": "Photon Shockwave",
    "code": "phsw",
+   "release": "2011-11-05",
    "blueprints": {
     "73231": {
      "name": "Deep Dark Trap Hole",
@@ -9583,6 +9815,7 @@
   "1260": {
    "name": "Hidden Arsenal 5",
    "code": "ha05",
+   "release": "2011-12-01",
    "blueprints": {
     "80822": {
      "name": "Brionac, Dragon of the Ice Barrier",
@@ -9595,6 +9828,7 @@
   "1261": {
    "name": "Duelist League 13",
    "code": "dl13",
+   "release": "2011-12-01",
    "blueprints": {
     "72664": {
      "name": "Shining Angel",
@@ -9649,6 +9883,7 @@
   "1262": {
    "name": "Order of Chaos",
    "code": "orcs",
+   "release": "2012-01-14",
    "blueprints": {
     "75919": {
      "name": "Photon Thrasher",
@@ -9661,6 +9896,7 @@
   "1263": {
    "name": "Turbo Pack: Booster Seven",
    "code": "tu07",
+   "release": "2012-01-01",
    "blueprints": {
     "83050": {
      "name": "Ally of Justice Catastor",
@@ -9680,6 +9916,12 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/83052/show_ninja-grandmaster-sasuke-turbo-pack-booster-seven.jpg"
     },
+    "83067": {
+     "name": "Herald of Orange Light",
+     "number": "017",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/83067/show_herald-of-orange-light-turbo-pack-booster-seven.jpg"
+    },
     "83068": {
      "name": "Blackwing - Sirocco the Dawn",
      "number": "018",
@@ -9691,6 +9933,7 @@
   "1264": {
    "name": "Structure Deck: Dragons Collide",
    "code": "sddc",
+   "release": "2012-02-03",
    "blueprints": {
     "70879": {
      "name": "Blue-Eyes White Dragon",
@@ -9781,6 +10024,7 @@
   "1265": {
    "name": "Ra Yellow Mega Pack",
    "code": "rymp",
+   "release": "2012-02-17",
    "blueprints": {
     "73448": {
      "name": "Card Trooper",
@@ -9943,6 +10187,7 @@
   "1266": {
    "name": "Duel Terminal 6",
    "code": "dt06",
+   "release": "2012-02-03",
    "blueprints": {
     "82236": {
      "name": "Battle Fader",
@@ -9997,6 +10242,7 @@
   "1268": {
    "name": "Starter Deck: Xyz Symphony",
    "code": "ys12",
+   "release": "2012-04-13",
    "blueprints": {
     "87894": {
      "name": "Cyber Dragon",
@@ -10081,6 +10327,7 @@
   "1269": {
    "name": "Galactic Overlord",
    "code": "gaov",
+   "release": "2012-04-28",
    "blueprints": {
     "63491": {
      "name": "Cardcar D",
@@ -10105,6 +10352,7 @@
   "1270": {
    "name": "Battle Pack: Epic Dawn",
    "code": "bp01",
+   "release": "2012-05-24",
    "blueprints": {
     "65597": {
      "name": "Cyber Jar",
@@ -10213,6 +10461,18 @@
      "number": "018",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/65630/show_caius-the-shadow-monarch-battle-pack-epic-dawn-65630.jpg"
+    },
+    "65631": {
+     "name": "Krebons",
+     "number": "019st",
+     "rarity": "Starfoil Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/65631/show_krebons-battle-pack-epic-dawn.jpg"
+    },
+    "65632": {
+     "name": "Krebons",
+     "number": "019",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/65632/show_krebons-battle-pack-epic-dawn-65632.jpg"
     },
     "65633": {
      "name": "Tragoedia",
@@ -10730,6 +10990,18 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/65940/show_morphing-jar-battle-pack-epic-dawn-65940.jpg"
     },
+    "65949": {
+     "name": "Possessed Dark Soul",
+     "number": "178st",
+     "rarity": "Starfoil Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/65949/show_possessed-dark-soul-battle-pack-epic-dawn.jpg"
+    },
+    "65950": {
+     "name": "Possessed Dark Soul",
+     "number": "178",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/65950/show_possessed-dark-soul-battle-pack-epic-dawn-65950.jpg"
+    },
     "65967": {
      "name": "Night Assailant",
      "number": "187st",
@@ -10783,6 +11055,7 @@
   "1271": {
    "name": "Battle Pack Tournament Prize Cards",
    "code": "batt",
+   "release": "2012-05-29",
    "blueprints": {
     "81994": {
      "name": "Icarus Attack",
@@ -10831,6 +11104,7 @@
   "1272": {
    "name": "Gold Series 5: Haunted Mine",
    "code": "gld5",
+   "release": "2012-06-07",
    "blueprints": {
     "66459": {
      "name": "Blue-Eyes White Dragon",
@@ -10891,6 +11165,7 @@
   "1273": {
    "name": "Structure Deck: Samurai Warlords",
    "code": "sdwa",
+   "release": "2012-06-21",
    "blueprints": {
     "76601": {
      "name": "Dark Hole",
@@ -10915,6 +11190,7 @@
   "1274": {
    "name": "Turbo Pack: Booster Eight",
    "code": "tu08",
+   "release": "2012-06-01",
    "blueprints": {
     "79358": {
      "name": "Skill Drain",
@@ -10933,6 +11209,7 @@
   "1275": {
    "name": "Duelist League 14",
    "code": "dl14",
+   "release": "2012-06-01",
    "blueprints": {
     "73379": {
      "name": "Raiza the Storm Monarch",
@@ -11011,6 +11288,7 @@
   "1277": {
    "name": "Collector's Tins 2012",
    "code": "ct09",
+   "release": "2012-08-10",
    "blueprints": {
     "68388": {
      "name": "Scrap Dragon",
@@ -11041,6 +11319,7 @@
   "1278": {
    "name": "Return of the Duelist",
    "code": "redu",
+   "release": "2012-08-18",
    "blueprints": {
     "72396": {
      "name": "Number 30: Acid Golem of Destruction",
@@ -11101,6 +11380,7 @@
   "1279": {
    "name": "Duel Terminal 7",
    "code": "dt07",
+   "release": "2012-09-28",
    "blueprints": {
     "81361": {
      "name": "Honest",
@@ -11149,6 +11429,7 @@
   "1280": {
    "name": "Legendary Collection 3: Yugi's World",
    "code": "lc03",
+   "release": "2012-09-27",
    "blueprints": {
     "87874": {
      "name": "Five-Headed Dragon",
@@ -11161,6 +11442,7 @@
   "1281": {
    "name": "Legendary Collection 3: Mega Pack",
    "code": "lcyw",
+   "release": "2012-09-29",
    "blueprints": {
     "63131": {
      "name": "Kuriboh",
@@ -11498,6 +11780,12 @@
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/63404/show_compulsory-evacuation-device-legendary-collection-3-mega-pack.jpg"
     },
+    "63406": {
+     "name": "Beckoning Light",
+     "number": "293",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/63406/show_beckoning-light-legendary-collection-3-mega-pack.jpg"
+    },
     "63408": {
      "name": "Mind Crush",
      "number": "295",
@@ -11533,6 +11821,7 @@
   "1282": {
    "name": "Structure Deck: Realm of the Sea Emperor",
    "code": "sdre",
+   "release": "2012-10-11",
    "blueprints": {
     "86712": {
      "name": "Spined Gillman",
@@ -11587,6 +11876,7 @@
   "1283": {
    "name": "Abyss Rising",
    "code": "abyr",
+   "release": "2012-11-03",
    "blueprints": {
     "86627": {
      "name": "Gagaga Cowboy",
@@ -11605,6 +11895,7 @@
   "1284": {
    "name": "Astral Pack One",
    "code": "ap01",
+   "release": "2012-11-23",
    "blueprints": {
     "65570": {
      "name": "Tsukuyomi",
@@ -11641,6 +11932,7 @@
   "1285": {
    "name": "Duelist League 15",
    "code": "dl15",
+   "release": "2012-12-15",
    "blueprints": {
     "81006": {
      "name": "Skilled Dark Magician",
@@ -11767,6 +12059,7 @@
   "1286": {
    "name": "Cosmo Blazer",
    "code": "cblz",
+   "release": "2013-01-19",
    "blueprints": {
     "87399": {
      "name": "Diamond Dire Wolf",
@@ -11797,6 +12090,7 @@
   "1287": {
    "name": "Yu-Gi-Oh! The Official Magazine Promos",
    "code": "ygmu",
+   "release": null,
    "blueprints": {
     "82927": {
      "name": "Dark End Dragon",
@@ -11809,6 +12103,7 @@
   "1288": {
    "name": "Structure Deck: Onslaught of the Fire Kings",
    "code": "sdok",
+   "release": "2013-02-08",
    "blueprints": {
     "74652": {
      "name": "Pot of Duality",
@@ -11839,6 +12134,7 @@
   "1289": {
    "name": "Star Pack 2013",
    "code": "sp13",
+   "release": "2013-03-01",
    "blueprints": {
     "73743": {
      "name": "One for One",
@@ -11857,6 +12153,7 @@
   "1290": {
    "name": "2013 Zexal Collection Tin",
    "code": "ztin",
+   "release": "2013-03-07",
    "blueprints": {
     "65119": {
      "name": "Number 61: Volcasaurus",
@@ -11869,6 +12166,7 @@
   "1291": {
    "name": "Hidden Arsenal 7",
    "code": "ha07",
+   "release": "2013-04-26",
    "blueprints": {
     "76460": {
      "name": "Lavalval Chain",
@@ -11899,6 +12197,7 @@
   "1292": {
    "name": "Astral Pack Two",
    "code": "ap02",
+   "release": "2013-04-19",
    "blueprints": {
     "72170": {
      "name": "Geargiaccelerator",
@@ -11935,6 +12234,7 @@
   "1293": {
    "name": "Lord of the Tachyon Galaxy",
    "code": "ltgy",
+   "release": "2013-05-11",
    "blueprints": {
     "71099": {
      "name": "Redox, Dragon Ruler of Boulders",
@@ -11977,6 +12277,7 @@
   "1295": {
    "name": "Super Starter: V for Victory",
    "code": "ys13",
+   "release": "2013-06-14",
    "blueprints": {
     "85808": {
      "name": "Number 30: Acid Golem of Destruction",
@@ -12031,6 +12332,7 @@
   "1296": {
    "name": "Battle Pack 2: War of the Giants",
    "code": "bp02",
+   "release": "2013-06-28",
    "blueprints": {
     "72692": {
      "name": "Magician of Faith",
@@ -12199,6 +12501,18 @@
      "number": "054",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/72791/show_evil-hero-malicious-edge-battle-pack-2-war-of-the-giants-72791.jpg"
+    },
+    "72818": {
+     "name": "Krebons",
+     "number": "068m",
+     "rarity": "Mosaic Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/72818/show_krebons-battle-pack-2-war-of-the-giants.jpg"
+    },
+    "72819": {
+     "name": "Krebons",
+     "number": "068",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/72819/show_krebons-battle-pack-2-war-of-the-giants-72819.jpg"
     },
     "72824": {
      "name": "Plaguespreader Zombie",
@@ -12445,6 +12759,7 @@
   "1297": {
    "name": "Duelist League 16",
    "code": "dl16",
+   "release": "2013-07-01",
    "blueprints": {
     "80994": {
      "name": "Geargiano",
@@ -12499,6 +12814,7 @@
   "1298": {
    "name": "Number Hunters",
    "code": "numh",
+   "release": "2013-07-12",
    "blueprints": {
     "84309": {
      "name": "Number 85: Crazy Box",
@@ -12517,6 +12833,7 @@
   "1299": {
    "name": "Judgment of the Light",
    "code": "jotl",
+   "release": "2013-08-03",
    "blueprints": {
     "75609": {
      "name": "Flying \"C\"",
@@ -12571,6 +12888,7 @@
   "1300": {
    "name": "Collector's Tins 2013",
    "code": "ct10",
+   "release": "2013-08-30",
    "blueprints": {
     "75516": {
      "name": "Tidal, Dragon Ruler of Waterfalls",
@@ -12631,6 +12949,7 @@
   "1301": {
    "name": "Structure Deck: Saga of Blue-Eyes White Dragon",
    "code": "sdbe",
+   "release": "2013-09-12",
    "blueprints": {
     "78123": {
      "name": "Blue-Eyes White Dragon",
@@ -12715,30 +13034,20 @@
   "1302": {
    "name": "Astral Pack Three",
    "code": "ap03",
+   "release": "2013-09-13",
    "blueprints": {
     "78565": {
      "name": "Fire Formation - Tenki",
      "number": "003ul",
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/78565/show_fire-formation-tenki-astral-pack-three.jpg"
-    },
-    "78569": {
-     "name": "Miracle Fertilizer",
-     "number": "007",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/78569/show_miracle-fertilizer-astral-pack-three.jpg"
-    },
-    "78586": {
-     "name": "Super Solar Nutrient",
-     "number": "024",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/78586/show_super-solar-nutrient-astral-pack-three.jpg"
     }
    }
   },
   "1304": {
    "name": "Legendary Collection 4: Mega Pack",
    "code": "lcjw",
+   "release": "2013-10-11",
    "blueprints": {
     "76771": {
      "name": "Jinzo",
@@ -12943,6 +13252,7 @@
   "1305": {
    "name": "Shadow Specters",
    "code": "shsp",
+   "release": "2013-11-02",
    "blueprints": {
     "64073": {
      "name": "Stardust Dragon",
@@ -12985,6 +13295,7 @@
   "1306": {
    "name": "Starter Deck: Kaiba Reloaded",
    "code": "yskr",
+   "release": "2013-12-06",
    "blueprints": {
     "86173": {
      "name": "Blue-Eyes White Dragon",
@@ -13057,6 +13368,7 @@
   "1307": {
    "name": "Starter Deck: Yugi Reloaded",
    "code": "ysyr",
+   "release": "2013-12-06",
    "blueprints": {
     "86045": {
      "name": "Kuriboh",
@@ -13135,6 +13447,7 @@
   "1308": {
    "name": "Duelist League 17",
    "code": "dl17",
+   "release": "2013-12-13",
    "blueprints": {
     "69059": {
      "name": "Blackwing - Sirocco the Dawn",
@@ -13213,6 +13526,7 @@
   "1309": {
    "name": "Battle Pack 2: War of the Giants - Round 2",
    "code": "bpw2",
+   "release": "2014-01-17",
    "blueprints": {
     "84037": {
      "name": "Berserk Gorilla",
@@ -13261,6 +13575,7 @@
   "1310": {
    "name": "War of the Giants Reinforcements",
    "code": "wgrt",
+   "release": "2014-01-17",
    "blueprints": {
     "83545": {
      "name": "Berserk Gorilla",
@@ -13309,6 +13624,7 @@
   "1311": {
    "name": "Legacy of the Valiant",
    "code": "lval",
+   "release": "2014-01-18",
    "blueprints": {
     "71505": {
      "name": "Number 101: Silent Honor ARK",
@@ -13345,6 +13661,7 @@
   "1312": {
    "name": "Astral Pack Four",
    "code": "ap04",
+   "release": "2014-02-07",
    "blueprints": {
     "67602": {
      "name": "Dandylion",
@@ -13405,6 +13722,7 @@
   "1313": {
    "name": "Structure Deck: Cyber Dragon Revolution",
    "code": "sdcr",
+   "release": "2014-02-06",
    "blueprints": {
     "81519": {
      "name": "Cyber Dragon",
@@ -13477,6 +13795,7 @@
   "1314": {
    "name": "Star Pack 2014",
    "code": "sp14",
+   "release": "2014-02-21",
    "blueprints": {
     "64564": {
      "name": "Photon Thrasher",
@@ -13507,6 +13826,7 @@
   "1315": {
    "name": "Premium Gold",
    "code": "pgld",
+   "release": "2014-03-28",
    "blueprints": {
     "83887": {
      "name": "Number 82: Heartlandraco",
@@ -13753,6 +14073,7 @@
   "1316": {
    "name": "Fire Fists Special Edition",
    "code": "ffse",
+   "release": "2014-04-04",
    "blueprints": {
     "82929": {
      "name": "Fire Formation - Tenki",
@@ -13765,6 +14086,7 @@
   "1318": {
    "name": "Dragons of Legend",
    "code": "drlg",
+   "release": "2014-04-25",
    "blueprints": {
     "70804": {
      "name": "Soul Charge",
@@ -13795,6 +14117,7 @@
   "1319": {
    "name": "Primal Origin",
    "code": "prio",
+   "release": "2014-01-01",
    "blueprints": {
     "83115": {
      "name": "Artifact Scythe",
@@ -13873,6 +14196,7 @@
   "1321": {
    "name": "Structure Deck: The Realm of Light",
    "code": "sdli",
+   "release": "2014-06-27",
    "blueprints": {
     "84926": {
      "name": "Judgment Dragon",
@@ -13970,6 +14294,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/84951/show_foolish-burial-structure-deck-the-realm-of-light.jpg"
     },
+    "84955": {
+     "name": "Beckoning Light",
+     "number": "033",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/84955/show_beckoning-light-structure-deck-the-realm-of-light.jpg"
+    },
     "84957": {
      "name": "Breakthrough Skill",
      "number": "035",
@@ -13981,6 +14311,7 @@
   "1322": {
    "name": "Duelist League 18",
    "code": "dl18",
+   "release": "2014-06-27",
    "blueprints": {
     "70940": {
      "name": "Dandylion",
@@ -14155,6 +14486,7 @@
   "1323": {
    "name": "Super Starter: Space-Time Showdown",
    "code": "ys14",
+   "release": "2014-07-10",
    "blueprints": {
     "75348": {
      "name": "Magic Cylinder",
@@ -14263,6 +14595,7 @@
   "1324": {
    "name": "Astral Pack Five",
    "code": "ap05",
+   "release": "2014-07-25",
    "blueprints": {
     "79278": {
      "name": "Gagaga Cowboy",
@@ -14294,12 +14627,6 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/79287/show_charge-of-the-light-brigade-astral-pack-five.jpg"
     },
-    "79291": {
-     "name": "Copy Plant",
-     "number": "015",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/79291/show_copy-plant-astral-pack-five.jpg"
-    },
     "79297": {
      "name": "Soul Exchange",
      "number": "021",
@@ -14317,6 +14644,7 @@
   "1325": {
    "name": "Battle Pack 3: Monster League",
    "code": "bp03",
+   "release": "2014-07-31",
    "blueprints": {
     "66803": {
      "name": "Breaker the Magical Warrior",
@@ -14365,6 +14693,18 @@
      "number": "042",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66878/show_jain-lightsworn-paladin-battle-pack-3-monster-league-66878.jpg"
+    },
+    "66893": {
+     "name": "Herald of Orange Light",
+     "number": "050sh",
+     "rarity": "Shatterfoil Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66893/show_herald-of-orange-light-battle-pack-3-monster-league.jpg"
+    },
+    "66894": {
+     "name": "Herald of Orange Light",
+     "number": "050",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66894/show_herald-of-orange-light-battle-pack-3-monster-league-66894.jpg"
     },
     "66907": {
      "name": "Koa'ki Meiru Drago",
@@ -14492,18 +14832,6 @@
      "rarity": "Shatterfoil Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/67097/show_mark-of-the-rose-battle-pack-3-monster-league-67097.jpg"
     },
-    "67100": {
-     "name": "Miracle Fertilizer",
-     "number": "162",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/67100/show_miracle-fertilizer-battle-pack-3-monster-league.jpg"
-    },
-    "67101": {
-     "name": "Miracle Fertilizer",
-     "number": "162sh",
-     "rarity": "Shatterfoil Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/67101/show_miracle-fertilizer-battle-pack-3-monster-league-67101.jpg"
-    },
     "67104": {
      "name": "Forbidden Chalice",
      "number": "164",
@@ -14557,6 +14885,7 @@
   "1328": {
    "name": "2014 Mega-Tins Mega-Pack",
    "code": "mp14",
+   "release": "2014-08-28",
    "blueprints": {
     "84366": {
      "name": "Mecha Phantom Beast Dracossack",
@@ -14629,6 +14958,7 @@
   "1329": {
    "name": "Advent Calendar 2014",
    "code": "ac14",
+   "release": null,
    "blueprints": {
     "69774": {
      "name": "Mechquipped Angineer",
@@ -14647,6 +14977,7 @@
   "1330": {
    "name": "Structure Deck: Geargia Rampage",
    "code": "sdgr",
+   "release": "2014-10-16",
    "blueprints": {
     "80663": {
      "name": "Geargiano",
@@ -14725,6 +15056,7 @@
   "1331": {
    "name": "Legendary Collection 5D's",
    "code": "lc05",
+   "release": "2014-10-23",
    "blueprints": {
     "80353": {
      "name": "Black Rose Dragon",
@@ -14737,6 +15069,7 @@
   "1332": {
    "name": "Legendary Collection 5D's: Mega Pack",
    "code": "lc5d",
+   "release": "2014-10-23",
    "blueprints": {
     "69449": {
      "name": "Junk Synchron",
@@ -14918,6 +15251,12 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/69677/show_maxx-c-legendary-collection-5d-s-mega-pack.jpg"
     },
+    "69680": {
+     "name": "Avenging Knight Parshath",
+     "number": "230",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/69680/show_avenging-knight-parshath-legendary-collection-5d-s-mega-pack.jpg"
+    },
     "69681": {
      "name": "Goyo Guardian",
      "number": "231",
@@ -14983,6 +15322,7 @@
   "1334": {
    "name": "Noble Knights of the Round Table Box Set",
    "code": "nkrt",
+   "release": "2014-11-20",
    "blueprints": {
     "83084": {
      "name": "Honest",
@@ -15079,6 +15419,7 @@
   "1335": {
    "name": "Astral Pack Six",
    "code": "ap06",
+   "release": "2014-12-05",
    "blueprints": {
     "79623": {
      "name": "Number 11: Big Eye",
@@ -15133,6 +15474,7 @@
   "1337": {
    "name": "Structure Deck: HERO Strike",
    "code": "sdhs",
+   "release": "2015-01-29",
    "blueprints": {
     "86223": {
      "name": "Elemental HERO Ocean",
@@ -15205,6 +15547,7 @@
   "1338": {
    "name": "The Secret Forces",
    "code": "thsf",
+   "release": "2015-02-12",
    "blueprints": {
     "62747": {
      "name": "Necro Gardna",
@@ -15265,6 +15608,7 @@
   "1339": {
    "name": "Premium Gold 2",
    "code": "pgl2",
+   "release": "2015-03-19",
    "blueprints": {
     "81716": {
      "name": "Sinister Serpent",
@@ -15469,6 +15813,7 @@
   "1340": {
    "name": "Demo Deck 2015",
    "code": "dem2",
+   "release": "2015-03-30",
    "blueprints": {
     "75007": {
      "name": "Sakuretsu Armor",
@@ -15487,6 +15832,7 @@
   "1343": {
    "name": "2-Player Starter Deck Yuya & Declan",
    "code": "ys15",
+   "release": "2015-05-28",
    "blueprints": {
     "79239": {
      "name": "Dust Tornado",
@@ -15559,6 +15905,7 @@
   "1344": {
    "name": "Astral Pack Seven",
    "code": "ap07",
+   "release": "2015-06-04",
    "blueprints": {
     "70301": {
      "name": "Gaia Dragon, the Thunder Charger",
@@ -15595,6 +15942,7 @@
   "1345": {
    "name": "Star Pack Arc-V",
    "code": "sp15",
+   "release": "2015-06-12",
    "blueprints": {
     "72258": {
      "name": "Mobius the Frost Monarch",
@@ -15625,6 +15973,7 @@
   "1348": {
    "name": "Structure Deck: Synchron Extreme",
    "code": "sdse",
+   "release": "2015-08-27",
    "blueprints": {
     "76624": {
      "name": "Junk Synchron",
@@ -15679,6 +16028,7 @@
   "1350": {
    "name": "2015 Mega-Tin Mega Pack",
    "code": "mp15",
+   "release": "2015-09-17",
    "blueprints": {
     "79802": {
      "name": "Artifact Scythe",
@@ -15733,12 +16083,19 @@
   "1351": {
    "name": "High-Speed Riders",
    "code": "hsrd",
+   "release": "2015-10-01",
    "blueprints": {
     "86413": {
      "name": "Red Dragon Archfiend",
      "number": "023",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86413/show_red-dragon-archfiend-high-speed-riders.jpg"
+    },
+    "86436": {
+     "name": "Krebons",
+     "number": "046",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86436/show_krebons-high-speed-riders.jpg"
     },
     "86441": {
      "name": "Cardcar D",
@@ -15769,6 +16126,7 @@
   "1352": {
    "name": "Astral Pack Eight",
    "code": "ap08",
+   "release": "2015-10-23",
    "blueprints": {
     "74180": {
      "name": "Mystical Space Typhoon",
@@ -15799,6 +16157,7 @@
   "1354": {
    "name": "Yugi's Legendary Decks",
    "code": "ygld",
+   "release": "2015-11-12",
    "blueprints": {
     "77049": {
      "name": "Swords of Revealing Light",
@@ -15901,6 +16260,7 @@
   "1355": {
    "name": "Structure Deck: Master of Pendulum",
    "code": "sdmp",
+   "release": "2015-12-03",
    "blueprints": {
     "78535": {
      "name": "Lyla, Lightsworn Sorceress",
@@ -15937,6 +16297,7 @@
   "1356": {
    "name": "Duelist Pack: Battle City",
    "code": "dpbc",
+   "release": "2015-06-19",
    "blueprints": {
     "73884": {
      "name": "Kuriboh",
@@ -15985,6 +16346,7 @@
   "1358": {
    "name": "Demo Deck 2016",
    "code": "dem3",
+   "release": "2016-01-14",
    "blueprints": {
     "77528": {
      "name": "Dark Hole",
@@ -16009,6 +16371,7 @@
   "1359": {
    "name": "Structure Deck: Emperor of Darkness",
    "code": "sr01",
+   "release": "2016-01-28",
    "blueprints": {
     "66313": {
      "name": "Caius the Shadow Monarch",
@@ -16075,6 +16438,7 @@
   "1360": {
    "name": "Wing Raiders",
    "code": "wira",
+   "release": "2016-02-11",
    "blueprints": {
     "84259": {
      "name": "Gagaga Cowboy",
@@ -16141,6 +16505,7 @@
   "1361": {
    "name": "Premium Gold: Infinite Gold",
    "code": "pgl3",
+   "release": "2016-03-17",
    "blueprints": {
     "78632": {
      "name": "Fire Hand",
@@ -16243,6 +16608,7 @@
   "1362": {
    "name": "OTS Tournament Pack 1",
    "code": "op01",
+   "release": "2016-03-18",
    "blueprints": {
     "87213": {
      "name": "Vanity's Fiend",
@@ -16273,6 +16639,7 @@
   "1363": {
    "name": "Millennium Pack",
    "code": "mil1",
+   "release": "2016-04-14",
    "blueprints": {
     "82464": {
      "name": "Five-Headed Dragon",
@@ -16315,6 +16682,7 @@
   "1365": {
    "name": "Starter Deck: Yuya",
    "code": "ys16",
+   "release": "2016-05-26",
    "blueprints": {
     "71042": {
      "name": "Mystical Space Typhoon",
@@ -16357,6 +16725,7 @@
   "1366": {
    "name": "Structure Deck: Rise of the True Dragons",
    "code": "sr02",
+   "release": "2016-07-07",
    "blueprints": {
     "73948": {
      "name": "Red-Eyes Darkness Metal Dragon",
@@ -16423,6 +16792,7 @@
   "1367": {
    "name": "OTS Tournament Pack 2",
    "code": "op02",
+   "release": "2016-07-15",
    "blueprints": {
     "81339": {
      "name": "Mask of Restrict",
@@ -16447,6 +16817,7 @@
   "1368": {
    "name": "The Dark Side of Dimensions Movie Pack",
    "code": "mvp1",
+   "release": "2016-07-21",
    "blueprints": {
     "68198": {
      "name": "Blue-Eyes White Dragon",
@@ -16489,6 +16860,7 @@
   "1370": {
    "name": "Dragons of Legend: Unleashed",
    "code": "drl3",
+   "release": "2016-08-18",
    "blueprints": {
     "65439": {
      "name": "Soul Charge",
@@ -16507,6 +16879,7 @@
   "1371": {
    "name": "2016 Mega-Tins",
    "code": "ct13",
+   "release": "2016-09-01",
    "blueprints": {
     "64779": {
      "name": "Blue-Eyes White Dragon",
@@ -16519,6 +16892,7 @@
   "1373": {
    "name": "Duelist Pack: Rivals of the Pharaoh",
    "code": "dprp",
+   "release": "2016-09-15",
    "blueprints": {
     "81609": {
      "name": "Sangan",
@@ -16537,6 +16911,7 @@
   "1374": {
    "name": "Legendary Decks II",
    "code": "ldk2",
+   "release": "2016-10-06",
    "blueprints": {
     "81820": {
      "name": "Gold Sarcophagus",
@@ -16603,12 +16978,6 @@
      "number": "K23",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81890/show_enemy-controller-legendary-decks-ii.jpg"
-    },
-    "81893": {
-     "name": "Supervise",
-     "number": "J31",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/81893/show_supervise-legendary-decks-ii.jpg"
     },
     "81897": {
      "name": "The White Stone of Legend",
@@ -16681,6 +17050,7 @@
   "1375": {
    "name": "Structure Deck: Yugi Muto",
    "code": "sdmy",
+   "release": "2016-10-20",
    "blueprints": {
     "76723": {
      "name": "Kuriboh",
@@ -16717,6 +17087,7 @@
   "1376": {
    "name": "Structure Deck: Seto Kaiba",
    "code": "sdks",
+   "release": "2016-10-20",
    "blueprints": {
     "68943": {
      "name": "Blue-Eyes White Dragon",
@@ -16765,6 +17136,7 @@
   "1378": {
    "name": "Destiny Soldiers",
    "code": "deso",
+   "release": "2016-11-17",
    "blueprints": {
     "83812": {
      "name": "Destiny HERO - Malicious",
@@ -16789,12 +17161,19 @@
      "number": "051",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/83853/show_trade-in-destiny-soldiers.jpg"
+    },
+    "83862": {
+     "name": "Dark Illusion",
+     "number": "060",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/83862/show_dark-illusion-destiny-soldiers.jpg"
     }
    }
   },
   "1379": {
    "name": "OTS Tournament Pack 3",
    "code": "op03",
+   "release": "2016-11-17",
    "blueprints": {
     "67950": {
      "name": "Swap Frog",
@@ -16831,6 +17210,7 @@
   "1380": {
    "name": "Structure Deck: Pendulum Domination",
    "code": "sdpd",
+   "release": "2017-01-19",
    "blueprints": {
     "71825": {
      "name": "Dark Armed Dragon",
@@ -16873,6 +17253,7 @@
   "1382": {
    "name": "Fusion Enforcers",
    "code": "fuen",
+   "release": "2017-02-23",
    "blueprints": {
     "71788": {
      "name": "Instant Fusion",
@@ -16898,29 +17279,18 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/71793/show_elemental-hero-prisma-fusion-enforcers.jpg"
     },
-    "71799": {
-     "name": "Miracle Fertilizer",
-     "number": "053",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/71799/show_miracle-fertilizer-fusion-enforcers.jpg"
-    },
     "71800": {
      "name": "Mark of the Rose",
      "number": "054",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/71800/show_mark-of-the-rose-fusion-enforcers.jpg"
-    },
-    "71801": {
-     "name": "Super Solar Nutrient",
-     "number": "055",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/71801/show_super-solar-nutrient-fusion-enforcers.jpg"
     }
    }
   },
   "1384": {
    "name": "Duelist Saga",
    "code": "dusa",
+   "release": "2017-03-30",
    "blueprints": {
     "79534": {
      "name": "Blue-Eyes White Dragon",
@@ -17131,6 +17501,7 @@
   "1385": {
    "name": "OTS Tournament Pack 4",
    "code": "op04",
+   "release": "2017-04-06",
    "blueprints": {
     "80324": {
      "name": "Instant Fusion",
@@ -17149,6 +17520,7 @@
   "1386": {
    "name": "Structure Deck: Machine Reactor",
    "code": "sr03",
+   "release": "2017-04-13",
    "blueprints": {
     "64328": {
      "name": "Card Trooper",
@@ -17185,6 +17557,7 @@
   "1387": {
    "name": "Structure Deck: Dinosmasher's Fury",
    "code": "sr04",
+   "release": "2017-04-13",
    "blueprints": {
     "74116": {
      "name": "Burial from a Different Dimension",
@@ -17197,6 +17570,7 @@
   "1391": {
    "name": "Battles of Legend: Light's Revenge",
    "code": "bllr",
+   "release": "2017-07-06",
    "blueprints": {
     "80595": {
      "name": "Lyla, Lightsworn Sorceress",
@@ -17275,6 +17649,7 @@
   "1392": {
    "name": "Starter Deck: Link Strike",
    "code": "ys17",
+   "release": "2017-07-20",
    "blueprints": {
     "72357": {
      "name": "Cyber Dragon",
@@ -17401,6 +17776,7 @@
   "1394": {
    "name": "OTS Tournament Pack 5",
    "code": "op05",
+   "release": "2017-08-03",
    "blueprints": {
     "87646": {
      "name": "Elemental HERO Absolute Zero",
@@ -17419,6 +17795,7 @@
   "1395": {
    "name": "World Championship Celebration Promos",
    "code": "wccp",
+   "release": null,
    "blueprints": {
     "64186": {
      "name": "Blue-Eyes White Dragon",
@@ -17437,6 +17814,7 @@
   "1397": {
    "name": "2017 Mega-Tins",
    "code": "ct14",
+   "release": "2017-08-24",
    "blueprints": {
     "85926": {
      "name": "Blue-Eyes White Dragon",
@@ -17449,6 +17827,7 @@
   "1398": {
    "name": "Legendary Duelists",
    "code": "ledu",
+   "release": "2017-09-07",
    "blueprints": {
     "82513": {
      "name": "Amazoness Archer",
@@ -17467,6 +17846,7 @@
   "1400": {
    "name": "Legendary Dragon Decks",
    "code": "ledd",
+   "release": "2017-10-05",
    "blueprints": {
     "66680": {
      "name": "Breaker the Magical Warrior",
@@ -17533,6 +17913,7 @@
   "1402": {
    "name": "Structure Deck: Cyberse Link",
    "code": "sdcl",
+   "release": "2017-11-02",
    "blueprints": {
     "87169": {
      "name": "Tragoedia",
@@ -17587,18 +17968,26 @@
   "1403": {
    "name": "Spirit Warriors",
    "code": "spwa",
+   "release": "2017-11-16",
    "blueprints": {
     "70287": {
      "name": "Honest",
      "number": "047",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/70287/show_honest-spirit-warriors.jpg"
+    },
+    "70297": {
+     "name": "Beckoning Light",
+     "number": "057",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/70297/show_beckoning-light-spirit-warriors.jpg"
     }
    }
   },
   "1404": {
    "name": "Kaiba's Collector Box",
    "code": "kacb",
+   "release": "2017-11-17",
    "blueprints": {
     "73643": {
      "name": "Blue-Eyes White Dragon",
@@ -17617,6 +18006,7 @@
   "1406": {
    "name": "Advanced Demo Deck Extra Pack",
    "code": "dem4",
+   "release": "2018-01-06",
    "blueprints": {
     "72198": {
      "name": "Gaia Knight, the Force of Earth",
@@ -17629,12 +18019,19 @@
   "1407": {
    "name": "Structure Deck: Wave of Light",
    "code": "sr05",
+   "release": "2018-01-18",
    "blueprints": {
     "86014": {
      "name": "Honest",
      "number": "018",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86014/show_honest-structure-deck-wave-of-light.jpg"
+    },
+    "86015": {
+     "name": "Herald of Orange Light",
+     "number": "019",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86015/show_herald-of-orange-light-structure-deck-wave-of-light.jpg"
     },
     "86033": {
      "name": "Solemn Warning",
@@ -17647,6 +18044,7 @@
   "1409": {
    "name": "Lost Art Promos",
    "code": "lart",
+   "release": "2018-02-01",
    "blueprints": {
     "87206": {
      "name": "Ring of Destruction",
@@ -17737,6 +18135,7 @@
   "1410": {
    "name": "Legendary Duelists: Ancient Millennium",
    "code": "led2",
+   "release": "2018-02-22",
    "blueprints": {
     "71567": {
      "name": "Thousand-Eyes Restrict",
@@ -17767,6 +18166,7 @@
   "1411": {
    "name": "Legendary Collection Kaiba Mega Pack",
    "code": "lckc",
+   "release": "2018-03-08",
    "blueprints": {
     "79378": {
      "name": "Blue-Eyes White Dragon",
@@ -17887,7 +18287,14 @@
   "1414": {
    "name": "OTS Tournament Pack 7",
    "code": "op07",
+   "release": "2018-04-13",
    "blueprints": {
+    "64835": {
+     "name": "Herald of Orange Light",
+     "number": "001ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/64835/show_herald-of-orange-light-ots-tournament-pack-7.jpg"
+    },
     "64860": {
      "name": "Gatling Dragon",
      "number": "026",
@@ -17899,6 +18306,7 @@
   "1415": {
    "name": "Structure Deck: Lair of Darkness",
    "code": "sr06",
+   "release": "2018-04-19",
    "blueprints": {
     "68532": {
      "name": "Vanity's Fiend",
@@ -17929,6 +18337,7 @@
   "1417": {
    "name": "Dark Saviors",
    "code": "dasa",
+   "release": "2018-05-24",
    "blueprints": {
     "74346": {
      "name": "Armageddon Knight",
@@ -17977,6 +18386,7 @@
   "1418": {
    "name": "Battles of Legend: Relentless Revenge",
    "code": "blrr",
+   "release": "2018-06-28",
    "blueprints": {
     "68452": {
      "name": "Torrential Tribute",
@@ -18013,6 +18423,7 @@
   "1419": {
    "name": "Starter Deck: Codebreaker",
    "code": "ys18",
+   "release": "2018-07-12",
    "blueprints": {
     "74058": {
      "name": "Cyber Dragon",
@@ -18097,6 +18508,7 @@
   "1421": {
    "name": "Structure Deck: Powercode Link",
    "code": "sdpl",
+   "release": "2018-08-09",
    "blueprints": {
     "77597": {
      "name": "Forbidden Chalice",
@@ -18157,6 +18569,7 @@
   "1423": {
    "name": "OTS Tournament Pack 8",
    "code": "op08",
+   "release": "2018-08-17",
    "blueprints": {
     "75192": {
      "name": "Scapegoat",
@@ -18175,6 +18588,7 @@
   "1426": {
    "name": "Legendary Duelists: White Dragon Abyss",
    "code": "led3",
+   "release": "2018-09-27",
    "blueprints": {
     "80931": {
      "name": "Blue-Eyes White Dragon",
@@ -18211,6 +18625,7 @@
   "1427": {
    "name": "Legendary Hero Decks",
    "code": "lehd",
+   "release": "2018-10-04",
    "blueprints": {
     "64904": {
      "name": "Forbidden Chalice",
@@ -18307,6 +18722,7 @@
   "1429": {
    "name": "Advent Calendar 2018",
    "code": "ac18",
+   "release": "2018-10-25",
    "blueprints": {
     "75176": {
      "name": "Number 82: Heartlandraco",
@@ -18325,6 +18741,7 @@
   "1430": {
    "name": "Structure Deck: Zombie Horde",
    "code": "sr07",
+   "release": "2018-11-01",
    "blueprints": {
     "74032": {
      "name": "Foolish Burial",
@@ -18349,6 +18766,7 @@
   "1431": {
    "name": "Hidden Summoners",
    "code": "hisu",
+   "release": "2018-11-15",
    "blueprints": {
     "81501": {
      "name": "Phoenix Wing Wind Blast",
@@ -18373,6 +18791,7 @@
   "1432": {
    "name": "OTS Tournament Pack 9",
    "code": "op09",
+   "release": "2018-12-06",
    "blueprints": {
     "83765": {
      "name": "Elemental HERO Stratos",
@@ -18403,6 +18822,7 @@
   "1433": {
    "name": "Legendary Duelists: Sisters of the Rose",
    "code": "led4",
+   "release": "2019-01-10",
    "blueprints": {
     "77489": {
      "name": "Black Rose Dragon",
@@ -18421,6 +18841,7 @@
   "1434": {
    "name": "Speed Duel Starter Decks: Duelists of Tomorrow",
    "code": "ss02",
+   "release": "2019-01-24",
    "blueprints": {
     "78742": {
      "name": "Blue-Eyes White Dragon",
@@ -18433,6 +18854,7 @@
   "1435": {
    "name": "Speed Duel Starter Decks: Destiny Masters",
    "code": "ss01",
+   "release": "2019-01-24",
    "blueprints": {
     "64363": {
      "name": "Jar of Greed",
@@ -18451,6 +18873,7 @@
   "1437": {
    "name": "Structure Deck: Soulburner",
    "code": "sdsb",
+   "release": "2019-02-14",
    "blueprints": {
     "78096": {
      "name": "Monster Reincarnation",
@@ -18475,6 +18898,7 @@
   "1438": {
    "name": "The Infinity Chasers",
    "code": "inch",
+   "release": "2019-03-21",
    "blueprints": {
     "77236": {
      "name": "Hidden Armory",
@@ -18499,18 +18923,26 @@
   "1439": {
    "name": "Arena of Lost Souls",
    "code": "sbls",
+   "release": "2019-03-28",
    "blueprints": {
     "72204": {
      "name": "Call of the Haunted",
      "number": "003",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/72204/show_call-of-the-haunted-skill-arena-of-lost-souls.png"
+    },
+    "72209": {
+     "name": "Possessed Dark Soul",
+     "number": "003",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/72209/show_possessed-dark-soul-arena-of-lost-souls.png"
     }
    }
   },
   "1440": {
    "name": "Duel Power",
    "code": "dupo",
+   "release": "2019-04-03",
    "blueprints": {
     "66404": {
      "name": "Miracle Fusion",
@@ -18535,6 +18967,7 @@
   "1441": {
    "name": "OTS Tournament Pack 10",
    "code": "op10",
+   "release": "2019-04-18",
    "blueprints": {
     "84971": {
      "name": "Breaker the Magical Warrior",
@@ -18565,6 +18998,7 @@
   "1442": {
    "name": "Speed Duel Tournament Pack 1",
    "code": "stp1",
+   "release": "2019-04-18",
    "blueprints": {
     "69365": {
      "name": "Blue-Eyes White Dragon",
@@ -18577,6 +19011,7 @@
   "1443": {
    "name": "Structure Deck: Order of the Spellcasters",
    "code": "sr08",
+   "release": "2019-04-19",
    "blueprints": {
     "66608": {
      "name": "Magician of Faith",
@@ -18589,6 +19024,7 @@
   "1445": {
    "name": "Attack from the Deep",
    "code": "sbad",
+   "release": "2019-05-30",
    "blueprints": {
     "65069": {
      "name": "Magician of Faith",
@@ -18631,6 +19067,7 @@
   "1447": {
    "name": "Battles of Legend: Hero's Revenge",
    "code": "blhr",
+   "release": "2019-07-11",
    "blueprints": {
     "78317": {
      "name": "Five-Headed Dragon",
@@ -18673,6 +19110,7 @@
   "1449": {
    "name": "Scars of Battle",
    "code": "sbsc",
+   "release": "2019-08-01",
    "blueprints": {
     "80309": {
      "name": "Dekoichi the Battlechanted Locomotive",
@@ -18685,6 +19123,7 @@
   "1452": {
    "name": "OTS Tournament Pack 11",
    "code": "op11",
+   "release": "2019-08-15",
    "blueprints": {
     "64428": {
      "name": "Cyber Dragon",
@@ -18709,6 +19148,7 @@
   "1453": {
    "name": "Structure Deck: Rokket Revolt",
    "code": "sdrr",
+   "release": "2019-08-15",
    "blueprints": {
     "73634": {
      "name": "Mirror Force",
@@ -18727,6 +19167,7 @@
   "1455": {
    "name": "Fists of the Gadgets",
    "code": "figa",
+   "release": "2019-08-22",
    "blueprints": {
     "69948": {
      "name": "Fire Formation - Tenki",
@@ -18739,6 +19180,7 @@
   "1458": {
    "name": "Advent Calendar 2019",
    "code": "ac19",
+   "release": "2019-09-26",
    "blueprints": {
     "84899": {
      "name": "Kuriboh",
@@ -18757,6 +19199,7 @@
   "1459": {
    "name": "Legendary Duelists: Immortal Destiny",
    "code": "led5",
+   "release": "2019-09-26",
    "blueprints": {
     "85272": {
      "name": "Evil Hero Malicious Edge",
@@ -18775,6 +19218,7 @@
   "1460": {
    "name": "Duel Devastator",
    "code": "dude",
+   "release": "2019-10-10",
    "blueprints": {
     "82936": {
      "name": "Ally of Justice Catastor",
@@ -18841,6 +19285,7 @@
   "1463": {
    "name": "Mystic Fighters",
    "code": "myfi",
+   "release": "2019-11-22",
    "blueprints": {
     "85975": {
      "name": "Jinzo",
@@ -18871,6 +19316,7 @@
   "1464": {
    "name": "Speed Duel: Trials of the Kingdom",
    "code": "sbtk",
+   "release": "2019-11-30",
    "blueprints": {
     "63453": {
      "name": "Don Zaloog",
@@ -18889,6 +19335,7 @@
   "1465": {
    "name": "OTS Tournament Pack 12",
    "code": "op12",
+   "release": "2019-12-05",
    "blueprints": {
     "83995": {
      "name": "Solemn Judgment",
@@ -18943,6 +19390,7 @@
   "1467": {
    "name": "Yugioh Special & Deluxe Editions",
    "code": "sped",
+   "release": null,
    "blueprints": {
     "204438": {
      "name": "Black Luster Soldier - Envoy of the Beginning",
@@ -18955,6 +19403,7 @@
   "1636": {
    "name": "Legendary Duelists: Magical Hero",
    "code": "led6",
+   "release": "2020-01-16",
    "blueprints": {
     "106385": {
      "name": "Miracle Fusion",
@@ -18967,6 +19416,7 @@
   "1659": {
    "name": "Duel Overload",
    "code": "duov",
+   "release": "2020-03-19",
    "blueprints": {
     "108019": {
      "name": "Blue-Eyes White Dragon",
@@ -18979,12 +19429,6 @@
      "number": null,
      "rarity": "Oversized",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/108022/show_stardust-dragon-duel-overload.jpg"
-    },
-    "108087": {
-     "name": "Gigaplant",
-     "number": "062",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/108087/show_gigaplant-duel-overload.jpg"
     },
     "108088": {
      "name": "Swap Frog",
@@ -19027,6 +19471,7 @@
   "1661": {
    "name": "Secret Slayers",
    "code": "sesl",
+   "release": "2020-04-03",
    "blueprints": {
     "108339": {
      "name": "Lonefire Blossom",
@@ -19051,18 +19496,13 @@
      "number": "045",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/108344/show_solemn-judgment-secret-slayers.jpg"
-    },
-    "108355": {
-     "name": "Miracle Fertilizer",
-     "number": "056",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/108355/show_miracle-fertilizer-secret-slayers.jpg"
     }
    }
   },
   "1664": {
    "name": "Structure Deck: Mechanized Madness",
    "code": "sr10",
+   "release": "2020-04-16",
    "blueprints": {
     "108654": {
      "name": "Machina Fortress",
@@ -19099,6 +19539,7 @@
   "1666": {
    "name": "Speed Duel Starter Decks: Twisted Nightmares",
    "code": "ss05",
+   "release": "2020-05-15",
    "blueprints": {
     "133319": {
      "name": "Allure of Darkness",
@@ -19117,6 +19558,7 @@
   "1667": {
    "name": "Speed Duel Starter Decks: Match of the Millennium",
    "code": "ss04",
+   "release": "2020-05-15",
    "blueprints": {
     "133372": {
      "name": "Kuriboh",
@@ -19165,6 +19607,7 @@
   "1668": {
    "name": "Toon Chaos",
    "code": "toch",
+   "release": "2020-06-18",
    "blueprints": {
     "133932": {
      "name": "Sangan",
@@ -19190,12 +19633,6 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/133956/show_stardust-dragon-toon-chaos.jpg"
     },
-    "133961": {
-     "name": "Supervise",
-     "number": "055",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/133961/show_supervise-toon-chaos.jpg"
-    },
     "133966": {
      "name": "Starlight Road",
      "number": "060",
@@ -19219,6 +19656,7 @@
   "1669": {
    "name": "Legendary Duelists: Season 1",
    "code": "lds1",
+   "release": "2020-07-02",
    "blueprints": {
     "135122": {
      "name": "Red-Eyes Darkness Metal Dragon",
@@ -19237,6 +19675,7 @@
   "1670": {
    "name": "Structure Deck: Sacred Beasts",
    "code": "sdsa",
+   "release": "2020-07-09",
    "blueprints": {
     "144620": {
      "name": "Tragoedia",
@@ -19261,6 +19700,7 @@
   "1671": {
    "name": "Battles of Legend: Armageddon",
    "code": "blar",
+   "release": "2020-07-23",
    "blueprints": {
     "144830": {
      "name": "Book of Moon",
@@ -19309,6 +19749,7 @@
   "1958": {
    "name": "Rise of the Duelist",
    "code": "rotd",
+   "release": "2020-08-01",
    "blueprints": {
     "145372": {
      "name": "D.D. Crow",
@@ -19321,6 +19762,7 @@
   "1960": {
    "name": "Dragons of Legend: The Complete Series",
    "code": "dlcs",
+   "release": "2020-09-10",
    "blueprints": {
     "146798": {
      "name": "Soul Charge",
@@ -19351,6 +19793,7 @@
   "2078": {
    "name": "Legendary Duelists: Rage of Ra",
    "code": "led7",
+   "release": "2020-09-24",
    "blueprints": {
     "147888": {
      "name": "Jinzo",
@@ -19375,6 +19818,7 @@
   "2079": {
    "name": "Maximum Gold",
    "code": "mago",
+   "release": "2020-11-12",
    "blueprints": {
     "150739": {
      "name": "Blue-Eyes White Dragon",
@@ -19477,6 +19921,7 @@
   "2080": {
    "name": "Structure Deck: Spirit Charmers",
    "code": "sdsp",
+   "release": "2020-10-22",
    "blueprints": {
     "151184": {
      "name": "Spiritual Water Art - Aoi",
@@ -19495,6 +19940,7 @@
   "2090": {
    "name": "Trials of the Pharaoh Promos",
    "code": "optp",
+   "release": "2020-01-01",
    "blueprints": {
     "146293": {
      "name": "Jinzo",
@@ -19513,6 +19959,7 @@
   "2091": {
    "name": "Speed Duel: Battle City Box",
    "code": "sbbc",
+   "release": "2020-11-26",
    "blueprints": {
     "150918": {
      "name": "Kycoo the Ghost Destroyer",
@@ -19687,6 +20134,7 @@
   "2092": {
    "name": "Genesis Impact",
    "code": "geim",
+   "release": "2020-12-03",
    "blueprints": {
     "151343": {
      "name": "Bottomless Trap Hole",
@@ -19699,6 +20147,7 @@
   "2104": {
    "name": "Structure Deck: Shaddoll Showdown",
    "code": "sdsh",
+   "release": "2020-02-13",
    "blueprints": {
     "147919": {
      "name": "Black Luster Soldier - Envoy of the Beginning",
@@ -19747,6 +20196,7 @@
   "2106": {
    "name": "OTS Tournament Pack 14",
    "code": "op14",
+   "release": "2020-10-08",
    "blueprints": {
     "149488": {
      "name": "Icarus Attack",
@@ -19759,6 +20209,7 @@
   "2114": {
    "name": "Legendary Duelists: Season 2",
    "code": "lds2",
+   "release": "2021-01-21",
    "blueprints": {
     "152064": {
      "name": "Blue-Eyes White Dragon",
@@ -19825,6 +20276,7 @@
   "2121": {
    "name": "Structure Deck: Freezing Chains",
    "code": "sdfc",
+   "release": "2021-02-18",
    "blueprints": {
     "153171": {
      "name": "Dupe Frog",
@@ -19855,6 +20307,7 @@
   "2131": {
    "name": "Ghosts From the Past",
    "code": "gftp",
+   "release": "2021-04-15",
    "blueprints": {
     "155063": {
      "name": "Photon Thrasher",
@@ -19879,6 +20332,7 @@
   "2133": {
    "name": "Ancient Guardians",
    "code": "angu",
+   "release": "2021-04-29",
    "blueprints": {
     "155863": {
      "name": "Trade-In",
@@ -19897,6 +20351,7 @@
   "2154": {
    "name": "Lightning Overdrive",
    "code": "liov",
+   "release": "2021-05-29",
    "blueprints": {
     "157602": {
      "name": "Black Rose Dragon",
@@ -19909,6 +20364,7 @@
   "2155": {
    "name": "King's Court",
    "code": "kico",
+   "release": "2021-07-08",
    "blueprints": {
     "160884": {
      "name": "Gravekeeper's Spy",
@@ -19945,6 +20401,7 @@
   "2161": {
    "name": "Egyptian God Deck: Slifer the Sky Dragon",
    "code": "egs1",
+   "release": "2021-06-17",
    "blueprints": {
     "163411": {
      "name": "Breaker the Magical Warrior",
@@ -19993,6 +20450,7 @@
   "2162": {
    "name": "Egyptian God Deck: Obelisk the Tormentor",
    "code": "ego1",
+   "release": "2021-06-17",
    "blueprints": {
     "163464": {
      "name": "Cyber Dragon",
@@ -20041,6 +20499,7 @@
   "2164": {
    "name": "Structure Deck: Cyber Strike",
    "code": "sdcs",
+   "release": "2021-10-14",
    "blueprints": {
     "171090": {
      "name": "Future Fusion",
@@ -20071,6 +20530,7 @@
   "2165": {
    "name": "Dawn of Majesty",
    "code": "dama",
+   "release": "2021-08-07",
    "blueprints": {
     "163329": {
      "name": "Stardust Dragon",
@@ -20083,6 +20543,7 @@
   "2410": {
    "name": "OTS Tournament Pack 13",
    "code": "op13",
+   "release": "2020-06-15",
    "blueprints": {
     "171200": {
      "name": "Dimensional Prison",
@@ -20119,6 +20580,7 @@
   "2411": {
    "name": "OTS Tournament Pack 15",
    "code": "op15",
+   "release": "2021-02-17",
    "blueprints": {
     "169242": {
      "name": "D.D.R. - Different Dimension Reincarnation",
@@ -20131,6 +20593,7 @@
   "2412": {
    "name": "OTS Tournament Pack 16",
    "code": "op16",
+   "release": "2021-06-09",
    "blueprints": {
     "169263": {
      "name": "Cyber Dragon",
@@ -20149,6 +20612,7 @@
   "2492": {
    "name": "Burst of Destiny",
    "code": "bode",
+   "release": "2021-11-04",
    "blueprints": {
     "171742": {
      "name": "Elemental HERO Stratos",
@@ -20161,6 +20625,7 @@
   "2493": {
    "name": "Brothers of Legend",
    "code": "brol",
+   "release": "2021-12-02",
    "blueprints": {
     "201073": {
      "name": "Downerd Magician",
@@ -20197,6 +20662,7 @@
   "2541": {
    "name": "Maximum Gold: El Dorado",
    "code": "mged",
+   "release": "2021-11-18",
    "blueprints": {
     "197736": {
      "name": "Rescue Cat",
@@ -20305,6 +20771,7 @@
   "2612": {
    "name": "OTS Tournament Pack 17",
    "code": "op17",
+   "release": "2021-10-13",
    "blueprints": {
     "171048": {
      "name": "Junk Synchron",
@@ -20317,6 +20784,7 @@
   "2624": {
    "name": "Structure Deck: Albaz Strike",
    "code": "sdaz",
+   "release": "2022-04-14",
    "blueprints": {
     "208182": {
      "name": "Red-Eyes Darkness Metal Dragon",
@@ -20341,6 +20809,7 @@
   "2625": {
    "name": "The Grand Creators",
    "code": "grcr",
+   "release": "2022-01-27",
    "blueprints": {
     "203432": {
      "name": "Hidden Armory",
@@ -20365,6 +20834,7 @@
   "2899": {
    "name": "Hidden Arsenal: Chapter 1",
    "code": "hac1",
+   "release": "2022-02-24",
    "blueprints": {
     "207134": {
      "name": "Brionac, Dragon of the Ice Barrier",
@@ -20557,6 +21027,7 @@
   "2910": {
    "name": "Speed Duel GX: Duel Academy Box",
    "code": "sbgx",
+   "release": "2022-03-17",
    "blueprints": {
     "207179": {
      "name": "D.D. Warrior Lady",
@@ -20671,6 +21142,7 @@
   "2922": {
    "name": "Ghosts From the Past: The 2nd Haunting",
    "code": "gftp2",
+   "release": "2022-05-05",
    "blueprints": {
     "210459": {
      "name": "Chimeratech Fortress Dragon",
@@ -20707,6 +21179,7 @@
   "2934": {
    "name": "Legendary Duelists: Duels From the Deep",
    "code": "led9",
+   "release": "2022-06-16",
    "blueprints": {
     "213671": {
      "name": "Number 101: Silent Honor ARK",
@@ -20725,6 +21198,7 @@
   "2996": {
    "name": "OTS Tournament Pack 19",
    "code": "op19",
+   "release": "2022-06-15",
    "blueprints": {
     "214718": {
      "name": "Caius the Shadow Monarch",
@@ -20767,6 +21241,7 @@
   "2997": {
    "name": "Speed Duel GX: Midterm Paradox",
    "code": "sgx2",
+   "release": "2022-10-06",
    "blueprints": {
     "224213": {
      "name": "Soul Exchange",
@@ -20779,6 +21254,7 @@
   "3005": {
    "name": "2022 Tin of the Pharaoh's Gods",
    "code": "mp22",
+   "release": "2022-09-14",
    "blueprints": {
     "222276": {
      "name": "Blue-Eyes White Dragon",
@@ -20791,6 +21267,7 @@
   "3010": {
    "name": "Speed Duel Tournament Pack 3",
    "code": "stp3",
+   "release": "2022-03-24",
    "blueprints": {
     "219434": {
      "name": "Allure of Darkness",
@@ -20821,6 +21298,7 @@
   "3020": {
    "name": "Misprints",
    "code": "msp",
+   "release": null,
    "blueprints": {
     "208976": {
      "name": "Book of Moon",
@@ -20845,6 +21323,7 @@
   "3050": {
    "name": "Battles of Legend: Crystal Revenge",
    "code": "blcr",
+   "release": "2022-11-17",
    "blueprints": {
     "228585": {
      "name": "Blackwing - Blizzard the Far North",
@@ -20893,6 +21372,7 @@
   "3082": {
    "name": "Legendary Duelists: Season 3",
    "code": "lds3",
+   "release": "2022-07-21",
    "blueprints": {
     "218370": {
      "name": "Sangan",
@@ -20953,6 +21433,7 @@
   "3115": {
    "name": "Tactical Masters",
    "code": "tama",
+   "release": "2022-08-25",
    "blueprints": {
     "220893": {
      "name": "Scapegoat",
@@ -20983,6 +21464,7 @@
   "3126": {
    "name": "Magnificent Mavens",
    "code": "mama",
+   "release": "2022-11-03",
    "blueprints": {
     "225523": {
      "name": "Black Luster Soldier - Envoy of the Beginning",
@@ -21067,6 +21549,7 @@
   "3127": {
    "name": "Structure Deck: Dark World",
    "code": "sr13",
+   "release": "2022-12-01",
    "blueprints": {
     "230468": {
      "name": "Card Destruction",
@@ -21097,6 +21580,7 @@
   "3129": {
    "name": "Speed Duel Tournament Pack 4",
    "code": "stp4",
+   "release": "2022-09-29",
    "blueprints": {
     "224025": {
      "name": "Blade Knight",
@@ -21133,6 +21617,7 @@
   "3139": {
    "name": "Amazing Defenders",
    "code": "amde",
+   "release": "2023-01-19",
    "blueprints": {
     "233733": {
      "name": "Reinforcement of the Army",
@@ -21181,6 +21666,7 @@
   "3154": {
    "name": "OTS Tournament Pack 20",
    "code": "op20",
+   "release": "2022-10-20",
    "blueprints": {
     "226108": {
      "name": "Abyss Dweller",
@@ -21193,12 +21679,19 @@
      "number": "018",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/226115/show_blackwing-armed-wing-common-ots-tournament-pack-20.jpg"
+    },
+    "226126": {
+     "name": "Herald of Orange Light",
+     "number": "005",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/226126/show_herald-of-orange-light-super-rare-ots-tournament-pack-20.jpg"
     }
    }
   },
   "3173": {
    "name": "Structure Deck: Beware of Traptrix",
    "code": "sdbt",
+   "release": "2023-02-23",
    "blueprints": {
     "237663": {
      "name": "Artifact Moralltach",
@@ -21271,6 +21764,7 @@
   "3174": {
    "name": "Speed Duel GX: Duelists of Shadows",
    "code": "sgx3",
+   "release": "2023-03-30",
    "blueprints": {
     "241282": {
      "name": "Allure of Darkness",
@@ -21391,6 +21885,7 @@
   "3232": {
    "name": "Speed Duel Tournament Pack 5",
    "code": "stp5",
+   "release": "2023-03-09",
    "blueprints": {
     "239952": {
      "name": "Book of Moon",
@@ -21427,6 +21922,7 @@
   "3233": {
    "name": "Maze of Memories",
    "code": "maze",
+   "release": "2023-03-09",
    "blueprints": {
     "239457": {
      "name": "Ancient Fairy Dragon",
@@ -21481,6 +21977,7 @@
   "3234": {
    "name": "Legendary Collection: 25th Anniversary Edition",
    "code": "lc25",
+   "release": "2023-04-20",
    "blueprints": {
     "245836": {
      "name": "Blue-Eyes White Dragon",
@@ -21499,6 +21996,7 @@
   "3262": {
    "name": "Wild Survivors",
    "code": "wisu",
+   "release": "2023-06-01",
    "blueprints": {
     "248360": {
      "name": "Allure of Darkness",
@@ -21535,6 +22033,7 @@
   "3309": {
    "name": "Battles of Legend: Monstrous Revenge",
    "code": "blmr",
+   "release": "2023-06-22",
    "blueprints": {
     "250397": {
      "name": "Dimensional Fissure",
@@ -21583,6 +22082,7 @@
   "3311": {
    "name": "Speed Duel: Streets of Battle City",
    "code": "sbc1",
+   "release": "2023-08-24",
    "blueprints": {
     "257606": {
      "name": "Allure of Darkness",
@@ -21727,6 +22227,7 @@
   "3364": {
    "name": "Legend of Blue Eyes White Dragon (25th Anniversary Edition)",
    "code": "lob25",
+   "release": "2023-04-20",
    "blueprints": {
     "247523": {
      "name": "Blue-Eyes White Dragon",
@@ -21793,6 +22294,7 @@
   "3365": {
    "name": "Metal Raiders (25th Anniversary Edition)",
    "code": "mrd25",
+   "release": "2023-04-20",
    "blueprints": {
     "247674": {
      "name": "Magician of Faith",
@@ -21871,6 +22373,7 @@
   "3366": {
    "name": "Spell Ruler (25th Anniversary Edition)",
    "code": "srl25",
+   "release": "2023-04-20",
    "blueprints": {
     "247814": {
      "name": "Delinquent Duo",
@@ -21919,6 +22422,7 @@
   "3367": {
    "name": "Dark Crisis (25th Anniversary Edition)",
    "code": "dcr25",
+   "release": "2023-04-20",
    "blueprints": {
     "248038": {
      "name": "Dark Flare Knight",
@@ -21961,6 +22465,7 @@
   "3368": {
    "name": "Invasion of Chaos (25th Anniversary Edition)",
    "code": "ioc25",
+   "release": null,
    "blueprints": {
     "248231": {
      "name": "Berserk Gorilla",
@@ -22003,6 +22508,7 @@
   "3369": {
    "name": "Pharaoh’s Servant (25th Anniversary Edition)",
    "code": "psv25",
+   "release": null,
    "blueprints": {
     "247531": {
      "name": "Jinzo",
@@ -22075,6 +22581,7 @@
   "3393": {
    "name": "25th Anniversary Tin: Dueling Heroes",
    "code": "tn23",
+   "release": "2023-09-07",
    "blueprints": {
     "259157": {
      "name": "Black Rose Dragon",
@@ -22105,6 +22612,7 @@
   "3394": {
    "name": "Structure Deck: The Crimson King",
    "code": "sdck",
+   "release": "2023-09-21",
    "blueprints": {
     "260442": {
      "name": "Battle Fader",
@@ -22129,6 +22637,7 @@
   "3457": {
    "name": "Speed Duel Tournament Pack 6",
    "code": "stp6",
+   "release": "2023-09-06",
    "blueprints": {
     "262753": {
      "name": "Evil HERO Infernal Prodigy",
@@ -22159,6 +22668,7 @@
   "3482": {
    "name": "25th Anniversary Rarity Collection",
    "code": "ra01",
+   "release": "2023-11-02",
    "blueprints": {
     "265690": {
      "name": "Ancient Fairy Dragon",
@@ -22375,6 +22885,7 @@
   "3483": {
    "name": "Structure Deck: Fire Kings",
    "code": "sr14",
+   "release": "2023-12-07",
    "blueprints": {
     "269911": {
      "name": "Blaster, Dragon Ruler of Infernos",
@@ -22423,6 +22934,7 @@
   "3525": {
    "name": "OTS Tournament Pack 23",
    "code": "op23",
+   "release": "2023-10-25",
    "blueprints": {
     "265659": {
      "name": "Dark Hole",
@@ -22453,6 +22965,7 @@
   "3527": {
    "name": "Valiant Smashers",
    "code": "vasm",
+   "release": "2023-11-16",
    "blueprints": {
     "267566": {
      "name": "Colossal Fighter",
@@ -22489,6 +23002,7 @@
   "3528": {
    "name": "Maze of Millennia",
    "code": "mzmi",
+   "release": "2024-01-18",
    "blueprints": {
     "272662": {
      "name": "Junk Warrior",
@@ -22501,6 +23015,7 @@
   "3575": {
    "name": "Battles of Legend: Chapter 1",
    "code": "blc1",
+   "release": "2024-02-22",
    "blueprints": {
     "278851": {
      "name": "Number 11: Big Eye",
@@ -22681,6 +23196,7 @@
   "3595": {
    "name": "2-Player Starter Set",
    "code": "stas",
+   "release": "2024-01-26",
    "blueprints": {
     "273556": {
      "name": "Daigusto Emeral",
@@ -22789,6 +23305,7 @@
   "3619": {
    "name": "OTS Tournament Pack 24",
    "code": "op24",
+   "release": "2024-02-14",
    "blueprints": {
     "277797": {
      "name": "King Tiger Wanghu",
@@ -22801,6 +23318,7 @@
   "3623": {
    "name": "Speed Duel GX: Midterm Destruction",
    "code": "sgx4",
+   "release": null,
    "blueprints": {
     "282583": {
      "name": "Dandylion",
@@ -22915,6 +23433,7 @@
   "3625": {
    "name": "25th Anniversary Rarity Collection II",
    "code": "ra02",
+   "release": "2024-05-23",
    "blueprints": {
     "287581": {
      "name": "Abyss Dweller",
@@ -23677,6 +24196,7 @@
   "3676": {
    "name": "Battles of Legend: Terminal Revenge",
    "code": "bltr",
+   "release": "2024-06-20",
    "blueprints": {
     "290889": {
      "name": "Snatch Steal",
@@ -23701,6 +24221,7 @@
   "3762": {
    "name": "25th Anniversary Tin: Dueling Mirrors",
    "code": "mp24",
+   "release": "2024-09-19",
    "blueprints": {
     "298231": {
      "name": "Limiter Removal",
@@ -23761,6 +24282,7 @@
   "3779": {
    "name": "OTS Tournament Pack 25",
    "code": "op25",
+   "release": "2024-06-12",
    "blueprints": {
     "291337": {
      "name": "Soul Release",
@@ -23779,6 +24301,7 @@
   "3872": {
    "name": "Retro Pack (2024 Reprint)",
    "code": "rp01-2024",
+   "release": null,
    "blueprints": {
     "298462": {
      "name": "Blue-Eyes White Dragon",
@@ -23899,6 +24422,7 @@
   "3873": {
    "name": "Light of Destruction (2024 Reprint)",
    "code": "lodt-2024",
+   "release": null,
    "blueprints": {
     "298569": {
      "name": "Honest",
@@ -24025,6 +24549,7 @@
   "3890": {
    "name": "Quarter Century Bonanza",
    "code": "ra03",
+   "release": "2024-11-07",
    "blueprints": {
     "308997": {
      "name": "Destiny HERO - Malicious",
@@ -25256,6 +25781,18 @@
      "rarity": "Quarter Century Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/309811/show_colossal-fighter-quarter-century-secret-rare-quarter-century-bonanza.jpg"
     },
+    "309812": {
+     "name": "Krebons",
+     "number": "201psec",
+     "rarity": "Platinum Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/309812/show_krebons-platinum-secret-rare-quarter-century-bonanza.jpg"
+    },
+    "309813": {
+     "name": "Krebons",
+     "number": "201qsec",
+     "rarity": "Quarter Century Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/309813/show_krebons-quarter-century-secret-rare-quarter-century-bonanza.jpg"
+    },
     "309814": {
      "name": "Goyo Guardian",
      "number": "202psec",
@@ -25561,6 +26098,7 @@
   "3891": {
    "name": "Crossover Breakers",
    "code": "crbr",
+   "release": "2024-12-05",
    "blueprints": {
     "312575": {
      "name": "Number 103: Ragnazero",
@@ -25609,6 +26147,7 @@
   "3908": {
    "name": "OTS Tournament Pack 26",
    "code": "op26",
+   "release": "2024-10-17",
    "blueprints": {
     "306397": {
      "name": "Deck Devastation Virus",
@@ -25621,6 +26160,7 @@
   "3926": {
    "name": "Speed Duel: Battle City Finals",
    "code": "sbc2",
+   "release": null,
    "blueprints": {
     "313301": {
      "name": "Asura Priest",
@@ -25879,6 +26419,7 @@
   "3930": {
    "name": "Structure Deck: Blue-Eyes White Destiny",
    "code": "sdwd",
+   "release": "2025-02-13",
    "blueprints": {
     "320482": {
      "name": "Blue-Eyes White Dragon",
@@ -25915,6 +26456,7 @@
   "3937": {
    "name": "Maze of the Master",
    "code": "mztm",
+   "release": "2025-03-13",
    "blueprints": {
     "324209": {
      "name": "Gladiator Beast Bestiari",
@@ -25927,6 +26469,12 @@
      "number": "067",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/324210/show_gladiator-beast-laquari-rare-maze-of-the-master.jpg"
+    },
+    "324211": {
+     "name": "Herald of Orange Light",
+     "number": "068",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/324211/show_herald-of-orange-light-rare-maze-of-the-master.jpg"
     },
     "324212": {
      "name": "Gladiator Beast Samnite",
@@ -25963,6 +26511,7 @@
   "3982": {
    "name": "Quarter Century Stampede",
    "code": "ra04",
+   "release": "2025-04-10",
    "blueprints": {
     "328347": {
      "name": "Blue-Eyes White Dragon",
@@ -26539,6 +27088,7 @@
   "4135": {
    "name": "Battles of Legend: Monster Mayhem",
    "code": "blmm",
+   "release": "2025-08-28",
    "blueprints": {
     "335943": {
      "name": "Blue-Eyes White Dragon",
@@ -26588,6 +27138,18 @@
      "rarity": "Starlight Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/336124/show_junk-warrior-starlight-rare-battles-of-legend-monster-mayhem.jpg"
     },
+    "336227": {
+     "name": "Herald of Orange Light",
+     "number": "103",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/336227/show_herald-of-orange-light-ultra-rare-battles-of-legend-monster-mayhem.jpg"
+    },
+    "336228": {
+     "name": "Herald of Orange Light",
+     "number": "103sl",
+     "rarity": "Starlight Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/336228/show_herald-of-orange-light-starlight-rare-battles-of-legend-monster-mayhem.jpg"
+    },
     "336243": {
      "name": "Redox, Dragon Ruler of Boulders",
      "number": "117",
@@ -26617,6 +27179,7 @@
   "4141": {
    "name": "25th Anniversary Ultimate Kaiba Set",
    "code": "kc01",
+   "release": "2024-03-01",
    "blueprints": {
     "325880": {
      "name": "Blue-Eyes White Dragon",
@@ -26671,6 +27234,7 @@
   "4220": {
    "name": "Justice Hunters",
    "code": "jush",
+   "release": "2025-07-31",
    "blueprints": {
     "343770": {
      "name": "Number 61: Volcasaurus",
@@ -26695,6 +27259,7 @@
   "4221": {
    "name": "2025 Mega-Tin Mega Pack",
    "code": "mp25",
+   "release": "2025-09-04",
    "blueprints": {
     "348576": {
      "name": "Bottomless Trap Hole",
@@ -26767,6 +27332,7 @@
   "4235": {
    "name": "OTS Tournament Pack 28",
    "code": "op28",
+   "release": "2025-06-18",
    "blueprints": {
     "338163": {
      "name": "Blue-Eyes White Dragon",
@@ -26803,6 +27369,7 @@
   "4258": {
    "name": "Championship Prize Cards 2025",
    "code": "25yc",
+   "release": "2025-07-27",
    "blueprints": {
     "341992": {
      "name": "Blue-Eyes White Dragon",
@@ -26869,6 +27436,7 @@
   "4272": {
    "name": "Retro Pack 2 (2025 Reprint)",
    "code": "rp02-2025",
+   "release": null,
    "blueprints": {
     "359300": {
      "name": "Gorz the Emissary of Darkness",
@@ -27031,6 +27599,7 @@
   "4334": {
    "name": "Legendary Collection Kaiba Mega Pack (2025 Reprint)",
    "code": "lckc-2025",
+   "release": null,
    "blueprints": {
     "353822": {
      "name": "Blue-Eyes White Dragon",
@@ -27151,6 +27720,7 @@
   "4335": {
    "name": "THE CHRONICLES DECK: The Fallen & The Virtuous (All-Foil Edition)",
    "code": "ch01",
+   "release": "2025-10-24",
    "blueprints": {
     "354137": {
      "name": "Foolish Burial",
@@ -27169,6 +27739,7 @@
   "4360": {
    "name": "Legendary 5D's Decks",
    "code": "l5dd",
+   "release": "2025-11-06",
    "blueprints": {
     "355008": {
      "name": "Stardust Dragon",
@@ -27211,18 +27782,6 @@
      "number": "A01",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/355078/show_lonefire-blossom-common-legendary-5d-s-decks.jpg"
-    },
-    "355094": {
-     "name": "Miracle Fertilizer",
-     "number": "A17u",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/355094/show_miracle-fertilizer-ultra-rare-legendary-5d-s-decks.jpg"
-    },
-    "355095": {
-     "name": "Miracle Fertilizer",
-     "number": "A17",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/355095/show_miracle-fertilizer-common-legendary-5d-s-decks(2).jpg"
     },
     "355106": {
      "name": "Black Rose Dragon",
@@ -27301,6 +27860,7 @@
   "4361": {
    "name": "OTS Tournament Pack 29",
    "code": "op29",
+   "release": "2025-10-15",
    "blueprints": {
     "355357": {
      "name": "Mystical Space Typhoon",
@@ -27313,6 +27873,7 @@
   "4363": {
    "name": "Phantom Revenge",
    "code": "phre",
+   "release": "2025-12-04",
    "blueprints": {
     "360369": {
      "name": "Number 11: Big Eye",
@@ -27343,6 +27904,7 @@
   "4377": {
    "name": "Maze of Muertos",
    "code": "mzmu",
+   "release": "2026-02-19",
    "blueprints": {
     "374247": {
      "name": "Call of the Haunted",
@@ -27367,6 +27929,7 @@
   "4378": {
    "name": "Legendary Modern Decks 2026",
    "code": "l26d",
+   "release": "2026-04-23",
    "blueprints": {
     "380418": {
      "name": "Evilswarm Exciton Knight",
@@ -27445,6 +28008,7 @@
   "4379": {
    "name": "OTS Tournament Pack 30",
    "code": "op30",
+   "release": "2026-02-12",
    "blueprints": {
     "374102": {
      "name": "Lightning Vortex",
@@ -27463,6 +28027,7 @@
   "4431": {
    "name": "Rarity Collection 5",
    "code": "ra05",
+   "release": "2026-04-09",
    "blueprints": {
     "382021": {
      "name": "Call of the Haunted",
@@ -27709,6 +28274,7 @@
   "4455": {
    "name": "Yugi's Legendary Decks (2021 Reprint)",
    "code": "ygld-2020",
+   "release": null,
    "blueprints": {
     "370443": {
      "name": "Black Luster Soldier - Envoy of the Beginning",
@@ -27811,6 +28377,7 @@
   "4582": {
    "name": "Battles of Legend: Glorious Gallery",
    "code": "blgg",
+   "release": "2026-06-04",
    "blueprints": {
     "392697": {
      "name": "Constellar Ptolemy M7",
@@ -27877,6 +28444,7 @@
   "4586": {
    "name": "Legendary Decks II (2024 Reprint)",
    "code": "ldk2-2024",
+   "release": null,
    "blueprints": {
     "382676": {
      "name": "Jinzo",
@@ -27893,12 +28461,6 @@
     "382695": {
      "name": "Foolish Burial",
      "number": "J29",
-     "rarity": "Common",
-     "image": "https://cardtrader.com/assets/fallbacks/card_uploader/preview-c23f46b166825ad22b607bd46944e1949e4aff84670f669b05ef23a3fbafc2c3.png"
-    },
-    "382697": {
-     "name": "Supervise",
-     "number": "J31",
      "rarity": "Common",
      "image": "https://cardtrader.com/assets/fallbacks/card_uploader/preview-c23f46b166825ad22b607bd46944e1949e4aff84670f669b05ef23a3fbafc2c3.png"
     },
@@ -28021,6 +28583,7 @@
   "4594": {
    "name": "Limit Over Collection: The Heroes OCG",
    "code": "loch-jp",
+   "release": null,
    "blueprints": {
     "383985": {
      "name": "Trident Dragion",
@@ -28075,6 +28638,7 @@
   "4651": {
    "name": "Magnificent Monsters",
    "code": "mamo",
+   "release": "2026-09-04",
    "blueprints": {
     "409370": {
      "name": "Iron Chain Dragon",
@@ -28111,6 +28675,7 @@
   "4681": {
    "name": "Ultimate Tournament Pack 1",
    "code": "up01",
+   "release": "2026-06-18",
    "blueprints": {
     "396158": {
      "name": "Red-Eyes Darkness Metal Dragon",
@@ -28165,6 +28730,7 @@
   "4775": {
    "name": "Legendary Arc-V Decks",
    "code": "lavd",
+   "release": "2026-08-06",
    "blueprints": {
     "404767": {
      "name": "Foolish Burial",
@@ -28183,6 +28749,7 @@
   "4800": {
    "name": "Magnificent Maestros",
    "code": "mams",
+   "release": "2026-11-12",
    "blueprints": {
     "422781": {
      "name": "Berserk Gorilla",
@@ -28201,6 +28768,7 @@
   "4887": {
    "name": "Championship Prize Cards 2026",
    "code": "26yc",
+   "release": null,
    "blueprints": {
     "415383": {
      "name": "Black Luster Soldier - Envoy of the Beginning",
@@ -28231,6 +28799,7 @@
   "4890": {
    "name": "Winner's Pack 2026-2027",
    "code": "wi26",
+   "release": "2026-07-15",
    "blueprints": {
     "415600": {
      "name": "One for One",
@@ -28255,6 +28824,7 @@
   "4912": {
    "name": "Original Artwork Collection OCG",
    "code": "yac1",
+   "release": null,
    "blueprints": {
     "418246": {
      "name": "Blade Knight",
@@ -28429,6 +28999,7 @@
   "4915": {
    "name": "Ultimate Tournament Pack 2",
    "code": "up02",
+   "release": "2026-11-05",
    "blueprints": {
     "421175": {
      "name": "Premature Burial",
