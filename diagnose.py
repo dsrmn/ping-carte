@@ -116,7 +116,7 @@ def main():
         "countries": set(config.get("deal_seller_countries", [])),
         "min_listings": config.get("min_listings_for_average", 3),
         "old_codes": {c.lower() for c in config.get("old_expansion_codes", [])},
-        "old_until": config.get("old_sets_until", "2013-02-22"),
+        "old_until": config.get("old_sets_until", "2012-11-03"),
         "rarities": {r.lower() for r in config.get("allowed_rarities", [])},
         "trim": config.get("trim_pct", 0.1),
         "min_cond": condition_rank(config.get("min_condition", "Moderately Played")),

@@ -271,7 +271,7 @@ def is_old_expansion(exp, settings):
     if exp.get("code", "") in settings["old_expansion_codes"]:
         return True
     release = exp.get("release")
-    return bool(release) and release[:10] <= settings.get("old_sets_until", "2013-02-22")
+    return bool(release) and release[:10] <= settings.get("old_sets_until", "2012-11-03")
 
 
 def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, wishlist=None):
@@ -535,7 +535,7 @@ def main():
         # Paesi dei venditori da SEGNALARE (il riferimento usa comunque tutti i Paesi sopra)
         "deal_countries": set(config.get("deal_seller_countries", [])),
         "old_expansion_codes": {c.strip().lower() for c in config.get("old_expansion_codes", [])},
-        "old_sets_until": config.get("old_sets_until", "2013-02-22"),
+        "old_sets_until": config.get("old_sets_until", "2012-11-03"),
         "allowed_rarities": {r.strip().lower() for r in config.get("allowed_rarities", [])},
         "trim_pct": config.get("trim_pct", 0.1),
         "min_condition_rank": condition_rank(config.get("min_condition", "Moderately Played")),
