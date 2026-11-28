@@ -59,6 +59,7 @@ cfg["old_expansion_codes"] = ["ptdn"]
 cfg["daily_summary"]["hour"] = 0          # riepilogo subito, per il test
 json.dump(cfg, open("config.json", "w"))
 build_card_index.CardTraderClient = FakeCT
+build_card_index.load_set_dates = lambda: {"by_code": {"lcgx": "2008-03-18"}, "by_name": {}}
 monitor.CardTraderClient = FakeCT
 monitor.Telegram = FakeTG
 monitor.time.sleep = lambda s: None
@@ -221,3 +222,11 @@ msg = monitor.format_message("Sangan", [{"price": 1, "ref": 2, "discount": 50, "
         "seller": "s", "country": "US", "cheaper_than": None, "url": "u"}], pop["Sangan"])
 assert "⭐ n° 2 in Edison · n° 2 in Goat" in msg, msg
 print("PIÙ FORMATI OK")
+
+# --- set vecchi riconosciuti dalla data di uscita ----------------------------
+st = {"old_expansion_codes": set(), "old_sets_until": "2013-02-22"}
+assert monitor.is_old_expansion({"code": "srl", "release": "2002-10-20"}, st)
+assert monitor.is_old_expansion({"code": "abyr", "release": "2013-02-15"}, st)
+assert not monitor.is_old_expansion({"code": "cblz", "release": "2013-05-10"}, st)
+assert not monitor.is_old_expansion({"code": "xxx"}, st)
+print("SET VECCHI OK")

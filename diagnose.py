@@ -19,7 +19,7 @@ import statistics
 from collections import Counter, defaultdict
 
 from cardtrader_api import CardTraderClient
-from monitor import (INDEX_FILE, CONDITION_CLASS, condition_rank, edition_key,
+from monitor import (INDEX_FILE, CONDITION_CLASS, condition_rank, edition_key, is_old_expansion,
                      get_rarity, is_ct_zero, trimmed_median)
 from state import CONFIG_FILE, load_json, load_bot_state, effective_discount
 
@@ -41,7 +41,8 @@ REASONS = {
 def evaluate(bp, exp, products, s):
     """Ritorna una lista di (prezzo, prodotto, motivo, riferimento_bot)."""
     out = []
-    need_rarity = exp.get("code", "") not in s["old_codes"]
+    need_rarity = not is_old_expansion(exp, {"old_expansion_codes": s["old_codes"],
+                                             "old_sets_until": s["old_until"]})
     eligible = []
     for p in products:
         pr = p.get("price") or {}
@@ -115,6 +116,7 @@ def main():
         "countries": set(config.get("deal_seller_countries", [])),
         "min_listings": config.get("min_listings_for_average", 3),
         "old_codes": {c.lower() for c in config.get("old_expansion_codes", [])},
+        "old_until": config.get("old_sets_until", "2013-02-22"),
         "rarities": {r.lower() for r in config.get("allowed_rarities", [])},
         "trim": config.get("trim_pct", 0.1),
         "min_cond": condition_rank(config.get("min_condition", "Moderately Played")),
