@@ -1,0 +1,34 @@
+name: Diagnosi
+
+# Spiega perché il bot segnala o scarta le inserzioni. Non manda messaggi.
+on:
+  workflow_dispatch:
+    inputs:
+      card:
+        description: "Nome inglese di una carta (vuoto = riepilogo su tutte)"
+        required: false
+        default: ""
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      STATE_DIR: stato
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica gli stati
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: stato
+          path: stato
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Diagnosi
+        env:
+          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
+          CARD: ${{ inputs.card }}
+        run: python diagnose.py --card "$CARD"

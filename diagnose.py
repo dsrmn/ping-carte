@@ -1,0 +1,186 @@
+"""
+Diagnosi: perché il bot segnala (o non segnala) un'inserzione.
+
+Per ogni inserzione di Cardtrader delle carte monitorate dice se è
+un'occasione e, se no, quale regola l'ha scartata. Non manda messaggi e non
+salva nulla.
+
+Uso (anche dal workflow "Diagnosi"):
+    python diagnose.py                       # riepilogo su tutte le carte
+    python diagnose.py --card "Mirror Force" # dettaglio di una carta
+
+Il riepilogo conta le "occasioni perse": inserzioni almeno X% sotto la
+mediana grezza della loro versione (tutte le inserzioni in inglese, senza
+filtri) che il bot non segnala, divise per motivo.
+"""
+import argparse
+import os
+import statistics
+from collections import Counter, defaultdict
+
+from cardtrader_api import CardTraderClient
+from monitor import (INDEX_FILE, CONDITION_CLASS, condition_rank, edition_key, find_prop,
+                     get_rarity, is_ct_zero, trimmed_median)
+from state import CONFIG_FILE, load_json, load_bot_state, effective_discount
+
+REASONS = {
+    "valuta": "prezzo non in euro",
+    "vacanza": "venditore in vacanza",
+    "gradata": "carta gradata",
+    "condizione": "condizione sotto il minimo",
+    "rarita": "rarità non ammessa (set dopo Abyss Rising)",
+    "no_ref_condizione": "troppe poche inserzioni della stessa condizione per avere un riferimento",
+    "non_ct_zero": "venditore non CT Zero",
+    "paese": "venditore fuori da USA/Canada",
+    "risparmio": "risparmio sotto il minimo in euro",
+    "sconto": "sconto sotto la soglia rispetto al riferimento del bot",
+    "occasione": "OCCASIONE (segnalata)",
+}
+
+
+def evaluate(bp, exp, products, s):
+    """Ritorna una lista di (prezzo, prodotto, motivo, riferimento_bot)."""
+    out = []
+    need_rarity = exp.get("code", "") not in s["old_codes"]
+    eligible = []
+    for p in products:
+        pr = p.get("price") or {}
+        cents = pr.get("cents")
+        if cents is None or pr.get("currency", "EUR") != "EUR":
+            out.append((None, p, "valuta", None))
+            continue
+        price = cents / 100
+        if p.get("on_vacation") or (p.get("user") or {}).get("on_vacation"):
+            out.append((price, p, "vacanza", None))
+            continue
+        if p.get("graded"):
+            out.append((price, p, "gradata", None))
+            continue
+        rank = condition_rank((p.get("properties_hash") or {}).get("condition"))
+        if s["min_cond"] is not None and (rank is None or rank > s["min_cond"]):
+            out.append((price, p, "condizione", None))
+            continue
+        if need_rarity:
+            rarity = get_rarity(p) or (bp.get("rarity") or "").lower() or None
+            if rarity is None or rarity not in s["rarities"]:
+                out.append((price, p, "rarita", None))
+                continue
+        eligible.append((price, p, is_ct_zero(p)))
+
+    by_ed = defaultdict(list)
+    for item in eligible:
+        by_ed[edition_key(item[1])].append(item)
+    for items in by_ed.values():
+        overall = (trimmed_median([x for x, _, _ in items], s["trim"])
+                   if len(items) >= s["min_listings"] else None)
+        by_cls = defaultdict(list)
+        for it in items:
+            by_cls[CONDITION_CLASS.get((it[1].get("properties_hash") or {}).get("condition"), "?")].append(it)
+        refs = {}
+        for cls, its in by_cls.items():
+            if len(its) >= s["min_listings"]:
+                refs[cls] = trimmed_median([x for x, _, _ in its], s["trim"])
+            elif cls == "NM" and overall:
+                refs[cls] = overall
+        for price, p, hub in items:
+            cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
+            ref = refs.get(cls)
+            if ref is None:
+                out.append((price, p, "no_ref_condizione", None))
+            elif s["ct_zero_only"] and not hub:
+                out.append((price, p, "non_ct_zero", ref))
+            elif s["countries"] and (p.get("user") or {}).get("country_code") not in s["countries"]:
+                out.append((price, p, "paese", ref))
+            elif ref - price < s["min_saving"]:
+                out.append((price, p, "risparmio", ref))
+            elif round((1 - price / ref) * 100) < s["discount"]:
+                out.append((price, p, "sconto", ref))
+            else:
+                out.append((price, p, "occasione", ref))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--card", default="")
+    args = ap.parse_args()
+
+    config = load_json(CONFIG_FILE, {})
+    index = load_json(INDEX_FILE, {})
+    bot_state = load_bot_state()
+    s = {
+        "discount": effective_discount(config, bot_state),
+        "min_saving": config["deal_criteria"].get("min_saving_eur", 0),
+        "ct_zero_only": config.get("ct_zero_only", True),
+        "countries": set(config.get("deal_seller_countries", [])),
+        "min_listings": config.get("min_listings_for_average", 3),
+        "old_codes": {c.lower() for c in config.get("old_expansion_codes", [])},
+        "rarities": {r.lower() for r in config.get("allowed_rarities", [])},
+        "trim": config.get("trim_pct", 0.1),
+        "min_cond": condition_rank(config.get("min_condition", "Moderately Played")),
+    }
+    card = args.card.strip().lower()
+    client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+
+    lost = Counter()
+    examples = defaultdict(list)
+    per_bp_counts = []
+    shown = 0
+    for exp_id, exp in index["expansions"].items():
+        bps = {k: v for k, v in exp["blueprints"].items() if not card or v["name"].lower() == card}
+        if not bps:
+            continue
+        try:
+            products = client.get_marketplace_products_by_expansion(int(exp_id), language="en")
+        except Exception as e:
+            print(f"! {exp['name']}: {e}")
+            continue
+        for bp_id, bp in bps.items():
+            plist = products.get(int(bp_id), [])
+            per_bp_counts.append(len(plist))
+            rows = evaluate(bp, exp, plist, s)
+            raw = [r[0] for r in rows if r[0] is not None]
+            raw_median = statistics.median(raw) if raw else None
+            if card:
+                print(f"\n=== {bp['name']} · {exp['name']} · {bp.get('number')} · {bp.get('rarity')} "
+                      f"· {len(plist)} inserzioni · mediana grezza {raw_median} ===")
+                for price, p, reason, ref in sorted(rows, key=lambda r: r[0] or 0):
+                    u = p.get("user") or {}
+                    ph = p.get("properties_hash") or {}
+                    print(f"  {price:>8} € | rif. bot {ref if ref is None else round(ref, 2)!s:>7} | "
+                          f"{ph.get('condition', '?'):<17} | ed. {edition_key(p):<3} | "
+                          f"{u.get('country_code', '?')} | CT Zero {'sì' if is_ct_zero(p) else 'no'} | "
+                          f"{u.get('username', '?')} -> {REASONS[reason]}")
+                    shown += 1
+                continue
+            if not raw_median:
+                continue
+            for price, p, reason, ref in rows:
+                if price is None or reason == "occasione":
+                    continue
+                if price <= raw_median * (1 - s["discount"] / 100) and raw_median - price >= s["min_saving"]:
+                    lost[reason] += 1
+                    if len(examples[reason]) < 8:
+                        ph = p.get("properties_hash") or {}
+                        examples[reason].append(
+                            f"{bp['name']} · {exp['name']} · {ph.get('condition')} · {price} € "
+                            f"(mediana grezza {raw_median} €, rif. bot {None if ref is None else round(ref, 2)}) "
+                            f"· {(p.get('user') or {}).get('country_code')} · CT Zero {'sì' if is_ct_zero(p) else 'no'}")
+
+    if per_bp_counts:
+        c = Counter(per_bp_counts)
+        print(f"\nInserzioni per versione: max {max(per_bp_counts)}, media "
+              f"{sum(per_bp_counts) / len(per_bp_counts):.1f}; versioni con esattamente il massimo: {c[max(per_bp_counts)]}")
+    if card:
+        if not shown:
+            print(f"Nessuna versione di «{args.card}» nell'indice.")
+        return
+    print(f"\n=== Occasioni 'grezze' NON segnalate (≥{s['discount']}% sotto la mediana grezza), per motivo ===")
+    for reason, n in lost.most_common():
+        print(f"{n:6}  {REASONS[reason]}")
+        for e in examples[reason]:
+            print(f"        es. {e}")
+
+
+if __name__ == "__main__":
+    main()
