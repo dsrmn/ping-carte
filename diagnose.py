@@ -19,7 +19,7 @@ import statistics
 from collections import Counter, defaultdict
 
 from cardtrader_api import CardTraderClient
-from monitor import (INDEX_FILE, CONDITION_CLASS, condition_rank, edition_key, find_prop,
+from monitor import (INDEX_FILE, CONDITION_CLASS, condition_rank, edition_key,
                      get_rarity, is_ct_zero, trimmed_median)
 from state import CONFIG_FILE, load_json, load_bot_state, effective_discount
 
