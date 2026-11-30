@@ -1,7 +1,7 @@
 {
  "version": 4,
- "fingerprint": "ca7c6c5b3d74",
- "built_at": "2026-11-28T15:29:54+00:00",
+ "fingerprint": "7a5c67b0c229",
+ "built_at": "2026-11-30T14:26:42+00:00",
  "missing": [],
  "expansions": {
   "1016": {
@@ -5515,6 +5515,18 @@
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81204/show_avenging-knight-parshath-the-duelist-genesis.jpg"
     },
+    "81205": {
+     "name": "Emergency Teleport",
+     "number": "053",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81205/show_emergency-teleport-the-duelist-genesis.jpg"
+    },
+    "81206": {
+     "name": "Emergency Teleport",
+     "number": "053ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81206/show_emergency-teleport-the-duelist-genesis-81206.jpg"
+    },
     "81207": {
      "name": "Red Dragon Archfiend",
      "number": "041ul",
@@ -5709,18 +5721,6 @@
      "number": "040",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75451/show_iron-chain-dragon-crossroads-of-chaos.jpg"
-    },
-    "75460": {
-     "name": "Mark of the Rose",
-     "number": "047ul",
-     "rarity": "Ultimate Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75460/show_mark-of-the-rose-ultimate-rare-crossroads-of-chaos.jpg"
-    },
-    "75461": {
-     "name": "Mark of the Rose",
-     "number": "047",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75461/show_mark-of-the-rose-crossroads-of-chaos-75461.jpg"
     },
     "75502": {
      "name": "Gladiator Beast Retiari",
@@ -7779,12 +7779,6 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/74582/show_card-trooper-duel-terminal-2.jpg"
     },
-    "74616": {
-     "name": "Mark of the Rose",
-     "number": "091",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/74616/show_mark-of-the-rose-duel-terminal-2.jpg"
-    },
     "74625": {
      "name": "Trap Hole",
      "number": "100",
@@ -8302,6 +8296,12 @@
      "number": "076",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/68066/show_vanity-s-emptiness-starstrike-blast.jpg"
+    },
+    "68071": {
+     "name": "Skull Meister",
+     "number": "081sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/68071/show_skull-meister-starstrike-blast.jpg"
     }
    }
   },
@@ -9877,19 +9877,6 @@
      "number": "002c-r",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201440/show_shining-angel-red-duelist-league-13.jpg"
-    }
-   }
-  },
-  "1262": {
-   "name": "Order of Chaos",
-   "code": "orcs",
-   "release": "2012-01-14",
-   "blueprints": {
-    "75919": {
-     "name": "Photon Thrasher",
-     "number": "008",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75919/show_photon-thrasher-order-of-chaos.jpg"
     }
    }
   },
@@ -11884,6 +11871,18 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86627/show_gagaga-cowboy-abyss-rising.jpg"
     },
+    "86665": {
+     "name": "Abyss-sphere",
+     "number": "072ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86665/show_abyss-sphere-ultimate-rare-abyss-rising.jpg"
+    },
+    "86666": {
+     "name": "Abyss-sphere",
+     "number": "072",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86666/show_abyss-sphere-ultra-rare-abyss-rising.png"
+    },
     "86679": {
      "name": "Abyss Dweller",
      "number": "084",
@@ -11908,12 +11907,6 @@
      "number": "002ul",
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/65571/show_debris-dragon-astral-pack-one.jpg"
-    },
-    "65572": {
-     "name": "Photon Thrasher",
-     "number": "003ul",
-     "rarity": "Ultimate Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/65572/show_photon-thrasher-astral-pack-one.jpg"
     },
     "65579": {
      "name": "Moray of Greed",
@@ -12550,18 +12543,6 @@
      "rarity": "Mosaic Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/72855/show_battle-fader-battle-pack-2-war-of-the-giants-72855.jpg"
     },
-    "72888": {
-     "name": "Photon Thrasher",
-     "number": "103m",
-     "rarity": "Mosaic Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/72888/show_photon-thrasher-battle-pack-2-war-of-the-giants.jpg"
-    },
-    "72889": {
-     "name": "Photon Thrasher",
-     "number": "103",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/72889/show_photon-thrasher-battle-pack-2-war-of-the-giants-72889.jpg"
-    },
     "72906": {
      "name": "Cardcar D",
      "number": "112",
@@ -12852,24 +12833,6 @@
      "number": "039",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75653/show_flying-c-judgment-of-the-light-75653.jpg"
-    },
-    "75661": {
-     "name": "Star Eater",
-     "number": "047sec",
-     "rarity": "Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75661/show_star-eater-judgment-of-the-light.jpg"
-    },
-    "75662": {
-     "name": "Star Eater",
-     "number": "047ul",
-     "rarity": "Ultimate Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75662/show_star-eater-judgment-of-the-light-75662.jpg"
-    },
-    "75663": {
-     "name": "Star Eater",
-     "number": "047gh",
-     "rarity": "Ghost Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75663/show_star-eater-ghost-rare-judgment-of-the-light.jpg"
     },
     "75677": {
      "name": "Herald of Pure Light",
@@ -13272,6 +13235,18 @@
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/64131/show_ghostrick-alucard-shadow-specters-64131.jpg"
     },
+    "64132": {
+     "name": "Bujintei Kagutsuchi",
+     "number": "053",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/64132/show_bujintei-kagutsuchi-shadow-specters.jpg"
+    },
+    "64133": {
+     "name": "Bujintei Kagutsuchi",
+     "number": "053ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/64133/show_bujintei-kagutsuchi-shadow-specters-64133.jpg"
+    },
     "64136": {
      "name": "Divine Dragon Knight Felgrand",
      "number": "056sec",
@@ -13644,12 +13619,6 @@
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/71517/show_evilswarm-exciton-knight-legacy-of-the-valiant.jpg"
     },
-    "71518": {
-     "name": "Downerd Magician",
-     "number": "057sec",
-     "rarity": "Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/71518/show_downerd-magician-legacy-of-the-valiant.jpg"
-    },
     "71519": {
      "name": "Leo, the Keeper of the Sacred Tree",
      "number": "058",
@@ -13797,18 +13766,6 @@
    "code": "sp14",
    "release": "2014-02-21",
    "blueprints": {
-    "64564": {
-     "name": "Photon Thrasher",
-     "number": "007st",
-     "rarity": "Starfoil Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/64564/show_photon-thrasher-star-pack-2014.jpg"
-    },
-    "64565": {
-     "name": "Photon Thrasher",
-     "number": "007",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/64565/show_photon-thrasher-star-pack-2014-64565.jpg"
-    },
     "64574": {
      "name": "Cardcar D",
      "number": "012",
@@ -14820,18 +14777,6 @@
      "rarity": "Shatterfoil Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/67075/show_enemy-controller-battle-pack-3-monster-league-67075.jpg"
     },
-    "67096": {
-     "name": "Mark of the Rose",
-     "number": "160",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/67096/show_mark-of-the-rose-battle-pack-3-monster-league.jpg"
-    },
-    "67097": {
-     "name": "Mark of the Rose",
-     "number": "160sh",
-     "rarity": "Shatterfoil Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/67097/show_mark-of-the-rose-battle-pack-3-monster-league-67097.jpg"
-    },
     "67104": {
      "name": "Forbidden Chalice",
      "number": "164",
@@ -14911,12 +14856,6 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/84428/show_flying-c-2014-mega-tins-mega-pack.jpg"
     },
-    "84432": {
-     "name": "Star Eater",
-     "number": "096sec",
-     "rarity": "Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/84432/show_star-eater-2014-mega-tins-mega-pack.jpg"
-    },
     "84446": {
      "name": "Traptrix Trap Hole Nightmare",
      "number": "110",
@@ -14928,6 +14867,12 @@
      "number": "162",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/84498/show_ghostrick-alucard-2014-mega-tins-mega-pack.jpg"
+    },
+    "84499": {
+     "name": "Bujintei Kagutsuchi",
+     "number": "163",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/84499/show_bujintei-kagutsuchi-2014-mega-tins-mega-pack.jpg"
     },
     "84502": {
      "name": "Divine Dragon Knight Felgrand",
@@ -14946,12 +14891,6 @@
      "number": "224sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/84560/show_evilswarm-exciton-knight-2014-mega-tins-mega-pack.jpg"
-    },
-    "84561": {
-     "name": "Downerd Magician",
-     "number": "225sec",
-     "rarity": "Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/84561/show_downerd-magician-2014-mega-tins-mega-pack.jpg"
     }
    }
   },
@@ -15304,6 +15243,12 @@
      "number": "240",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/69691/show_mist-wurm-legendary-collection-5d-s-mega-pack.jpg"
+    },
+    "69702": {
+     "name": "Emergency Teleport",
+     "number": "251sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/69702/show_emergency-teleport-legendary-collection-5d-s-mega-pack.jpg"
     },
     "69704": {
      "name": "Vanity's Emptiness",
@@ -15669,12 +15614,6 @@
      "number": "046",
      "rarity": "Gold Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81735/show_number-101-silent-honor-ark-premium-gold-2.jpg"
-    },
-    "81736": {
-     "name": "Downerd Magician",
-     "number": "047",
-     "rarity": "Gold Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/81736/show_downerd-magician-premium-gold-2.jpg"
     },
     "81738": {
      "name": "Book of Moon",
@@ -16108,6 +16047,12 @@
      "number": "053",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86443/show_mystical-space-typhoon-high-speed-riders.jpg"
+    },
+    "86444": {
+     "name": "Emergency Teleport",
+     "number": "054",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86444/show_emergency-teleport-high-speed-riders.jpg"
     },
     "86446": {
      "name": "Pot of Duality",
@@ -16596,6 +16541,12 @@
      "number": "073",
      "rarity": "Gold Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/78683/show_number-61-volcasaurus-premium-gold-infinite-gold.jpg"
+    },
+    "78691": {
+     "name": "Emergency Teleport",
+     "number": "081",
+     "rarity": "Gold Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/78691/show_emergency-teleport-premium-gold-infinite-gold.jpg"
     },
     "78705": {
      "name": "Breakthrough Skill",
@@ -17278,12 +17229,6 @@
      "number": "047",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/71793/show_elemental-hero-prisma-fusion-enforcers.jpg"
-    },
-    "71800": {
-     "name": "Mark of the Rose",
-     "number": "054",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/71800/show_mark-of-the-rose-fusion-enforcers.jpg"
     }
    }
   },
@@ -17508,12 +17453,6 @@
      "number": "002ul",
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/80324/show_instant-fusion-ots-tournament-pack-4.jpg"
-    },
-    "80328": {
-     "name": "Photon Thrasher",
-     "number": "006",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/80328/show_photon-thrasher-ots-tournament-pack-4.jpg"
     }
    }
   },
@@ -17657,12 +17596,6 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/72357/show_cyber-dragon-starter-deck-link-strike.jpg"
     },
-    "72358": {
-     "name": "Photon Thrasher",
-     "number": "009",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/72358/show_photon-thrasher-starter-deck-link-strike.jpg"
-    },
     "72362": {
      "name": "Sangan",
      "number": "013",
@@ -17770,6 +17703,19 @@
      "number": "039",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/72388/show_fiendish-chain-starter-deck-link-strike.jpg"
+    }
+   }
+  },
+  "1393": {
+   "name": "Code of the Duelist",
+   "code": "cotd",
+   "release": "2017-07-29",
+   "blueprints": {
+    "83329": {
+     "name": "Skull Meister",
+     "number": "001",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/83329/show_skull-meister-code-of-the-duelist.jpg"
     }
    }
   },
@@ -18510,6 +18456,12 @@
    "code": "sdpl",
    "release": "2018-08-09",
    "blueprints": {
+    "77586": {
+     "name": "Skull Meister",
+     "number": "013",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/77586/show_skull-meister-structure-deck-powercode-link.jpg"
+    },
     "77597": {
      "name": "Forbidden Chalice",
      "number": "024",
@@ -18613,12 +18565,6 @@
      "number": "032",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/80957/show_black-whirlwind-legendary-duelists-white-dragon-abyss.jpg"
-    },
-    "80966": {
-     "name": "Photon Thrasher",
-     "number": "041",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/80966/show_photon-thrasher-legendary-duelists-white-dragon-abyss.jpg"
     }
    }
   },
@@ -18829,12 +18775,6 @@
      "number": "028",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/77489/show_black-rose-dragon-legendary-duelists-sisters-of-the-rose.jpg"
-    },
-    "77494": {
-     "name": "Mark of the Rose",
-     "number": "033",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/77494/show_mark-of-the-rose-legendary-duelists-sisters-of-the-rose.jpg"
     }
    }
   },
@@ -18949,12 +18889,6 @@
      "number": "055",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66404/show_miracle-fusion-duel-power.jpg"
-    },
-    "66405": {
-     "name": "Mark of the Rose",
-     "number": "056",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/66405/show_mark-of-the-rose-duel-power.jpg"
     },
     "66452": {
      "name": "Stardust Dragon",
@@ -20229,12 +20163,6 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/152174/show_black-rose-dragon-legendary-duelists-season-2.png"
     },
-    "152178": {
-     "name": "Mark of the Rose",
-     "number": "115",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/152178/show_mark-of-the-rose-legendary-duelists-season-2.png"
-    },
     "153644": {
      "name": "Blue-Eyes White Dragon",
      "number": "001c-u",
@@ -20309,12 +20237,6 @@
    "code": "gftp",
    "release": "2021-04-15",
    "blueprints": {
-    "155063": {
-     "name": "Photon Thrasher",
-     "number": "079",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/155063/show_photon-thrasher-ghosts-from-the-past.jpg"
-    },
     "155082": {
      "name": "Artifact Durendal",
      "number": "098",
@@ -20326,6 +20248,12 @@
      "number": "107",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/155091/show_salvage-ghosts-from-the-past.jpg"
+    },
+    "155093": {
+     "name": "Emergency Teleport",
+     "number": "109",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/155093/show_emergency-teleport-ghosts-from-the-past.jpg"
     }
    }
   },
@@ -20334,6 +20262,18 @@
    "code": "angu",
    "release": "2021-04-29",
    "blueprints": {
+    "155851": {
+     "name": "Skull Meister",
+     "number": "043",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/155851/show_skull-meister-ancient-guardians.png"
+    },
+    "155852": {
+     "name": "Skull Meister",
+     "number": "043cr",
+     "rarity": "Collector's Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/155852/show_skull-meister-collectors-rare-ancient-guardians.jpg"
+    },
     "155863": {
      "name": "Trade-In",
      "number": "052",
@@ -20627,12 +20567,6 @@
    "code": "brol",
    "release": "2021-12-02",
    "blueprints": {
-    "201073": {
-     "name": "Downerd Magician",
-     "number": "085",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/201073/show_downerd-magician-brothers-of-legend.png"
-    },
     "201078": {
      "name": "Allure of Darkness",
      "number": "088",
@@ -20823,11 +20757,23 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/203456/show_torrential-tribute-rare-the-grand-creators.png"
     },
+    "203464": {
+     "name": "Emergency Teleport",
+     "number": "055",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/203464/show_emergency-teleport-rare-the-grand-creators.jpg"
+    },
     "203468": {
      "name": "Torrential Tribute",
      "number": "057cr",
      "rarity": "Collector's Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/203468/show_torrential-tribute-collectors-rare-the-grand-creators.jpg"
+    },
+    "203474": {
+     "name": "Emergency Teleport",
+     "number": "055cr",
+     "rarity": "Collector's Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/203474/show_emergency-teleport-collectors-rare-the-grand-creators.jpg"
     }
    }
   },
@@ -22730,30 +22676,6 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/265759/show_compulsory-evacuation-device-ultra-rare-25th-anniversary-rarity-collection.jpg"
     },
-    "265785": {
-     "name": "Downerd Magician",
-     "number": "035",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/265785/show_downerd-magician-super-rare-25th-anniversary-rarity-collection.jpg"
-    },
-    "265791": {
-     "name": "Downerd Magician",
-     "number": "035u",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/265791/show_downerd-magician-ultra-rare-25th-anniversary-rarity-collection.jpg"
-    },
-    "265794": {
-     "name": "Downerd Magician",
-     "number": "035qsec",
-     "rarity": "Quarter Century Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/265794/show_downerd-magician-quarter-century-secret-rare-25th-anniversary-rarity-collection.jpg"
-    },
-    "265797": {
-     "name": "Downerd Magician",
-     "number": "035sec",
-     "rarity": "Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/265797/show_downerd-magician-secret-rare-25th-anniversary-rarity-collection.jpg"
-    },
     "265853": {
      "name": "Lonefire Blossom",
      "number": "002psec",
@@ -22772,12 +22694,6 @@
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/265882/show_ancient-fairy-dragon-prismatic-ultimate-rare-25th-anniversary-rarity-collection.jpg"
     },
-    "265894": {
-     "name": "Downerd Magician",
-     "number": "035ul",
-     "rarity": "Ultimate Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/265894/show_downerd-magician-prismatic-ultimate-rare-25th-anniversary-rarity-collection.jpg"
-    },
     "265908": {
      "name": "Reinforcement of the Army",
      "number": "051ul",
@@ -22795,12 +22711,6 @@
      "number": "051psec",
      "rarity": "Platinum Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/265953/show_reinforcement-of-the-army-platinum-secret-rare-25th-anniversary-rarity-collection.jpg"
-    },
-    "265983": {
-     "name": "Downerd Magician",
-     "number": "035psec",
-     "rarity": "Platinum Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/265983/show_downerd-magician-platinum-secret-rare-25th-anniversary-rarity-collection.jpg"
     },
     "266018": {
      "name": "Compulsory Evacuation Device",
@@ -22861,12 +22771,6 @@
      "number": "069cr",
      "rarity": "Collector's Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/266449/show_compulsory-evacuation-device-prismatic-collector-s-rare-25th-anniversary-rarity-collection.jpg"
-    },
-    "266465": {
-     "name": "Downerd Magician",
-     "number": "035cr",
-     "rarity": "Collector's Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/266465/show_downerd-magician-prismatic-collector-s-rare-25th-anniversary-rarity-collection.jpg"
     },
     "266497": {
      "name": "Lonefire Blossom",
@@ -23687,6 +23591,48 @@
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/288108/show_super-nimble-mega-hamster-prismatic-ultimate-rare-25th-anniversary-rarity-collection-ii.jpg"
     },
+    "288109": {
+     "name": "Skull Meister",
+     "number": "005",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288109/show_skull-meister-super-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288110": {
+     "name": "Skull Meister",
+     "number": "005u",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288110/show_skull-meister-ultra-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288111": {
+     "name": "Skull Meister",
+     "number": "005sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288111/show_skull-meister-secret-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288112": {
+     "name": "Skull Meister",
+     "number": "005psec",
+     "rarity": "Platinum Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288112/show_skull-meister-platinum-secret-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288113": {
+     "name": "Skull Meister",
+     "number": "005qsec",
+     "rarity": "Quarter Century Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288113/show_skull-meister-quarter-century-secret-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288114": {
+     "name": "Skull Meister",
+     "number": "005cr",
+     "rarity": "Collector's Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288114/show_skull-meister-prismatic-collector-s-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288115": {
+     "name": "Skull Meister",
+     "number": "005ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288115/show_skull-meister-prismatic-ultimate-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
     "288361": {
      "name": "Mind Control",
      "number": "046",
@@ -23938,6 +23884,48 @@
      "number": "052ul",
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/288409/show_288409-gold-sarcophagus-prismatic-ultimate-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288410": {
+     "name": "Emergency Teleport",
+     "number": "053",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288410/show_emergency-teleport-super-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288411": {
+     "name": "Emergency Teleport",
+     "number": "053u",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288411/show_288411-emergency-teleport-ultra-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288412": {
+     "name": "Emergency Teleport",
+     "number": "053sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288412/show_emergency-teleport-secret-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288413": {
+     "name": "Emergency Teleport",
+     "number": "053psec",
+     "rarity": "Platinum Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288413/show_288413-emergency-teleport-platinum-secret-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288414": {
+     "name": "Emergency Teleport",
+     "number": "053qsec",
+     "rarity": "Quarter Century Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288414/show_288414-emergency-teleport-quarter-century-secret-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288415": {
+     "name": "Emergency Teleport",
+     "number": "053cr",
+     "rarity": "Collector's Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288415/show_288415-emergency-teleport-prismatic-collector-s-rare-25th-anniversary-rarity-collection-ii.jpg"
+    },
+    "288416": {
+     "name": "Emergency Teleport",
+     "number": "053ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/288416/show_288416-emergency-teleport-prismatic-ultimate-rare-25th-anniversary-rarity-collection-ii.jpg"
     },
     "288417": {
      "name": "Charge of the Light Brigade",
@@ -26891,18 +26879,6 @@
      "rarity": "Quarter Century Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/329077/show_wind-up-zenmaines-quarter-century-secret-rare-quarter-century-stampede.webp"
     },
-    "329080": {
-     "name": "Photon Thrasher",
-     "number": "170psec",
-     "rarity": "Platinum Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/329080/show_photon-thrasher-platinum-secret-rare-quarter-century-stampede.webp"
-    },
-    "329081": {
-     "name": "Photon Thrasher",
-     "number": "170qsec",
-     "rarity": "Quarter Century Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/329081/show_photon-thrasher-quarter-century-secret-rare-quarter-century-stampede.webp"
-    },
     "329102": {
      "name": "Cardcar D",
      "number": "181psec",
@@ -27867,6 +27843,12 @@
      "number": "021",
      "rarity": "Common",
      "image": "https://cardtrader.com/assets/fallbacks/card_uploader/preview-c23f46b166825ad22b607bd46944e1949e4aff84670f669b05ef23a3fbafc2c3.png"
+    },
+    "355358": {
+     "name": "Emergency Teleport",
+     "number": "022",
+     "rarity": "Common",
+     "image": "https://cardtrader.com/assets/fallbacks/card_uploader/preview-c23f46b166825ad22b607bd46944e1949e4aff84670f669b05ef23a3fbafc2c3.png"
     }
    }
   },
@@ -27961,6 +27943,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/380440/show_reinforcement-of-the-army-common-legendary-modern-decks-2026.jpg"
     },
+    "380498": {
+     "name": "Emergency Teleport",
+     "number": "X16",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/380498/show_emergency-teleport-common-legendary-modern-decks-2026.jpg"
+    },
     "380500": {
      "name": "Fire Formation - Tenki",
      "number": "X18",
@@ -28010,6 +27998,12 @@
    "code": "op30",
    "release": "2026-02-12",
    "blueprints": {
+    "374099": {
+     "name": "Skull Meister",
+     "number": "013",
+     "rarity": "Common",
+     "image": "https://cardtrader.com/assets/fallbacks/card_uploader/preview-c23f46b166825ad22b607bd46944e1949e4aff84670f669b05ef23a3fbafc2c3.png"
+    },
     "374102": {
      "name": "Lightning Vortex",
      "number": "016",
