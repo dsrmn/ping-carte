@@ -181,6 +181,13 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
             refs[cls] = (ref, from_hist, len(items), cls)
         elif cls == "NM" and overall:
             refs[cls] = (overall[0], overall[1], len(eligible), None)
+    # SP/MP con troppe poche copie: riferimento stimato dalle Near Mint, ridotto
+    # di una percentuale fissa (config: condition_fallback_factors)
+    if "NM" in refs:
+        nm_ref, nm_hist, nm_n, _ = refs["NM"]
+        for cls, factor in settings.get("fallback_factors", {}).items():
+            if cls in by_class and cls not in refs:
+                refs[cls] = (nm_ref * factor, nm_hist, nm_n, f"stimata da NM −{round((1 - factor) * 100)}%")
 
     for price, p, hub in eligible:
         cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
@@ -341,21 +348,33 @@ def details_line(d):
     return " · ".join(parts)
 
 
-def format_message(card_name, deals, popularity):
+def is_big(d, big_saving):
+    """Occasione grossa: risparmio di almeno big_saving euro (e sconto non sospetto)."""
+    return bool(big_saving) and d["discount"] < SUSPICIOUS_DISCOUNT and d["ref"] - d["price"] >= big_saving
+
+
+def format_message(card_name, deals, popularity, big_saving=0):
     deals = sorted(deals, key=lambda d: (d["discount"] >= SUSPICIOUS_DISCOUNT, -d["discount"]))
     n = len(deals)
     best = deals[0]
-    title = f"🃏 <b>{html.escape(card_name)}</b>"
+    big = any(is_big(d, big_saving) for d in deals)
+    title = f"{'🔥' if big else '🃏'} <b>{html.escape(card_name)}</b>"
     if popularity:
         title += "  ⭐ " + " · ".join(f"n° {rank} in {fmt}" for fmt, rank in popularity)
     lines = [title,
              f"{n} occasion{'e' if n == 1 else 'i'} · la migliore a <b>{eur(best['price'])}</b> (−{best['discount']}%)"]
     for d in deals[:MAX_LISTINGS_PER_MESSAGE]:
         edition = " · ".join(html.escape(x) for x in (d["expansion"], d["number"], d["rarity"]) if x)
-        cond = f" {d['ref_condition']}" if d.get("ref_condition") else ""
-        ref_note = (f"media{cond} ultime settimane" if d["ref_is_history"]
-                    else f"mediana{cond} su {d['n_listings']} inserzioni")
+        rc = d.get("ref_condition") or ""
+        if rc.startswith("stimata"):
+            ref_note = f"poche copie {CONDITION_SHORT.get(d['condition'], '')}: rif. {rc}"
+        else:
+            cond = f" {rc}" if rc else ""
+            ref_note = (f"media{cond} ultime settimane" if d["ref_is_history"]
+                        else f"mediana{cond} su {d['n_listings']} inserzioni")
         lines += ["", f"💰 <b>{eur(d['price'])}</b> invece di {eur(d['ref'])} (−{d['discount']}%) · {ref_note}"]
+        if is_big(d, big_saving):
+            lines.append(f"🔥 Risparmi {eur(d['ref'] - d['price'])}")
         if d["discount"] >= SUSPICIOUS_DISCOUNT:
             lines.append("⚠️ Sconto sospetto: forse la mediana è falsata da inserzioni a prezzo esagerato, controlla")
         if d["cheaper_than"]:
@@ -542,6 +561,7 @@ def main():
         "min_history_days": ph.get("min_days_for_reference", 7),
         "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
         "near_min": config.get("daily_summary", {}).get("near_deal_min_pct", 20),
+        "fallback_factors": config.get("condition_fallback_factors", {}),
     }
 
     for msg in health_messages(bot_state, config.get("health", {})):
@@ -613,19 +633,25 @@ def main():
             if not dry_run:
                 time.sleep(1)
 
+        big_saving = config["deal_criteria"].get("big_saving_eur", 0)
+
         def priority(kv):
-            # prima gli sconti "credibili" più alti, in fondo quelli sospetti
+            # prima le occasioni 🔥 (risparmio più alto), poi gli sconti "credibili"
+            # più alti, in fondo quelli sospetti
+            big = max((x["ref"] - x["price"] for x in kv[1] if is_big(x, big_saving)), default=None)
+            if big is not None:
+                return (0, -big, best_rank(popularity, kv[0]))
             best = max((x["discount"] for x in kv[1] if x["discount"] < SUSPICIOUS_DISCOUNT), default=None)
             if best is None:
-                return (1, 0, best_rank(popularity, kv[0]))
-            return (0, -best, best_rank(popularity, kv[0]))
+                return (2, 0, best_rank(popularity, kv[0]))
+            return (1, -best, best_rank(popularity, kv[0]))
         ordered = sorted(deals_by_card.items(), key=priority)
         for card, deals in ordered:
             if sent_msgs >= max_msgs:
                 print(f"  Limite di {max_msgs} messaggi raggiunto: il resto al prossimo giro.")
                 break
             best = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))[0]
-            if not tg.send(format_message(card, deals, popularity.get(card)), image_url=best.get("image")):
+            if not tg.send(format_message(card, deals, popularity.get(card), big_saving), image_url=best.get("image")):
                 print("  Telegram ha rifiutato l'invio: il resto verrà ritentato al prossimo giro.")
                 break
             for x in deals:

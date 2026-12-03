@@ -29,7 +29,9 @@ separatamente per:
 - **condizione** (Near Mint, Slightly Played, Moderately Played): una MP si
   confronta con le MP. Se di una condizione ci sono meno di
   `min_listings_for_average` inserzioni, le Near Mint usano la mediana di
-  tutte le condizioni; le altre vengono saltate.
+  tutte le condizioni; per SP e MP il riferimento è stimato dalle Near Mint
+  ridotte di una percentuale fissa (`condition_fallback_factors`: SP −15%,
+  MP −30%).
 
 Dopo `price_history.min_days_for_reference` giorni di storico si usa il più
 basso tra la mediana di oggi e quella delle ultime settimane.
@@ -37,7 +39,8 @@ basso tra la mediana di oggi e quella delle ultime settimane.
 **Occasione**: inserzione CT Zero (`ct_zero_only`) di un venditore in
 `deal_seller_countries` che costa almeno `discount_below_average_pct`% e
 almeno `min_saving_eur` in meno del riferimento. Sconti oltre l'80% sono
-segnati come sospetti. Un'inserzione già segnalata torna solo se cala di
+segnati come sospetti. Le occasioni che fanno risparmiare almeno
+`deal_criteria.big_saving_eur` (10 €) sono segnate con 🔥 e arrivano per prime. Un'inserzione già segnalata torna solo se cala di
 almeno `notifications.renotify_if_cheaper_pct`%.
 
 ## Lista desideri

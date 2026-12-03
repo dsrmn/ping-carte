@@ -230,3 +230,19 @@ assert monitor.is_old_expansion({"code": "abyr", "release": "2013-02-15"}, st)
 assert not monitor.is_old_expansion({"code": "cblz", "release": "2013-05-10"}, st)
 assert not monitor.is_old_expansion({"code": "xxx"}, st)
 print("SET VECCHI OK")
+
+# --- riferimento stimato per SP/MP con poche copie, occasioni 🔥 -------------
+settings2 = dict(settings, fallback_factors={"SP": 0.85, "MP": 0.70})
+exp2 = {"name": "Phantom Darkness", "code": "ptdn",
+        "blueprints": {"1": {"name": "Dark Armed Dragon", "number": "PTDN-EN019", "rarity": "Secret Rare"}}}
+prods2 = {1: [prod(1, 1, 40), prod(2, 1, 41), prod(3, 1, 42),            # NM ~41
+              prod(4, 1, 20, cond="Slightly Played"),                    # SP unica: rif. 41*0.85 ≈ 34,85 → −43%
+              prod(5, 1, 27, cond="Moderately Played")]}                 # MP unica: rif. 41*0.70 = 28,7 → −6%: no
+f2 = monitor.check_expansion(exp2, prods2, settings2, {}, {}, {"listings": 0, "ct_zero": 0}, {})
+d2 = f2["Dark Armed Dragon"]
+assert [x["alert_key"] for x in d2] == ["1:4"] and d2[0]["ref_condition"].startswith("stimata"), d2
+msg = monitor.format_message("Dark Armed Dragon", d2, None, big_saving=10)
+assert msg.startswith("🔥") and "Risparmi 14,85 €" in msg and "rif. stimata da NM −15%" in msg, msg
+assert monitor.format_message("Dark Armed Dragon", d2, None, big_saving=20).startswith("🃏")
+print(msg.splitlines()[0], "|", msg.splitlines()[3], "|", msg.splitlines()[4])
+print("STIMA SP/MP E 🔥 OK")
