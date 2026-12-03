@@ -83,6 +83,10 @@ def evaluate(bp, exp, products, s):
                 refs[cls] = trimmed_median([x for x, _, _ in its], s["trim"])
             elif cls == "NM" and overall:
                 refs[cls] = overall
+        if "NM" in refs:
+            for cls, factor in s["fallback"].items():
+                if cls in by_cls and cls not in refs:
+                    refs[cls] = refs["NM"] * factor
         for price, p, hub in items:
             cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
             ref = refs.get(cls)
@@ -117,6 +121,7 @@ def main():
         "min_listings": config.get("min_listings_for_average", 3),
         "old_codes": {c.lower() for c in config.get("old_expansion_codes", [])},
         "old_until": config.get("old_sets_until", "2012-11-03"),
+        "fallback": config.get("condition_fallback_factors", {}),
         "rarities": {r.lower() for r in config.get("allowed_rarities", [])},
         "trim": config.get("trim_pct", 0.1),
         "min_cond": condition_rank(config.get("min_condition", "Moderately Played")),
