@@ -132,6 +132,28 @@ def compare_endpoints(index, client, n_exp=15):
     print(f"  presenti SOLO nella richiesta per espansione: {only_e}")
 
 
+def cache_test(index, client):
+    """Le espansioni grandi arrivano da una cache? Prova con e senza un
+    parametro che cambia a ogni richiesta, a distanza di tempo."""
+    import time
+    big = sorted(index["expansions"].items(), key=lambda kv: -len(kv[1]["blueprints"]))[:4]
+    snap = {}
+    for rnd in range(3):
+        for exp_id, exp in big:
+            plain = client._flatten_products(client._get("/marketplace/products", {"expansion_id": int(exp_id), "language": "en"}))
+            bust = client._flatten_products(client._get("/marketplace/products", {"expansion_id": int(exp_id), "language": "en", "_": int(time.time() * 1000)}))
+            ip = {p["id"] for l in plain.values() for p in l}
+            ib = {p["id"] for l in bust.values() for p in l}
+            maxid_p = max(ip) if ip else 0
+            maxid_b = max(ib) if ib else 0
+            prev = snap.get(exp_id)
+            changed = "" if prev is None else f" | rispetto al giro prima: {len(ip ^ prev)} diverse"
+            snap[exp_id] = ip
+            print(f"giro {rnd} {exp['name'][:30]:<30} normale {len(ip)} (id max {maxid_p}) · anti-cache {len(ib)} (id max {maxid_b}) · diverse {len(ip ^ ib)}{changed}")
+        if rnd < 2:
+            time.sleep(120)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--card", default="")
@@ -155,6 +177,9 @@ def main():
     }
     card = args.card.strip().lower()
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+    if card == "cache":
+        cache_test(index, client)
+        return
     if card == "confronto":
         compare_endpoints(index, client)
         return
