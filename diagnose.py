@@ -105,6 +105,33 @@ def evaluate(bp, exp, products, s):
     return out
 
 
+def compare_endpoints(index, client, n_exp=15):
+    """Confronta le inserzioni ricevute per espansione con quelle ricevute
+    per singola versione, e due richieste uguali a distanza di qualche
+    secondo: serve a capire se Cardtrader manda dati vecchi (cache)."""
+    import time
+    exps = sorted(index["expansions"].items(), key=lambda kv: -len(kv[1]["blueprints"]))[:n_exp]
+    tot_e = tot_b = only_b = only_e = 0
+    for exp_id, exp in exps:
+        a = client.get_marketplace_products_by_expansion(int(exp_id), language="en")
+        time.sleep(3)
+        a2 = client.get_marketplace_products_by_expansion(int(exp_id), language="en")
+        ids_a = {p["id"] for lst in a.values() for p in lst}
+        ids_a2 = {p["id"] for lst in a2.values() for p in lst}
+        for bp_id in list(exp["blueprints"])[:3]:
+            by_bp = client.get_marketplace_products(int(bp_id), language="en")
+            ids_b = {p["id"] for p in by_bp}
+            ids_e = {p["id"] for p in a.get(int(bp_id), [])}
+            tot_b += len(ids_b); tot_e += len(ids_e)
+            only_b += len(ids_b - ids_e); only_e += len(ids_e - ids_b)
+        print(f"{exp['name'][:40]:<40} per espansione: {len(ids_a)} (ripetuta: {len(ids_a2)}, diverse: {len(ids_a ^ ids_a2)})")
+    print(f"\nSu {len(exps)} espansioni, prime 3 versioni ciascuna:")
+    print(f"  inserzioni per versione (richiesta singola): {tot_b}")
+    print(f"  inserzioni per versione (dentro la richiesta per espansione): {tot_e}")
+    print(f"  presenti SOLO nella richiesta singola: {only_b}")
+    print(f"  presenti SOLO nella richiesta per espansione: {only_e}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--card", default="")
@@ -128,6 +155,9 @@ def main():
     }
     card = args.card.strip().lower()
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+    if card == "confronto":
+        compare_endpoints(index, client)
+        return
 
     lost = Counter()
     examples = defaultdict(list)
