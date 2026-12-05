@@ -1,6 +1,6 @@
 {
   "deal_criteria": {
-    "discount_below_average_pct": 30,
+    "discount_below_average_pct": 20,
     "min_saving_eur": 0.5,
     "big_saving_eur": 10
   },
@@ -34,7 +34,7 @@
     "min_reference_eur": 2,
     "move_pct": 25,
     "max_lines": 10,
-    "near_deal_min_pct": 20
+    "near_deal_min_pct": 15
   },
   "notifications": {
     "max_messages_per_run": 50,
