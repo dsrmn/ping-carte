@@ -197,6 +197,25 @@ def main():
     if card.endswith("|tutte"):  # "Nome carta|tutte" = inserzioni in tutte le lingue
         card, language = card[:-len("|tutte")].strip(), None
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+    if card.startswith("bp:"):
+        bp = int(card[3:])
+        exp_id = next(eid for eid, e in index["expansions"].items() if str(bp) in e["blueprints"])
+        variants = {
+            "per versione, en": lambda: client.get_marketplace_products(bp, language="en"),
+            "per versione, tutte le lingue": lambda: client.get_marketplace_products(bp, language=None),
+            "per espansione, en": lambda: client.get_marketplace_products_by_expansion(int(exp_id), language="en").get(bp, []),
+            "per espansione, tutte": lambda: client.get_marketplace_products_by_expansion(int(exp_id), language=None).get(bp, []),
+        }
+        for label, fn in variants.items():
+            prods = fn()
+            print(f"\n--- {label}: {len(prods)} inserzioni ---")
+            for p in sorted(prods, key=lambda p: (p.get("price") or {}).get("cents", 0)):
+                u = p.get("user") or {}
+                ph = p.get("properties_hash") or {}
+                print(f"  {(p.get('price') or {}).get('cents', 0) / 100:>8} € | {ph.get('condition', '?'):<17} | "
+                      f"{find_lang(p)} | {u.get('country_code')} | {u.get('username')} | qty {p.get('quantity')} | "
+                      f"vacanza {p.get('on_vacation') or u.get('on_vacation')} | id {p.get('id')}")
+        return
     if card == "cache":
         cache_test(index, client)
         return
