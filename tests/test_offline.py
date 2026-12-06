@@ -260,3 +260,18 @@ assert [x["alert_key"] for x in d3] == ["82048:1"], d3      # 4,90 vs rif. MP 8,
 assert round(d3[0]["ref"], 2) == 8.15 and d3[0]["ref_condition"].startswith("stimata da tutte"), d3
 print(monitor.format_message("D.D. Crow", d3, None).splitlines()[3])
 print("D.D. CROW OK")
+
+# --- caso Miracle Fusion CRV: MP a 1,25 €, una NM e due Poor ------------------
+exp4 = {"name": "Cybernetic Revolution", "code": "crv", "release": "2005-08-11",
+        "blueprints": {"80102": {"name": "Miracle Fusion", "number": "039", "rarity": "Rare"}}}
+prods4 = {80102: [prod(1, 80102, 1.25, cond="Moderately Played"),          # MillhavenTCG
+                  prod(2, 80102, 1.39, cond="Poor"), prod(3, 80102, 3.71, cond="Poor"),
+                  dict(prod(4, 80102, 5.60, country="IT", hub=False))]}
+s4 = dict(settings2, discount=20, ref_only_factors={"PL": 0.55, "PO": 0.40})
+f4 = monitor.check_expansion(exp4, prods4, s4, {}, {}, {"listings": 0, "ct_zero": 0}, {})
+d4 = f4["Miracle Fusion"]
+assert [x["alert_key"] for x in d4] == ["80102:1"], d4
+print(monitor.format_message("Miracle Fusion", d4, None).splitlines()[3])
+# senza le Poor come riferimento non c'era nessun riferimento
+assert monitor.check_expansion(exp4, prods4, dict(s4, ref_only_factors={}), {}, {}, {"listings": 0, "ct_zero": 0}, {}) == {}
+print("MIRACLE FUSION OK")

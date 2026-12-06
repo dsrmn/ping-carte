@@ -148,7 +148,8 @@ def edition_key(product):
     return "?"
 
 
-def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, history, d, near):
+def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, history, d, near,
+                    ref_only=()):
     """Occasioni tra le inserzioni di UNA versione e UNA edizione.
 
     Riferimento per classe di condizione (NM, SP, MP): un'inserzione MP si
@@ -195,9 +196,9 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
     # dell'inserzione col suo fattore.
     missing = [c for c in by_class if c not in refs and (c == "NM" or c in factors)]
     if missing:
-        all_f = {"NM": 1.0, **factors}
+        all_f = {"NM": 1.0, **factors, **settings.get("ref_only_factors", {})}
         norm = [x / all_f[CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")]
-                for x, p, _ in eligible
+                for x, p, _ in list(eligible) + list(ref_only)
                 if CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?") in all_f]
         if len(norm) >= settings["min_listings"]:
             nm_equiv = trimmed_median(norm, settings["trim_pct"])
@@ -309,6 +310,7 @@ def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, 
 
     for bp_id, bp in exp["blueprints"].items():
         eligible = []
+        ref_only = []
         for p in products_by_bp.get(int(bp_id), []):
             price_info = p.get("price", {}) or {}
             cents = price_info.get("cents")
@@ -320,13 +322,18 @@ def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, 
                 continue
             if settings["countries"] and (p.get("user") or {}).get("country_code") not in settings["countries"]:
                 continue
-            if settings["min_condition_rank"] is not None:
-                rank = condition_rank((p.get("properties_hash") or {}).get("condition"))
-                if rank is None or rank > settings["min_condition_rank"]:
-                    continue
             if require_rarity_filter:
                 rarity = get_rarity(p) or (bp.get("rarity") or "").lower() or None
                 if rarity is None or rarity not in settings["allowed_rarities"]:
+                    continue
+            if settings["min_condition_rank"] is not None:
+                cond = (p.get("properties_hash") or {}).get("condition")
+                rank = condition_rank(cond)
+                if rank is None or rank > settings["min_condition_rank"]:
+                    # Played/Poor: mai segnalate, ma utili come informazione
+                    # sul prezzo quando le altre copie sono poche
+                    if CONDITION_CLASS.get(cond) in settings.get("ref_only_factors", {}):
+                        ref_only.append((cents / 100.0, p, is_ct_zero(p)))
                     continue
             hub = is_ct_zero(p)
             stats["listings"] += 1
@@ -337,9 +344,12 @@ def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, 
         by_edition = {}
         for item in eligible:
             by_edition.setdefault(edition_key(item[1]), []).append(item)
+        ref_only_by_ed = {}
+        for item in ref_only:
+            ref_only_by_ed.setdefault(edition_key(item[1]), []).append(item)
         for edition, items in by_edition.items():
             deals = deals_for_group(bp_id, bp, exp, edition, items, settings, sent_alerts, history, d,
-                                    stats["near"])
+                                    stats["near"], ref_only_by_ed.get(edition, []))
             if deals:
                 found.setdefault(bp["name"], []).extend(deals)
         hits = wishlist_hits(bp_id, bp, exp, eligible, settings, wishlist or {}, sent_alerts)
@@ -581,6 +591,7 @@ def main():
         "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
         "near_min": config.get("daily_summary", {}).get("near_deal_min_pct", 20),
         "fallback_factors": config.get("condition_fallback_factors", {}),
+        "ref_only_factors": config.get("reference_only_condition_factors", {}),
     }
 
     for msg in health_messages(bot_state, config.get("health", {})):

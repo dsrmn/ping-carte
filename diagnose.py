@@ -51,6 +51,7 @@ def evaluate(bp, exp, products, s):
     need_rarity = not is_old_expansion(exp, {"old_expansion_codes": s["old_codes"],
                                              "old_sets_until": s["old_until"]})
     eligible = []
+    ref_only = []
     for p in products:
         pr = p.get("price") or {}
         cents = pr.get("cents")
@@ -64,15 +65,17 @@ def evaluate(bp, exp, products, s):
         if p.get("graded"):
             out.append((price, p, "gradata", None))
             continue
-        rank = condition_rank((p.get("properties_hash") or {}).get("condition"))
-        if s["min_cond"] is not None and (rank is None or rank > s["min_cond"]):
-            out.append((price, p, "condizione", None))
-            continue
         if need_rarity:
             rarity = get_rarity(p) or (bp.get("rarity") or "").lower() or None
             if rarity is None or rarity not in s["rarities"]:
                 out.append((price, p, "rarita", None))
                 continue
+        rank = condition_rank((p.get("properties_hash") or {}).get("condition"))
+        if s["min_cond"] is not None and (rank is None or rank > s["min_cond"]):
+            out.append((price, p, "condizione", None))
+            if CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition")) in s["ref_only"]:
+                ref_only.append((price, p, is_ct_zero(p)))
+            continue
         eligible.append((price, p, is_ct_zero(p)))
 
     by_ed = defaultdict(list)
@@ -94,11 +97,13 @@ def evaluate(bp, exp, products, s):
             for cls, factor in s["fallback"].items():
                 if cls in by_cls and cls not in refs:
                     refs[cls] = refs["NM"] * factor
-        all_f = {"NM": 1.0, **s["fallback"]}
-        missing = [c for c in by_cls if c not in refs and c in all_f]
+        all_f = {"NM": 1.0, **s["fallback"], **s["ref_only"]}
+        missing = [c for c in by_cls if c not in refs and (c == "NM" or c in s["fallback"])]
         if missing:
+            ed = edition_key(items[0][1])
+            extra = [r for r in ref_only if edition_key(r[1]) == ed]
             norm = [x / all_f[CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")]
-                    for x, p, _ in items
+                    for x, p, _ in list(items) + extra
                     if CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?") in all_f]
             if len(norm) >= s["min_listings"]:
                 eq = trimmed_median(norm, s["trim"])
@@ -188,6 +193,7 @@ def main():
         "old_codes": {c.lower() for c in config.get("old_expansion_codes", [])},
         "old_until": config.get("old_sets_until", "2012-11-03"),
         "fallback": config.get("condition_fallback_factors", {}),
+        "ref_only": config.get("reference_only_condition_factors", {}),
         "rarities": {r.lower() for r in config.get("allowed_rarities", [])},
         "trim": config.get("trim_pct", 0.1),
         "min_cond": condition_rank(config.get("min_condition", "Moderately Played")),
