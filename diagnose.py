@@ -87,6 +87,16 @@ def evaluate(bp, exp, products, s):
             for cls, factor in s["fallback"].items():
                 if cls in by_cls and cls not in refs:
                     refs[cls] = refs["NM"] * factor
+        all_f = {"NM": 1.0, **s["fallback"]}
+        missing = [c for c in by_cls if c not in refs and c in all_f]
+        if missing:
+            norm = [x / all_f[CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")]
+                    for x, p, _ in items
+                    if CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?") in all_f]
+            if len(norm) >= s["min_listings"]:
+                eq = trimmed_median(norm, s["trim"])
+                for cls in missing:
+                    refs[cls] = eq * all_f[cls]
         for price, p, hub in items:
             cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
             ref = refs.get(cls)

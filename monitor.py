@@ -183,11 +183,28 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
             refs[cls] = (overall[0], overall[1], len(eligible), None)
     # SP/MP con troppe poche copie: riferimento stimato dalle Near Mint, ridotto
     # di una percentuale fissa (config: condition_fallback_factors)
+    factors = settings.get("fallback_factors", {})
     if "NM" in refs:
         nm_ref, nm_hist, nm_n, _ = refs["NM"]
-        for cls, factor in settings.get("fallback_factors", {}).items():
+        for cls, factor in factors.items():
             if cls in by_class and cls not in refs:
                 refs[cls] = (nm_ref * factor, nm_hist, nm_n, f"stimata da NM −{round((1 - factor) * 100)}%")
+    # Ultima possibilità: poche copie per ogni condizione e nessuna base NM.
+    # Si usano TUTTE le copie dell'edizione, riportate a "equivalente NM"
+    # (prezzo / fattore della loro condizione), e si torna alla condizione
+    # dell'inserzione col suo fattore.
+    missing = [c for c in by_class if c not in refs and (c == "NM" or c in factors)]
+    if missing:
+        all_f = {"NM": 1.0, **factors}
+        norm = [x / all_f[CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")]
+                for x, p, _ in eligible
+                if CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?") in all_f]
+        if len(norm) >= settings["min_listings"]:
+            nm_equiv = trimmed_median(norm, settings["trim_pct"])
+            for cls in missing:
+                f = all_f[cls]
+                note = "stimata da tutte le condizioni" + (f" (−{round((1 - f) * 100)}%)" if f < 1 else "")
+                refs[cls] = (nm_equiv * f, False, len(norm), note)
 
     for price, p, hub in eligible:
         cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
@@ -366,7 +383,9 @@ def format_message(card_name, deals, popularity, big_saving=0):
     for d in deals[:MAX_LISTINGS_PER_MESSAGE]:
         edition = " · ".join(html.escape(x) for x in (d["expansion"], d["number"], d["rarity"]) if x)
         rc = d.get("ref_condition") or ""
-        if rc.startswith("stimata"):
+        if rc.startswith("stimata da tutte"):
+            ref_note = f"poche copie per condizione: rif. {rc}"
+        elif rc.startswith("stimata"):
             ref_note = f"poche copie {CONDITION_SHORT.get(d['condition'], '')}: rif. {rc}"
         else:
             cond = f" {rc}" if rc else ""
