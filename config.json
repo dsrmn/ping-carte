@@ -10,6 +10,10 @@
     "SP": 0.85,
     "MP": 0.7
   },
+  "reference_only_condition_factors": {
+    "PL": 0.55,
+    "PO": 0.4
+  },
   "allowed_seller_countries": [],
   "deal_seller_countries": [
     "US",
