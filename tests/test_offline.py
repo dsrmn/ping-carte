@@ -246,3 +246,17 @@ assert msg.startswith("🔥") and "Risparmi 14,85 €" in msg and "rif. stimata 
 assert monitor.format_message("Dark Armed Dragon", d2, None, big_saving=20).startswith("🃏")
 print(msg.splitlines()[0], "|", msg.splitlines()[3], "|", msg.splitlines()[4])
 print("STIMA SP/MP E 🔥 OK")
+
+# --- caso D.D. Crow STON: 1ª ed. con poche copie per condizione e niente NM ---
+exp3 = {"name": "Strike of Neos", "code": "ston", "release": "2007-02-24",
+        "blueprints": {"82048": {"name": "D.D. Crow", "number": "024", "rarity": "Rare"}}}
+prods3 = {82048: [prod(1, 82048, 4.90, cond="Moderately Played"),       # MillhavenTCG
+                  prod(2, 82048, 8.15, cond="Moderately Played"),
+                  prod(3, 82048, 25.40, cond="Slightly Played"),
+                  prod(4, 82048, 5.21, cond="Poor")]}
+f3 = monitor.check_expansion(exp3, prods3, dict(settings2, discount=20), {}, {}, {"listings": 0, "ct_zero": 0}, {})
+d3 = f3["D.D. Crow"]
+assert [x["alert_key"] for x in d3] == ["82048:1"], d3      # 4,90 vs rif. MP 8,15 → −40%
+assert round(d3[0]["ref"], 2) == 8.15 and d3[0]["ref_condition"].startswith("stimata da tutte"), d3
+print(monitor.format_message("D.D. Crow", d3, None).splitlines()[3])
+print("D.D. CROW OK")
