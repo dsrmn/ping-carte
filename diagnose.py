@@ -38,6 +38,13 @@ REASONS = {
 }
 
 
+def find_lang(p):
+    for k, v in (p.get("properties_hash") or {}).items():
+        if "language" in k.lower():
+            return v
+    return "?"
+
+
 def evaluate(bp, exp, products, s):
     """Ritorna una lista di (prezzo, prodotto, motivo, riferimento_bot)."""
     out = []
@@ -186,6 +193,9 @@ def main():
         "min_cond": condition_rank(config.get("min_condition", "Moderately Played")),
     }
     card = args.card.strip().lower()
+    language = "en"
+    if card.endswith("|tutte"):  # "Nome carta|tutte" = inserzioni in tutte le lingue
+        card, language = card[:-len("|tutte")].strip(), None
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
     if card == "cache":
         cache_test(index, client)
@@ -203,7 +213,7 @@ def main():
         if not bps:
             continue
         try:
-            products = client.get_marketplace_products_by_expansion(int(exp_id), language="en")
+            products = client.get_marketplace_products_by_expansion(int(exp_id), language=language)
         except Exception as e:
             print(f"! {exp['name']}: {e}")
             continue
@@ -222,7 +232,7 @@ def main():
                     print(f"  {price:>8} € | rif. bot {ref if ref is None else round(ref, 2)!s:>7} | "
                           f"{ph.get('condition', '?'):<17} | ed. {edition_key(p):<3} | "
                           f"{u.get('country_code', '?')} | CT Zero {'sì' if is_ct_zero(p) else 'no'} | "
-                          f"{u.get('username', '?')} -> {REASONS[reason]}")
+                          f"{u.get('username', '?')} | lingua {find_lang(p)} -> {REASONS[reason]}")
                     shown += 1
                 continue
             if not raw_median:
