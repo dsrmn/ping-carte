@@ -149,7 +149,7 @@ def edition_key(product):
 
 
 def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, history, d, near,
-                    ref_only=()):
+                    ref_only=(), unlimited_pool=()):
     """Occasioni tra le inserzioni di UNA versione e UNA edizione.
 
     Riferimento per classe di condizione (NM, SP, MP): un'inserzione MP si
@@ -206,6 +206,19 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                 f = all_f[cls]
                 note = "stimata da tutte le condizioni" + (f" (−{round((1 - f) * 100)}%)" if f < 1 else "")
                 refs[cls] = (nm_equiv * f, False, len(norm), note)
+        elif edition == "1st" and unlimited_pool:
+            # 1ª edizione con troppe poche copie: si confronta con le Unlimited
+            # della stessa versione (di solito la 1ª edizione vale almeno quanto
+            # la Unlimited, quindi il confronto è prudente)
+            norm_u = [x / all_f[CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")]
+                      for x, p, _ in unlimited_pool
+                      if CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?") in all_f]
+            if len(norm_u) >= settings["min_listings"]:
+                nm_equiv = trimmed_median(norm_u, settings["trim_pct"])
+                for cls in missing:
+                    f = all_f[cls]
+                    note = "stimata dalle Unlimited" + (f" (−{round((1 - f) * 100)}%)" if f < 1 else "")
+                    refs[cls] = (nm_equiv * f, False, len(norm_u), note)
 
     for price, p, hub in eligible:
         cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
@@ -348,8 +361,9 @@ def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, 
         for item in ref_only:
             ref_only_by_ed.setdefault(edition_key(item[1]), []).append(item)
         for edition, items in by_edition.items():
+            unl_pool = (by_edition.get("unl", []) + ref_only_by_ed.get("unl", [])) if edition == "1st" else []
             deals = deals_for_group(bp_id, bp, exp, edition, items, settings, sent_alerts, history, d,
-                                    stats["near"], ref_only_by_ed.get(edition, []))
+                                    stats["near"], ref_only_by_ed.get(edition, []), unl_pool)
             if deals:
                 found.setdefault(bp["name"], []).extend(deals)
         hits = wishlist_hits(bp_id, bp, exp, eligible, settings, wishlist or {}, sent_alerts)
@@ -393,7 +407,9 @@ def format_message(card_name, deals, popularity, big_saving=0):
     for d in deals[:MAX_LISTINGS_PER_MESSAGE]:
         edition = " · ".join(html.escape(x) for x in (d["expansion"], d["number"], d["rarity"]) if x)
         rc = d.get("ref_condition") or ""
-        if rc.startswith("stimata da tutte"):
+        if rc.startswith("stimata dalle Unlimited"):
+            ref_note = f"poche copie in 1ª edizione: rif. {rc}"
+        elif rc.startswith("stimata da tutte"):
             ref_note = f"poche copie per condizione: rif. {rc}"
         elif rc.startswith("stimata"):
             ref_note = f"poche copie {CONDITION_SHORT.get(d['condition'], '')}: rif. {rc}"

@@ -109,6 +109,15 @@ def evaluate(bp, exp, products, s):
                 eq = trimmed_median(norm, s["trim"])
                 for cls in missing:
                     refs[cls] = eq * all_f[cls]
+            elif ed == "1st":
+                pool = list(by_ed.get("unl", [])) + [r for r in ref_only if edition_key(r[1]) == "unl"]
+                norm_u = [x / all_f[CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")]
+                          for x, p, _ in pool
+                          if CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?") in all_f]
+                if len(norm_u) >= s["min_listings"]:
+                    eq = trimmed_median(norm_u, s["trim"])
+                    for cls in missing:
+                        refs[cls] = eq * all_f[cls]
         for price, p, hub in items:
             cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
             ref = refs.get(cls)
