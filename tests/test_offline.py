@@ -275,3 +275,22 @@ print(monitor.format_message("Miracle Fusion", d4, None).splitlines()[3])
 # senza le Poor come riferimento non c'era nessun riferimento
 assert monitor.check_expansion(exp4, prods4, dict(s4, ref_only_factors={}), {}, {}, {"listings": 0, "ct_zero": 0}, {}) == {}
 print("MIRACLE FUSION OK")
+
+# --- caso Malicious Edge DP06: unica copia in 1ª edizione, SP a 4,62 € --------
+def prod_ed(pid, bp, eur, first, **kw):
+    p = prod(pid, bp, eur, **kw)
+    p["properties_hash"]["first_edition"] = first
+    return p
+exp5 = {"name": "Duelist Pack: Jaden Yuki 3", "code": "dp06", "release": "2007-06-20",
+        "blueprints": {"500": {"name": "Evil HERO Malicious Edge", "number": "006", "rarity": "Super Rare"}}}
+prods5 = {500: [prod_ed(1, 500, 4.62, True, cond="Slightly Played"),         # Alphastrikegames
+                prod_ed(2, 500, 5.16, False), prod_ed(3, 500, 12.2, False, country="IT"),
+                prod_ed(4, 500, 7.13, False, cond="Moderately Played", country="IT"),
+                prod_ed(5, 500, 7.45, False, cond="Moderately Played", country="BE"),
+                prod_ed(6, 500, 9.14, False, cond="Slightly Played", country="IT"),
+                prod_ed(7, 500, 3.37, False, cond="Slightly Played", country="IS", hub=False)]}
+f5 = monitor.check_expansion(exp5, prods5, s4, {}, {}, {"listings": 0, "ct_zero": 0}, {})
+d5 = [x for x in f5.get("Evil HERO Malicious Edge", []) if x["alert_key"] == "500:1"]
+assert d5 and d5[0]["ref_condition"].startswith("stimata dalle Unlimited"), f5
+print(monitor.format_message("Evil HERO Malicious Edge", d5, None).splitlines()[3])
+print("MALICIOUS EDGE OK")
