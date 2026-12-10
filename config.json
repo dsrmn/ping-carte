@@ -662,7 +662,7 @@
     "Stardust Spark Dragon"
   ],
   "scan": {
-    "seconds_per_run": 660,
+    "seconds_per_run": 780,
     "request_interval_s": 1.05,
     "weights": {
       "wishlist": 4,
