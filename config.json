@@ -660,5 +660,16 @@
     "Photon Thrasher",
     "Star Eater",
     "Stardust Spark Dragon"
-  ]
+  ],
+  "scan": {
+    "seconds_per_run": 780,
+    "request_interval_s": 1.05,
+    "weights": {
+      "wishlist": 4,
+      "top50": 3,
+      "top150": 2,
+      "other": 1,
+      "no_listings_factor": 0.4
+    }
+  }
 }

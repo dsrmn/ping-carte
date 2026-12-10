@@ -122,7 +122,7 @@ def main():
     if not token:
         sys.exit("Errore: variabile d'ambiente CARDTRADER_TOKEN non impostata.")
 
-    client = CardTraderClient(token)
+    client = CardTraderClient(token, request_delay=0.6)  # export blueprint: limite generale 20/s
     wanted_names = {normalize(c) for c in config["cards"]}
     found_names = set()
 

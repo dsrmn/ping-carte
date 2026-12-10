@@ -21,19 +21,25 @@ GAME_KEYWORDS = {
 
 
 class CardTraderClient:
-    def __init__(self, token: str, request_delay: float = 0.6):
+    def __init__(self, token: str, request_delay: float = 1.05):
         self.session = requests.Session()
         self.session.headers.update({
             "Authorization": f"Bearer {token}",
             "Accept": "application/json",
         })
-        # Piccolo delay tra le richieste per rispettare i rate limit
+        # Cardtrader: /marketplace/products al massimo 1 chiamata al secondo
+        # (e in generale 200 richieste ogni 10 secondi)
         self.request_delay = request_delay
 
     def _get(self, path: str, params: dict | None = None):
         url = f"{BASE_URL}{path}"
+        # Rispetta il limite contando dall'inizio della richiesta precedente:
+        # se la risposta ci ha messo più di request_delay, non si aspetta altro.
+        wait = self.request_delay - (time.monotonic() - getattr(self, "_last_start", 0.0))
+        if wait > 0:
+            time.sleep(wait)
+        self._last_start = time.monotonic()
         resp = self.session.get(url, params=params, timeout=60)
-        time.sleep(self.request_delay)
         if resp.status_code == 429:
             # Rate limited: aspetta e riprova una volta
             wait = int(resp.headers.get("Retry-After", 10))

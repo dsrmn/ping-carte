@@ -15,7 +15,12 @@ Gira su GitHub Actions, avviato da cron-job.org ogni 15 minuti.
 2. **Indice** – `build_card_index.py` trova su Cardtrader tutte le versioni
    (set/rarità, con immagine) di quelle carte (`cards_index.json`). Si rifà da
    solo se la lista cambia.
-3. **Monitor** – `monitor.py` scarica le inserzioni un'espansione alla volta,
+3. **Monitor** – `monitor.py` chiede le inserzioni a Cardtrader **carta per
+   carta** (la richiesta per espansione arriva da una cache vecchia anche di
+   ore). Cardtrader permette 1 richiesta al secondo, quindi ogni giro
+   controlla circa 650 versioni (`scan.seconds_per_run`), partendo da quelle
+   controllate da più tempo e pesando lista desideri e carte più giocate
+   (`scan.weights`). Poi
    calcola i prezzi di riferimento e manda prima i messaggi della lista
    desideri, poi un messaggio per carta, dagli sconti più alti (max
    `notifications.max_messages_per_run` messaggi per giro).

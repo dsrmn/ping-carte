@@ -31,7 +31,7 @@ from datetime import datetime, timedelta
 
 from cardtrader_api import CardTraderClient
 
-from state import (CONFIG_FILE, BOT_STATE_FILE, SENT_ALERTS_FILE, HISTORY_FILE, TZ,
+from state import (CONFIG_FILE, BOT_STATE_FILE, SENT_ALERTS_FILE, HISTORY_FILE, SCAN_STATE_FILE, TZ,
                    now, today, load_json, save_json, load_bot_state, load_sent_alerts,
                    load_wishlist, prune_sent_alerts, effective_discount)
 from telegram_bot import Telegram
@@ -517,6 +517,37 @@ def build_daily_summary(index, history, sent_alerts, cfg, near=None, settings=No
     return "\n".join(lines + near_lines)
 
 
+def scan_queue(index, scan_state, popularity, wishlist, cfg):
+    """Ordine in cui controllare le versioni in questo giro.
+
+    Cardtrader permette 1 richiesta al secondo, quindi a ogni giro si
+    controlla solo una parte delle versioni. Si parte da quelle "più in
+    ritardo", pesando il ritardo per importanza: lista desideri e carte più
+    giocate contano di più, le versioni che l'ultima volta non avevano
+    inserzioni contano meno. Le versioni mai controllate vanno per prime."""
+    nowt = time.time()
+    weights = cfg.get("weights", {})
+    w_wish, w_top, w_mid, w_rest = (weights.get("wishlist", 4), weights.get("top50", 3),
+                                    weights.get("top150", 2), weights.get("other", 1))
+    w_empty = weights.get("no_listings_factor", 0.4)
+    items = []
+    for exp_id, exp in index["expansions"].items():
+        for bp_id, bp in exp["blueprints"].items():
+            last = scan_state["last"].get(bp_id)
+            if last is None:
+                items.append((float("inf"), exp_id, bp_id))
+                continue
+            name = bp["name"]
+            rank = best_rank(popularity, name)
+            w = (w_wish if name.lower() in wishlist else w_top if rank <= 50
+                 else w_mid if rank <= 150 else w_rest)
+            if scan_state["count"].get(bp_id, 1) == 0:
+                w *= w_empty
+            items.append(((nowt - last) * w, exp_id, bp_id))
+    items.sort(key=lambda x: -x[0])
+    return [(e, b) for _, e, b in items]
+
+
 def load_popularity():
     """{nome carta: [(formato, posizione), ...]} per le carte nelle prime top_n
     posizioni di ogni formato di Format Library."""
@@ -585,6 +616,10 @@ def main():
     bot_state = load_bot_state()
     sent_alerts = load_sent_alerts()
     wishlist = load_wishlist()
+    scan_state = load_json(SCAN_STATE_FILE, {})
+    scan_state.setdefault("last", {})
+    scan_state.setdefault("count", {})
+    scan_cfg = config.get("scan", {})
     history = load_json(HISTORY_FILE, {})
     tg = Telegram(tg_token, tg_chat, dry_run)
     notif = config.get("notifications", {})
@@ -624,34 +659,40 @@ def main():
                    + "\n".join(f"• {html.escape(m)}" for m in missing)):
             bot_state.setdefault("reported_missing", []).extend(missing)
 
-    client = CardTraderClient(ct_token)
+    client = CardTraderClient(ct_token, request_delay=scan_cfg.get("request_interval_s", 1.05))
     expansions = index["expansions"]
     n_bp = sum(len(e["blueprints"]) for e in expansions.values())
     start = time.time()
-    print(f"[{now().strftime('%Y-%m-%d %H:%M:%S')}] Scansione di {n_bp} versioni in {len(expansions)} espansioni"
+    budget = scan_cfg.get("seconds_per_run", 660)
+    queue = scan_queue(index, scan_state, popularity, wishlist, scan_cfg)
+    print(f"[{now().strftime('%Y-%m-%d %H:%M:%S')}] Controllo carta per carta: {n_bp} versioni in elenco, "
+          f"circa {int(budget / max(client.request_delay, 0.01))} in questo giro"
           f" · sconto minimo {settings['discount']}% · solo CT Zero: {settings['ct_zero_only']}"
           f"{' · IN PAUSA' if bot_state['paused'] else ''}")
 
     stats = {"listings": 0, "ct_zero": 0, "near": [], "wishes": {}}
-    sample_printed = False
     deals_by_card = {}
-    for i, (exp_id, exp) in enumerate(expansions.items(), 1):
-        if i % 50 == 0 or i == len(expansions):
-            print(f"  ...controllate {i}/{len(expansions)} espansioni")
+    checked = 0
+    for exp_id, bp_id in queue:
+        if time.time() - start > budget:
+            break
+        exp = expansions[exp_id]
         try:
-            products = client.get_marketplace_products_by_expansion(int(exp_id), language="en")
+            products = client.get_marketplace_products(int(bp_id), language="en")
         except Exception as e:
-            print(f"  ! Errore recuperando le inserzioni di {exp['name']}: {e}")
+            print(f"  ! Errore inserzioni {exp['blueprints'][bp_id]['name']} ({exp['name']}): {e}")
             continue
-        if not sample_printed:
-            for lst in products.values():
-                if lst:
-                    p = lst[0]
-                    print(f"  Campi di un'inserzione: {sorted(p)}; venditore: {sorted((p.get('user') or {}))}")
-                    sample_printed = True
-                    break
-        for card, deals in check_expansion(exp, products, settings, sent_alerts, history, stats, wishlist).items():
+        checked += 1
+        scan_state["last"][bp_id] = int(time.time())
+        scan_state["count"][bp_id] = len(products)
+        one = dict(exp, blueprints={bp_id: exp["blueprints"][bp_id]})
+        for card, deals in check_expansion(one, {int(bp_id): products}, settings, sent_alerts, history,
+                                           stats, wishlist).items():
             deals_by_card.setdefault(card, []).extend(deals)
+    never = sum(1 for e in expansions.values() for b in e["blueprints"] if b not in scan_state["last"])
+    ages = [time.time() - t for t in scan_state["last"].values()]
+    print(f"Versioni controllate in questo giro: {checked}/{n_bp} · mai controllate: {never} · "
+          f"ultimo controllo più vecchio: {int(max(ages) / 60) if ages else 0} min fa")
 
     print(f"Inserzioni idonee: {stats['listings']}, di cui CT Zero: {stats['ct_zero']}")
     if settings["ct_zero_only"] and stats["listings"] and not stats["ct_zero"]:
@@ -723,6 +764,7 @@ def main():
         bot_state["last_run_at"] = now().isoformat(timespec="seconds")
         bot_state["failures_in_a_row"] = 0
         save_json(BOT_STATE_FILE, bot_state)
+        save_json(SCAN_STATE_FILE, scan_state, compact=True)
     print(f"Scansione completata in {round(time.time() - start)}s. "
           f"Messaggi: {sent_msgs}, occasioni notificate: {total}.")
 
