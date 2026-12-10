@@ -212,6 +212,23 @@ def main():
     if card.endswith("|tutte"):  # "Nome carta|tutte" = inserzioni in tutte le lingue
         card, language = card[:-len("|tutte")].strip(), None
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+    if card.startswith("ritardo:"):
+        import time
+        bp = int(card.split(":")[1])
+        exp_id = next(eid for eid, e in index["expansions"].items() if str(bp) in e["blueprints"])
+        fresh = {p["id"] for p in client.get_marketplace_products(bp, language="en")}
+        t0 = time.time()
+        for i in range(30):
+            by_exp = {p["id"] for p in client.get_marketplace_products_by_expansion(int(exp_id), language="en").get(bp, [])}
+            by_bp = {p["id"] for p in client.get_marketplace_products(bp, language="en")}
+            fresh |= by_bp
+            missing = sorted(fresh - by_exp)
+            print(f"+{int(time.time() - t0):4d}s  per versione {len(by_bp)} · per espansione {len(by_exp)} · "
+                  f"mancano nell'espansione: {missing}", flush=True)
+            if not missing and i > 0:
+                break
+            time.sleep(60)
+        return
     if card.startswith("bp:"):
         bp = int(card[3:])
         exp_id = next(eid for eid, e in index["expansions"].items() if str(bp) in e["blueprints"])
