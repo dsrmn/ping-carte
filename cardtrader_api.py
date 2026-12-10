@@ -21,13 +21,14 @@ GAME_KEYWORDS = {
 
 
 class CardTraderClient:
-    def __init__(self, token: str, request_delay: float = 0.6):
+    def __init__(self, token: str, request_delay: float = 1.05):
         self.session = requests.Session()
         self.session.headers.update({
             "Authorization": f"Bearer {token}",
             "Accept": "application/json",
         })
-        # Piccolo delay tra le richieste per rispettare i rate limit
+        # Cardtrader: /marketplace/products al massimo 1 chiamata al secondo
+        # (e in generale 200 richieste ogni 10 secondi)
         self.request_delay = request_delay
 
     def _get(self, path: str, params: dict | None = None):

@@ -20,6 +20,7 @@ BOT_STATE_FILE = os.path.join(STATE_DIR, "bot_state.json")
 SENT_ALERTS_FILE = os.path.join(STATE_DIR, "sent_alerts.json")
 HISTORY_FILE = os.path.join(STATE_DIR, "price_history.json")
 WISHLIST_FILE = os.path.join(STATE_DIR, "wishlist.json")
+SCAN_STATE_FILE = os.path.join(STATE_DIR, "scan_state.json")  # quando è stata controllata ogni versione
 
 
 def now():

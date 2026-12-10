@@ -23,7 +23,7 @@ MARKET = {
 
 
 class FakeCT:
-    def __init__(self, token=None): pass
+    def __init__(self, token=None, request_delay=0.0): pass
     def get_yugioh_game_id(self): return 4
     def get_expansions(self, gid):
         return [{"id": 100, "game_id": 4, "name": "Phantom Darkness", "code": "ptdn"},
@@ -34,6 +34,14 @@ class FakeCT:
                 200: [{"id": 2, "name": "Dark Armed Dragon"}, {"id": 3, "name": "Sangan"}]}[eid]
     def get_marketplace_products_by_expansion(self, eid, language="en"):
         return MARKET.get(eid, {})
+
+    request_delay = 0.0
+
+    def get_marketplace_products(self, bp, language="en"):
+        for by_bp in MARKET.values():
+            if bp in by_bp:
+                return by_bp[bp]
+        return []
 
 
 class FakeTG:
@@ -294,3 +302,19 @@ d5 = [x for x in f5.get("Evil HERO Malicious Edge", []) if x["alert_key"] == "50
 assert d5 and d5[0]["ref_condition"].startswith("stimata dalle Unlimited"), f5
 print(monitor.format_message("Evil HERO Malicious Edge", d5, None).splitlines()[3])
 print("MALICIOUS EDGE OK")
+
+# --- ordine dei controlli carta per carta -----------------------------------
+import time as _t
+idx_q = {"expansions": {"1": {"name": "A", "blueprints": {
+    "10": {"name": "Carta Popolare"}, "11": {"name": "Carta Qualsiasi"},
+    "12": {"name": "Carta Desiderata"}, "13": {"name": "Carta Vuota"}, "14": {"name": "Mai Vista"}}}}}
+now_t = _t.time()
+st_q = {"last": {"10": now_t - 600, "11": now_t - 1200, "12": now_t - 600, "13": now_t - 3000},
+        "count": {"10": 5, "11": 5, "12": 5, "13": 0}}
+pop_q = {"Carta Popolare": [("Edison", 10)]}
+wl_q = {"carta desiderata": {"name": "Carta Desiderata", "max": 1}}
+order = [b for _, b in monitor.scan_queue(idx_q, st_q, pop_q, wl_q, {})]
+# mai vista prima; poi desiderata (600 s × 4), popolare e qualsiasi a pari (600×3 = 1800 contro 1200×1)...
+assert order[0] == "14" and order[1] == "12" and order[2] == "10", order
+assert order.index("13") > order.index("11"), order   # vuota: 3000 × 0,4 = 1200, pari con l'altra ma dopo
+print("CODA CONTROLLI OK")
