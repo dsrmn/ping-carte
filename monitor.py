@@ -420,6 +420,8 @@ def format_message(card_name, deals, popularity, big_saving=0):
         lines += ["", f"💰 <b>{eur(d['price'])}</b> invece di {eur(d['ref'])} (−{d['discount']}%) · {ref_note}"]
         if is_big(d, big_saving):
             lines.append(f"🔥 Risparmi {eur(d['ref'] - d['price'])}")
+        if d.get("new"):
+            lines.append("🆕 Appena messa in vendita")
         if d["discount"] >= SUSPICIOUS_DISCOUNT:
             lines.append("⚠️ Sconto sospetto: forse la mediana è falsata da inserzioni a prezzo esagerato, controlla")
         if d["cheaper_than"]:
@@ -440,7 +442,7 @@ def format_wish_message(card_name, hits):
              f"In vendita a <b>{eur(hits[0]['price'])}</b> · il tuo obiettivo era {eur(hits[0]['target'])}"]
     for h in hits[:MAX_LISTINGS_PER_MESSAGE]:
         edition = " · ".join(html.escape(x) for x in (h["expansion"], h["number"], h["rarity"]) if x)
-        lines += ["", f"💰 <b>{eur(h['price'])}</b>"]
+        lines += ["", f"💰 <b>{eur(h['price'])}</b>" + ("  🆕 appena messa in vendita" if h.get("new") else "")]
         if h["cheaper_than"]:
             lines.append(f"⬇️ Ribassata: prima era {eur(h['cheaper_than'])}")
         lines.append(f"📦 {edition}")
@@ -517,19 +519,26 @@ def build_daily_summary(index, history, sent_alerts, cfg, near=None, settings=No
     return "\n".join(lines + near_lines)
 
 
-def scan_queue(index, scan_state, popularity, wishlist, cfg):
+def scan_queue(index, scan_state, popularity, wishlist, cfg, low_value_eur=0.0):
     """Ordine in cui controllare le versioni in questo giro.
 
     Cardtrader permette 1 richiesta al secondo, quindi a ogni giro si
     controlla solo una parte delle versioni. Si parte da quelle "più in
-    ritardo", pesando il ritardo per importanza: lista desideri e carte più
-    giocate contano di più, le versioni che l'ultima volta non avevano
-    inserzioni contano meno. Le versioni mai controllate vanno per prime."""
+    ritardo", pesando il ritardo per importanza:
+      - lista desideri e carte più giocate contano di più;
+      - le versioni dove compaiono spesso inserzioni nuove contano di più;
+      - contano meno quelle che l'ultima volta non avevano inserzioni e
+        quelle che valgono così poco da non poter dare un'occasione
+        (sotto low_value_eur), tranne la lista desideri.
+    Le versioni mai controllate vanno per prime."""
     nowt = time.time()
     weights = cfg.get("weights", {})
     w_wish, w_top, w_mid, w_rest = (weights.get("wishlist", 4), weights.get("top50", 3),
                                     weights.get("top150", 2), weights.get("other", 1))
-    w_empty = weights.get("no_listings_factor", 0.4)
+    w_empty = weights.get("no_listings_factor", 0.25)
+    w_low = weights.get("low_value_factor", 0.15)
+    w_act_max = weights.get("activity_max_bonus", 2.0)
+    vals, acts = scan_state.get("val", {}), scan_state.get("act", {})
     items = []
     for exp_id, exp in index["expansions"].items():
         for bp_id, bp in exp["blueprints"].items():
@@ -539,13 +548,43 @@ def scan_queue(index, scan_state, popularity, wishlist, cfg):
                 continue
             name = bp["name"]
             rank = best_rank(popularity, name)
-            w = (w_wish if name.lower() in wishlist else w_top if rank <= 50
+            wished = name.lower() in wishlist
+            w = (w_wish if wished else w_top if rank <= 50
                  else w_mid if rank <= 150 else w_rest)
             if scan_state["count"].get(bp_id, 1) == 0:
                 w *= w_empty
+            elif not wished and bp_id in vals and vals[bp_id] < low_value_eur:
+                w *= w_low
+            # inserzioni nuove all'ora (media mobile): fino a +200% di priorità
+            w *= 1 + min(acts.get(bp_id, 0.0) * 4, w_act_max)
             items.append(((nowt - last) * w, exp_id, bp_id))
     items.sort(key=lambda x: -x[0])
     return [(e, b) for _, e, b in items]
+
+
+def update_scan_state(scan_state, bp_id, products, nowt):
+    """Dopo aver controllato una versione: numero di inserzioni, valore
+    indicativo (75° percentile dei prezzi, o il massimo se sono poche),
+    inserzioni nuove all'ora (dagli id più alti di quelli già visti)."""
+    prev_last = scan_state["last"].get(bp_id)
+    prices = sorted((p.get("price") or {}).get("cents", 0) / 100 for p in products
+                    if (p.get("price") or {}).get("currency", "EUR") == "EUR")
+    ids = [p.get("id") for p in products if isinstance(p.get("id"), int)]
+    st_val, st_max, st_act = (scan_state.setdefault("val", {}), scan_state.setdefault("maxid", {}),
+                              scan_state.setdefault("act", {}))
+    if prices:
+        st_val[bp_id] = round(prices[-1] if len(prices) < 4 else prices[int(len(prices) * 0.75)], 2)
+    else:
+        st_val.pop(bp_id, None)
+    if ids:
+        prev_max = st_max.get(bp_id)
+        if prev_max is not None and prev_last:
+            new = sum(1 for i in ids if i > prev_max)
+            hours = max((nowt - prev_last) / 3600, 0.05)
+            st_act[bp_id] = round(0.7 * st_act.get(bp_id, 0.0) + 0.3 * new / hours, 3)
+        st_max[bp_id] = max(ids + ([prev_max] if prev_max else []))
+    scan_state["last"][bp_id] = int(nowt)
+    scan_state["count"][bp_id] = len(products)
 
 
 def load_popularity():
@@ -664,7 +703,10 @@ def main():
     n_bp = sum(len(e["blueprints"]) for e in expansions.values())
     start = time.time()
     budget = scan_cfg.get("seconds_per_run", 660)
-    queue = scan_queue(index, scan_state, popularity, wishlist, scan_cfg)
+    # Sotto questo valore un'inserzione non può essere un'occasione: servirebbe
+    # uno sconto di almeno min_saving € che sia anche ≥ sconto minimo (con margine)
+    low_value = 0.8 * settings["min_saving"] / max(settings["discount"] / 100, 0.01)
+    queue = scan_queue(index, scan_state, popularity, wishlist, scan_cfg, low_value)
     print(f"[{now().strftime('%Y-%m-%d %H:%M:%S')}] Controllo carta per carta: {n_bp} versioni in elenco, "
           f"circa {int(budget / max(client.request_delay, 0.01))} in questo giro"
           f" · sconto minimo {settings['discount']}% · solo CT Zero: {settings['ct_zero_only']}"
@@ -683,12 +725,20 @@ def main():
             print(f"  ! Errore inserzioni {exp['blueprints'][bp_id]['name']} ({exp['name']}): {e}")
             continue
         checked += 1
-        scan_state["last"][bp_id] = int(time.time())
-        scan_state["count"][bp_id] = len(products)
+        prev_max = scan_state.get("maxid", {}).get(bp_id)
+        update_scan_state(scan_state, bp_id, products, time.time())
         one = dict(exp, blueprints={bp_id: exp["blueprints"][bp_id]})
-        for card, deals in check_expansion(one, {int(bp_id): products}, settings, sent_alerts, history,
-                                           stats, wishlist).items():
+        found = check_expansion(one, {int(bp_id): products}, settings, sent_alerts, history, stats, wishlist)
+        for card, deals in found.items():
+            for x in deals:
+                # 🆕 = comparsa dopo l'ultimo controllo di questa versione
+                pid = x["alert_key"].rsplit(":", 1)[-1]
+                x["new"] = prev_max is not None and pid.isdigit() and int(pid) > prev_max
             deals_by_card.setdefault(card, []).extend(deals)
+        for card, hits in stats["wishes"].items():
+            for x in hits:
+                pid = x["alert_key"].rsplit(":", 1)[-1]
+                x.setdefault("new", prev_max is not None and pid.isdigit() and int(pid) > prev_max)
     never = sum(1 for e in expansions.values() for b in e["blueprints"] if b not in scan_state["last"])
     ages = [time.time() - t for t in scan_state["last"].values()]
     print(f"Versioni controllate in questo giro: {checked}/{n_bp} · mai controllate: {never} · "

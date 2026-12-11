@@ -121,6 +121,20 @@ def _add_card(name, config):
     return True
 
 
+def _coverage():
+    """Riga per /stato: quanto sono aggiornati i controlli carta per carta."""
+    import time
+    from state import SCAN_STATE_FILE
+    st = load_json(SCAN_STATE_FILE, {})
+    last = st.get("last", {})
+    if not last:
+        return ""
+    ages = sorted((time.time() - t) / 60 for t in last.values())
+    in_hour = sum(1 for a in ages if a <= 60)
+    return (f"Versioni controllate nell'ultima ora: {in_hour}/{len(ages)} · "
+            f"metà delle versioni ha meno di {int(ages[len(ages) // 2])} min\n")
+
+
 def handle_command(text, config, bot_state, sent_alerts, wishlist=None):
     """Applica un comando e ritorna (risposta, config_cambiata)."""
     parts = text.strip().split(maxsplit=1)
@@ -219,6 +233,7 @@ def handle_command(text, config, bot_state, sent_alerts, wishlist=None):
                 f"Solo CT Zero: {'sì' if config.get('ct_zero_only', True) else 'no'}\n"
                 f"Occasioni notificate oggi: {n_today}\n"
                 f"Lista desideri: {len(wishlist)} carte\n"
+                f"{_coverage()}"
                 f"Scadenza token cron-job.org: {bot_state.get('cron_token_expires') or 'non impostata (/scadenza)'}"), False
 
     if cmd == "/oggi":
