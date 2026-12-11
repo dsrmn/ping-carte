@@ -212,6 +212,38 @@ def main():
     if card.endswith("|tutte"):  # "Nome carta|tutte" = inserzioni in tutte le lingue
         card, language = card[:-len("|tutte")].strip(), None
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+    if card == "aggira":
+        import time
+        exps = sorted(index["expansions"].items(), key=lambda kv: -len(kv[1]["blueprints"]))[:40]
+        tried = 0
+        for exp_id, exp in exps:
+            plain = client.get_marketplace_products_by_expansion(int(exp_id), language="en")
+            missing = {}
+            for bp_id in list(exp["blueprints"])[:6]:
+                fresh = {p["id"] for p in client.get_marketplace_products(int(bp_id), language="en")}
+                old = {p["id"] for p in plain.get(int(bp_id), [])}
+                if fresh - old:
+                    missing[int(bp_id)] = fresh - old
+            if not missing:
+                continue
+            want = set().union(*missing.values())
+            print(f"\n{exp['name']}: nuove inserzioni assenti nella risposta per espansione: {sorted(want)}")
+            variants = {
+                "senza lingua": {"expansion_id": int(exp_id)},
+                "parametro casuale": {"expansion_id": int(exp_id), "language": "en", "_": int(time.time() * 1000)},
+                "foil=false": {"expansion_id": int(exp_id), "language": "en", "foil": "false"},
+                "lingua maiuscola": {"expansion_id": int(exp_id), "language": "EN"},
+            }
+            for label, params in variants.items():
+                got = client._flatten_products(client._get("/marketplace/products", params))
+                ids = {p["id"] for lst in got.values() for p in lst}
+                print(f"  {label:<18} trovate {len(want & ids)}/{len(want)}")
+            tried += 1
+            if tried >= 4:
+                break
+        if not tried:
+            print("Nessuna differenza trovata tra le due risposte in questo momento.")
+        return
     if card.startswith("ritardo:"):
         import time
         bp = int(card.split(":")[1])
