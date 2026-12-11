@@ -9,6 +9,12 @@ on:
         required: false
         default: ""
 
+# Nella stessa coda del monitor: così le due cose non chiedono insieme a
+# Cardtrader e si rispetta il limite di 1 richiesta al secondo.
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
 jobs:
   diagnose:
     runs-on: ubuntu-latest

@@ -669,7 +669,9 @@
       "top50": 3,
       "top150": 2,
       "other": 1,
-      "no_listings_factor": 0.4
+      "no_listings_factor": 0.25,
+      "low_value_factor": 0.15,
+      "activity_max_bonus": 2.0
     }
   }
 }

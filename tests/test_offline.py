@@ -318,3 +318,28 @@ order = [b for _, b in monitor.scan_queue(idx_q, st_q, pop_q, wl_q, {})]
 assert order[0] == "14" and order[1] == "12" and order[2] == "10", order
 assert order.index("13") > order.index("11"), order   # vuota: 3000 × 0,4 = 1200, pari con l'altra ma dopo
 print("CODA CONTROLLI OK")
+
+# --- stato dei controlli: valore e inserzioni nuove --------------------------
+sst = {"last": {}, "count": {}}
+t0 = 1_000_000
+monitor.update_scan_state(sst, "7", [prod(100, 7, 1.0), prod(101, 7, 1.2), prod(102, 7, 1.5), prod(103, 7, 9.0)], t0)
+assert sst["val"]["7"] == 9.0 and sst["maxid"]["7"] == 103 and "7" not in sst.get("act", {})
+monitor.update_scan_state(sst, "7", [prod(100, 7, 1.0), prod(104, 7, 1.1), prod(105, 7, 1.3)], t0 + 3600)
+assert sst["act"]["7"] == 0.6 and sst["maxid"]["7"] == 105 and sst["val"]["7"] == 1.3, sst   # 2 nuove in 1 h
+# valore basso: controllata molto meno, salvo lista desideri; attività: controllata di più
+idx_v = {"expansions": {"1": {"name": "A", "blueprints": {"20": {"name": "Economica"}, "21": {"name": "Normale"},
+                                                           "22": {"name": "Vivace"}}}}}
+st_v = {"last": {"20": now_t - 3600, "21": now_t - 1200, "22": now_t - 600}, "count": {"20": 5, "21": 5, "22": 5},
+        "val": {"20": 1.0, "21": 8.0, "22": 8.0}, "act": {"22": 1.0}}
+order = [b for _, b in monitor.scan_queue(idx_v, st_v, {}, {}, {}, low_value_eur=2.0)]
+assert order == ["22", "21", "20"], order        # 600×3=1800 > 1200 > 3600×0,15=540
+order = [b for _, b in monitor.scan_queue(idx_v, st_v, {}, {"economica": {}}, {}, low_value_eur=2.0)]
+assert order[0] == "20", order                  # in lista desideri: 3600×4
+print("PRIORITÀ PER VALORE E ATTIVITÀ OK")
+
+d_new = dict(d2[0], new=True)
+assert "🆕 Appena messa in vendita" in monitor.format_message("Dark Armed Dragon", [d_new], None)
+assert "🆕" not in monitor.format_message("Dark Armed Dragon", [dict(d2[0], new=False)], None)
+r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), state.load_bot_state(), {}, {})
+assert "Versioni controllate nell'ultima ora" in r, r
+print("🆕 E /stato OK")
