@@ -1,0 +1,25 @@
+{
+  "paused": false,
+  "overrides": {},
+  "telegram_offset": 377166923,
+  "last_summary_date": "2026-12-12",
+  "last_run_at": "2026-12-12T20:58:36+01:00",
+  "failures_in_a_row": 0,
+  "card_last_msg": {
+    "Double Cyclone": 1797083494,
+    "Brionac, Dragon of the Ice Barrier": 1797083496,
+    "Emergency Teleport": 1797086743,
+    "Fossil Dyna Pachycephalo": 1797086744,
+    "Delinquent Duo": 1797086746,
+    "Trap Dustshoot": 1797086747,
+    "Maxx \"C\"": 1797086751,
+    "Metamorphosis": 1797091117,
+    "D.D. Crow": 1797092044,
+    "Tiras, Keeper of Genesis": 1797092045,
+    "Asura Priest": 1797093830,
+    "Black Brutdrago": 1797096520,
+    "Creature Swap": 1797097432,
+    "Heavy Storm": 1797100118,
+    "Blue-Eyes White Dragon": 1797104632
+  }
+}
