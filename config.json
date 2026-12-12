@@ -43,7 +43,11 @@
   "notifications": {
     "max_messages_per_run": 50,
     "renotify_if_cheaper_pct": 10,
-    "forget_after_days": 60
+    "forget_after_days": 60,
+    "cheap_below_eur": 1.5,
+    "cheap_digest_every_min": 120,
+    "card_cooldown_min": 180,
+    "pending_max_hours": 24
   },
   "health": {
     "max_gap_minutes": 60,

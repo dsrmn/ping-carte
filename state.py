@@ -21,6 +21,8 @@ SENT_ALERTS_FILE = os.path.join(STATE_DIR, "sent_alerts.json")
 HISTORY_FILE = os.path.join(STATE_DIR, "price_history.json")
 WISHLIST_FILE = os.path.join(STATE_DIR, "wishlist.json")
 SCAN_STATE_FILE = os.path.join(STATE_DIR, "scan_state.json")  # quando è stata controllata ogni versione
+PENDING_FILE = os.path.join(STATE_DIR, "pending.json")        # occasioni in attesa (economiche / carta in pausa)
+PURCHASES_FILE = os.path.join(STATE_DIR, "purchases.json")    # acquisti segnati con il pulsante ✅
 
 
 def now():
@@ -55,6 +57,12 @@ def load_bot_state():
     st.setdefault("telegram_offset", 0)
     st.setdefault("last_summary_date", None)
     return st
+
+
+def silenced_cards(bot_state):
+    """{nome minuscolo: data fine} delle carte silenziate ancora attive."""
+    d = today()
+    return {k: v for k, v in bot_state.get("silenced", {}).items() if v >= d}
 
 
 def effective_discount(config, bot_state):

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ping-carte · prezzi e occasioni</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a65; --line: #e4e2db;
+    --accent: #2f5bd3; --up: #c2410c; --down: #15803d; --bar: #2f5bd3;
+    --s1: #2f5bd3; --s2: #c2410c; --s3: #7c3aed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --card: #1e1e1c; --ink: #ecebe6; --muted: #9b9a94; --line: #33322f;
+      --accent: #7aa2ff; --up: #fb923c; --down: #4ade80; --bar: #7aa2ff;
+      --s1: #7aa2ff; --s2: #fb923c; --s3: #c4a5ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  .grid { display: grid; gap: 14px; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 14px; }
+  .two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+  .kpi .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .kpi .l { color: var(--muted); font-size: 13px; }
+  section { margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  input[type=search] { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line);
+                       background: var(--bg); color: var(--ink); font: inherit; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px;
+          padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip:hover, .chip.on { border-color: var(--accent); color: var(--accent); }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px;
+         padding: 4px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); display: none; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .cardhead { display: flex; gap: 14px; align-items: flex-start; }
+  .cardhead img { width: 72px; border-radius: 4px; }
+  .err { color: var(--up); }
+</style>
+</head>
+<body>
+<main>
+  <h1>ping-carte</h1>
+  <div class="sub" id="updated">Caricamento…</div>
+
+  <div class="grid kpis">
+    <div class="card kpi"><div class="v" id="k-today">—</div><div class="l">occasioni oggi</div></div>
+    <div class="card kpi"><div class="v" id="k-week">—</div><div class="l">occasioni negli ultimi 7 giorni</div></div>
+    <div class="card kpi"><div class="v" id="k-save">—</div><div class="l">sconto medio (7 giorni)</div></div>
+    <div class="card kpi"><div class="v" id="k-cov">—</div><div class="l">versioni controllate nelle ultime 24 ore</div></div>
+  </div>
+
+  <div class="card" id="per-day">
+    <h2>Occasioni segnalate al giorno</h2>
+    <div class="chart" id="bars"><div class="tip"></div></div>
+  </div>
+
+  <section class="card" id="search-card">
+    <h2>Andamento del prezzo di una carta</h2>
+    <input type="search" id="q" placeholder="Cerca una carta (es. Dark Hole, Gorz, Mirror Force)…" autocomplete="off">
+    <div class="chips" id="matches"></div>
+    <div id="detail" class="muted small">Scrivi almeno 3 lettere. Il prezzo è il riferimento del bot (mediana delle inserzioni) per edizione, in Near Mint.</div>
+  </section>
+
+  <section class="grid two">
+    <div class="card" id="rises">
+      <h2>Rialzi della settimana</h2>
+      <div class="scroll"><table id="t-up"></table></div>
+    </div>
+    <div class="card" id="drops">
+      <h2>Ribassi della settimana</h2>
+      <div class="scroll"><table id="t-down"></table></div>
+    </div>
+  </section>
+
+  <section class="card" id="latest">
+    <h2>Ultime occasioni segnalate</h2>
+    <input type="search" id="fq" placeholder="Filtra per carta o venditore…" autocomplete="off">
+    <div class="scroll" style="margin-top:10px"><table id="t-alerts"></table></div>
+    <div class="muted small" id="more" style="margin-top:8px"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const EUR = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+  const eur = c => c == null ? "—" : EUR.format(c / 100);
+  const ED = { "1st": "1ª ed.", "unl": "Unlimited", "?": "edizione n.d." };
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k != null) e.append(k);
+    return e;
+  };
+  const ctUrl = bp => "https://www.cardtrader.com/cards/" + encodeURIComponent(bp);
+  const fmtDay = iso => new Date(iso + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" });
+  const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+
+  let D;
+  fetch("dashboard.json", { cache: "no-store" }).then(r => r.json()).then(d => { D = d; render(); })
+    .catch(e => { document.getElementById("updated").innerHTML = ""; document.getElementById("updated").append(el("span", { class: "err", text: "Dati non disponibili: " + e })); });
+
+  function cardName(bp) { return (D.cards[bp] || ["Carta " + bp])[0]; }
+
+  function render() {
+    const gen = new Date(D.generated_at);
+    document.getElementById("updated").textContent =
+      "Aggiornato il " + gen.toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) +
+      " · si aggiorna a ogni giro del bot";
+    const today = D.generated_at.slice(0, 10);
+    const weekAgo = addDays(today, -6);
+    const week = D.alerts.filter(a => a[5] >= weekAgo && a[4] > 0);
+    document.getElementById("k-today").textContent = D.alerts.filter(a => a[5] === today && a[4] > 0).length;
+    document.getElementById("k-week").textContent = week.length;
+    document.getElementById("k-save").textContent = week.length ? "−" + Math.round(week.reduce((s, a) => s + a[4], 0) / week.length) + "%" : "—";
+    document.getElementById("k-cov").textContent = D.coverage.checked_24h + " / " + D.coverage.versions;
+    drawBars(today);
+    drawTrends();
+    setupSearch();
+    setupAlerts();
+    let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { drawBars(today); if (current) showCard(current); }, 150); });
+  }
+
+  // --- occasioni al giorno -------------------------------------------------
+  function drawBars(today) {
+    const box = document.getElementById("bars"), tip = box.querySelector(".tip");
+    box.querySelectorAll("svg").forEach(s => s.remove());
+    const days = [];
+    for (let i = 29; i >= 0; i--) days.push(addDays(today, -i));
+    const counts = Object.fromEntries(days.map(d => [d, 0]));
+    for (const a of D.alerts) if (a[4] > 0 && a[5] in counts) counts[a[5]]++;
+    const W = box.clientWidth || 600, H = 180, pl = 36, pb = 22, pt = 8;
+    const max = Math.max(1, ...Object.values(counts));
+    const step = niceStep(max / 4);
+    const top = Math.ceil(max / step) * step;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, height: H });
+    const y = v => pt + (H - pt - pb) * (1 - v / top);
+    for (let v = 0; v <= top; v += step) {
+      svg.append(svgEl("line", { x1: pl, x2: W, y1: y(v), y2: y(v), stroke: css("--line") }));
+      const t = svgEl("text", { x: pl - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: css("--muted") }); t.textContent = v; svg.append(t);
+    }
+    const bw = (W - pl) / days.length;
+    days.forEach((d, i) => {
+      const x = pl + i * bw, h = y(0) - y(counts[d]);
+      const r = svgEl("rect", { x: x + bw * 0.15, y: y(counts[d]), width: bw * 0.7, height: Math.max(h, counts[d] ? 1 : 0), rx: 2, fill: css("--bar") });
+      const hit = svgEl("rect", { x, y: pt, width: bw, height: H - pt - pb, fill: "transparent" });
+      hit.addEventListener("mousemove", () => { tip.style.display = "block"; tip.textContent = fmtDay(d) + ": " + counts[d]; tip.style.left = (x + bw / 2) + "px"; tip.style.top = y(counts[d]) + "px"; });
+      hit.addEventListener("mouseleave", () => tip.style.display = "none");
+      svg.append(r, hit);
+      if (i % Math.ceil(days.length / Math.max(2, Math.floor(W / 70))) === 0) {
+        const t = svgEl("text", { x: x + bw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: css("--muted") }); t.textContent = fmtDay(d); svg.append(t);
+      }
+    });
+    box.prepend(svg);
+  }
+  function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1)))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; }
+
+  // --- tendenze ------------------------------------------------------------
+  function lastAndWeekAgo(arr) {
+    const vals = arr.slice(1);
+    let li = vals.length - 1; while (li >= 0 && vals[li] == null) li--;
+    if (li < 0) return null;
+    let wi = li - 7; while (wi >= 0 && vals[wi] == null) wi--;
+    if (wi < 0 || li - wi > 14) return null;
+    return [vals[wi], vals[li]];
+  }
+  function drawTrends() {
+    const rows = [];
+    for (const [key, arr] of Object.entries(D.history)) {
+      const r = lastAndWeekAgo(arr); if (!r) continue;
+      const [a, b] = r; if (Math.max(a, b) < 200 || a === b || !D.cards[key.split(":")[0]]) continue;
+      rows.push({ key, a, b, pct: (b - a) / a * 100 });
+    }
+    const fill = (id, list) => {
+      const t = document.getElementById(id); t.replaceChildren();
+      t.append(el("tr", {}, el("th", { text: "Carta" }), el("th", { class: "n", text: "7 gg fa" }), el("th", { class: "n", text: "Ora" }), el("th", { class: "n", text: "Var." })));
+      if (!list.length) t.append(el("tr", {}, el("td", { class: "muted", colspan: 4, text: "Ancora pochi giorni di storico." })));
+      for (const r of list) {
+        const [bp, ed] = r.key.split(":"); const c = D.cards[bp] || [];
+        const link = el("a", { href: "#", text: cardName(bp) }); link.addEventListener("click", e => { e.preventDefault(); showCard(bp); document.getElementById("search-card").scrollIntoView({ behavior: "smooth" }); });
+        t.append(el("tr", {},
+          el("td", {}, link, el("div", { class: "muted small", text: [c[2] || c[1], ED[ed] || ed].filter(Boolean).join(" · ") })),
+          el("td", { class: "n", text: eur(r.a) }), el("td", { class: "n", text: eur(r.b) }),
+          el("td", { class: "n " + (r.pct > 0 ? "up" : "down"), text: (r.pct > 0 ? "+" : "−") + Math.abs(Math.round(r.pct)) + "%" })));
+      }
+    };
+    fill("t-up", rows.filter(r => r.pct > 0).sort((x, y) => y.pct - x.pct).slice(0, 12));
+    fill("t-down", rows.filter(r => r.pct < 0).sort((x, y) => x.pct - y.pct).slice(0, 12));
+  }
+
+  // --- ricerca carta e grafico ---------------------------------------------
+  let current = null;
+  function setupSearch() {
+    const q = document.getElementById("q"), box = document.getElementById("matches");
+    const withHist = new Set(Object.keys(D.history).map(k => k.split(":")[0]));
+    const bps = Object.keys(D.cards).filter(bp => withHist.has(bp));
+    q.addEventListener("input", () => {
+      box.replaceChildren();
+      const s = q.value.trim().toLowerCase(); if (s.length < 3) return;
+      const found = bps.filter(bp => D.cards[bp][0].toLowerCase().includes(s))
+        .sort((a, b) => D.cards[a][0].localeCompare(D.cards[b][0]) || (D.cards[a][2] || "").localeCompare(D.cards[b][2] || ""));
+      for (const bp of found.slice(0, 30)) {
+        const c = D.cards[bp];
+        const b = el("button", { class: "chip" + (bp === current ? " on" : ""), text: c[0] + " · " + (c[2] || c[1]) + (c[3] ? " · " + c[3] : "") });
+        b.addEventListener("click", () => { showCard(bp); box.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); });
+        box.append(b);
+      }
+      if (!found.length) box.append(el("span", { class: "muted small", text: "Nessuna carta con storico prezzi." }));
+      else if (found.length > 30) box.append(el("span", { class: "muted small", text: "…e altre " + (found.length - 30) + ": scrivi di più." }));
+    });
+  }
+
+  function showCard(bp) {
+    current = bp;
+    const det = document.getElementById("detail"); det.className = ""; det.replaceChildren();
+    const c = D.cards[bp] || ["Carta " + bp, "", "", "", ""];
+    const head = el("div", { class: "cardhead" });
+    if (c[4]) head.append(el("img", { src: c[4], alt: "", loading: "lazy" }));
+    head.append(el("div", {}, el("div", { style: "font-weight:650;font-size:17px", text: c[0] }),
+      el("div", { class: "muted small", text: [c[1], c[3]].filter(Boolean).join(" · ") }),
+      el("a", { href: ctUrl(bp), target: "_blank", rel: "noopener", class: "small", text: "Apri su Cardtrader ↗" })));
+    det.append(head);
+
+    const keys = Object.keys(D.history).filter(k => k.split(":")[0] === bp).sort();
+    const colors = [css("--s1"), css("--s2"), css("--s3")];
+    const lines = keys.map((k, i) => {
+      const arr = D.history[k], first = arr[0];
+      return { name: ED[k.split(":")[1]] || k.split(":")[1], color: colors[i % 3],
+               pts: arr.slice(1).map((v, j) => [first + j, v]).filter(p => p[1] != null) };
+    });
+    const chart = el("div", { class: "chart", style: "margin-top:12px" }, el("div", { class: "tip" }));
+    det.append(chart);
+    drawLines(chart, lines);
+    const lg = el("div", { class: "legend" });
+    for (const l of lines) {
+      const last = l.pts[l.pts.length - 1];
+      lg.append(el("span", {}, el("i", { style: "background:" + l.color }), l.name + ": " + eur(last && last[1]) + " (" + fmtDay(addDays(D.start, last[0])) + ")"));
+    }
+    det.append(lg);
+
+    const mine = D.alerts.filter(a => a[0] === bp);
+    det.append(el("h2", { style: "margin-top:16px", text: mine.length ? "Occasioni segnalate (ultimi 30 giorni)" : "Nessuna occasione segnalata negli ultimi 30 giorni" }));
+    if (mine.length) det.append(el("div", { class: "scroll" }, alertTable(mine.slice(0, 50), false)));
+  }
+
+  function drawLines(box, lines) {
+    const tip = box.querySelector(".tip");
+    const W = box.clientWidth || 600, H = 220, pl = 54, pr = 10, pt = 10, pb = 22;
+    const all = lines.flatMap(l => l.pts);
+    if (!all.length) { box.append(el("div", { class: "muted small", text: "Nessun dato." })); return; }
+    let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
+    if (x0 === x1) { x0 -= 1; x1 += 1; }
+    let lo = Math.min(...all.map(p => p[1])), hi = Math.max(...all.map(p => p[1]));
+    const pad = Math.max((hi - lo) * 0.15, hi * 0.05, 5); lo = Math.max(0, lo - pad); hi = hi + pad;
+    const X = d => pl + (W - pl - pr) * (d - x0) / (x1 - x0), Y = v => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo));
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, height: H });
+    for (let i = 0; i <= 4; i++) {
+      const v = lo + (hi - lo) * i / 4;
+      svg.append(svgEl("line", { x1: pl, x2: W - pr, y1: Y(v), y2: Y(v), stroke: css("--line") }));
+      const t = svgEl("text", { x: pl - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: css("--muted") }); t.textContent = eur(v); svg.append(t);
+    }
+    const nTicks = Math.max(2, Math.min(6, Math.floor(W / 90)));
+    for (let i = 0; i < nTicks; i++) {
+      const d = Math.round(x0 + (x1 - x0) * i / (nTicks - 1));
+      const t = svgEl("text", { x: X(d), y: H - 6, "text-anchor": i === 0 ? "start" : i === nTicks - 1 ? "end" : "middle", "font-size": 11, fill: css("--muted") });
+      t.textContent = fmtDay(addDays(D.start, d)); svg.append(t);
+    }
+    for (const l of lines) {
+      if (!l.pts.length) continue;
+      svg.append(svgEl("path", { d: l.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(" "), fill: "none", stroke: l.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      if (l.pts.length === 1) svg.append(svgEl("circle", { cx: X(l.pts[0][0]), cy: Y(l.pts[0][1]), r: 3, fill: l.color }));
+    }
+    const guide = svgEl("line", { y1: pt, y2: H - pb, stroke: css("--muted"), "stroke-dasharray": "3 3", visibility: "hidden" });
+    svg.append(guide);
+    const hit = svgEl("rect", { x: pl, y: pt, width: W - pl - pr, height: H - pt - pb, fill: "transparent" });
+    hit.addEventListener("mousemove", ev => {
+      const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * W / r.width;
+      const d = Math.round(x0 + (mx - pl) / (W - pl - pr) * (x1 - x0));
+      const parts = lines.map(l => { const p = l.pts.filter(p => p[0] <= d).pop(); return p ? l.name + " " + eur(p[1]) : null; }).filter(Boolean);
+      if (!parts.length) return;
+      guide.setAttribute("x1", X(d)); guide.setAttribute("x2", X(d)); guide.setAttribute("visibility", "visible");
+      tip.style.display = "block"; tip.textContent = fmtDay(addDays(D.start, d)) + " · " + parts.join(" · ");
+      tip.style.left = Math.min(Math.max(X(d), 90), W - 90) / W * 100 + "%"; tip.style.top = pt + 24 + "px";
+    });
+    hit.addEventListener("mouseleave", () => { tip.style.display = "none"; guide.setAttribute("visibility", "hidden"); });
+    svg.append(hit);
+    box.prepend(svg);
+  }
+
+  // --- ultime occasioni ----------------------------------------------------
+  function alertTable(list, withCard) {
+    const t = el("table");
+    t.append(el("tr", {}, el("th", { text: "Giorno" }), withCard ? el("th", { text: "Carta" }) : null,
+      el("th", { class: "n", text: "Prezzo" }), el("th", { class: "n", text: "Sconto" }), el("th", { text: "Cond." }), el("th", { text: "Venditore" })));
+    for (const a of list) {
+      const [bp, , name, p, s, d, c, sl] = a;
+      const set = (D.cards[bp] || [])[2] || (D.cards[bp] || [])[1] || "";
+      t.append(el("tr", {}, el("td", { class: "muted", text: fmtDay(d) }),
+        withCard ? el("td", {}, el("a", { href: ctUrl(bp), target: "_blank", rel: "noopener", text: name }), set ? el("span", { class: "muted small", text: " · " + set }) : null) : null,
+        el("td", { class: "n", text: eur(p) }), el("td", { class: "n", text: s ? "−" + s + "%" : "—" }),
+        el("td", { text: c || "—" }), el("td", { class: "muted", text: sl || "—" })));
+    }
+    return t;
+  }
+  function setupAlerts() {
+    const fq = document.getElementById("fq");
+    let shown = 60;
+    const draw = () => {
+      const s = fq.value.trim().toLowerCase();
+      const list = D.alerts.filter(a => a[4] > 0 && (!s || a[2].toLowerCase().includes(s) || (a[7] || "").toLowerCase().includes(s)));
+      document.getElementById("t-alerts").replaceWith(Object.assign(alertTable(list.slice(0, shown), true), { id: "t-alerts" }));
+      const more = document.getElementById("more"); more.replaceChildren();
+      more.append(list.length + " occasioni negli ultimi 30 giorni. ");
+      if (list.length > shown) {
+        const b = el("button", { class: "chip", text: "Mostra altre" });
+        b.addEventListener("click", () => { shown += 100; draw(); });
+        more.append(b);
+      }
+    };
+    fq.addEventListener("input", () => { shown = 60; draw(); }); draw();
+  }
+})();
+</script>
+</body>
+</html>

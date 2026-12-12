@@ -48,6 +48,28 @@ segnati come sospetti. Le occasioni che fanno risparmiare almeno
 `deal_criteria.big_saving_eur` (10 €) sono segnate con 🔥 e arrivano per prime. Un'inserzione già segnalata torna solo se cala di
 almeno `notifications.renotify_if_cheaper_pct`%.
 
+## Come arrivano i messaggi
+
+- **Carte economiche** (prezzo sotto `notifications.cheap_below_eur`, 1,50 €):
+  niente messaggio singolo, finiscono in un riepilogo "🪙 Carte economiche"
+  al massimo ogni `cheap_digest_every_min` minuti (120).
+- **Una carta, un messaggio ogni tanto**: dopo un avviso su una carta, le
+  nuove occasioni della stessa carta aspettano `card_cooldown_min` minuti
+  (180) e poi arrivano tutte insieme. Le occasioni 🔥 e i ribassi di
+  un'inserzione già segnalata partono comunque subito.
+- Le occasioni in attesa vendute nel frattempo, o più vecchie di
+  `pending_max_hours` ore, vengono scartate.
+- Sotto ogni messaggio: **✅ Comprata** (segna l'acquisto) e **🔕 Silenzia 7 gg**
+  (niente avvisi su quella carta per 7 giorni).
+
+## Pagina web
+
+A ogni giro il bot rifà una pagina su GitHub Pages
+(`https://dsrmn.github.io/ping-carte/`): occasioni al giorno, andamento del
+prezzo di una carta, rialzi e ribassi della settimana, ultime occasioni.
+Va attivata una volta: **Settings → Pages → Source: GitHub Actions**. La
+pagina è pubblica come il repository; gli acquisti non ci sono.
+
 ## Lista desideri
 
 `/voglio Nome carta 15` → avviso appena una qualsiasi versione della carta è
@@ -82,6 +104,8 @@ Il bot li legge all'inizio di ogni giro.
 | `/aggiungi Nome carta` · `/rimuovi Nome carta` | carte monitorate |
 | `/voglio Nome carta 15` · `/nonvoglio Nome` · `/desideri` | lista desideri |
 | `/oggi` | migliori occasioni notificate oggi |
+| `/acquisti` | file CSV degli acquisti segnati con ✅ (colonne come l'archivio carte) |
+| `/silenziate` · `/riattiva Nome` | carte silenziate con 🔕 |
 | `/scadenza 2027-11-20` | scadenza del token di cron-job.org |
 | `/aiuto` | elenco comandi |
 
@@ -90,7 +114,7 @@ Accetta comandi solo dalla chat `TELEGRAM_CHAT_ID`.
 ## Dove stanno i dati
 
 Gli stati che cambiano a ogni giro (`sent_alerts.json`, `price_history.json`,
-`bot_state.json`, `wishlist.json`) stanno nel ramo **`stato`**, che viene
+`bot_state.json`, `wishlist.json`, `pending.json`, `purchases.json`) stanno nel ramo **`stato`**, che viene
 sostituito a ogni giro da un solo commit: la storia del repository non cresce.
 Il ramo principale contiene solo codice, configurazione e indice carte.
 

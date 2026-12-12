@@ -17,6 +17,8 @@ Comandi:
   /nonvoglio Nome      toglie la carta dalla lista desideri
   /desideri            mostra la lista desideri
   /scadenza 2027-11-20 data di scadenza del token di cron-job.org (avviso 7 giorni prima)
+  /acquisti            file CSV con gli acquisti segnati con ✅ (formato export Cardtrader)
+  /silenziate          carte silenziate con 🔕   ·   /riattiva Nome  per riattivarne una
   /aiuto               questo elenco
 
 Uso dal workflow:  python telegram_bot.py   (elabora i comandi in attesa)
@@ -30,8 +32,16 @@ import requests
 import re
 from datetime import date
 
-from state import (CONFIG_FILE, BOT_STATE_FILE, WISHLIST_FILE, load_json, save_json, load_bot_state,
-                   load_sent_alerts, load_wishlist, effective_discount, today)
+import csv
+import io
+from datetime import timedelta
+
+from state import (CONFIG_FILE, BOT_STATE_FILE, WISHLIST_FILE, PURCHASES_FILE,
+                   load_json, save_json, load_bot_state, load_sent_alerts, load_wishlist,
+                   effective_discount, silenced_cards, today, now)
+
+INDEX_FILE = "cards_index.json"
+SILENCE_DAYS = 7
 
 API = "https://api.telegram.org/bot{token}/{method}"
 
@@ -48,6 +58,8 @@ HELP = (
     "/nonvoglio Nome carta — toglila dalla lista desideri\n"
     "/desideri — la lista desideri\n"
     "/scadenza 2027-11-20 — scadenza del token di cron-job.org\n"
+    "/acquisti — file con gli acquisti segnati con ✅\n"
+    "/silenziate — carte silenziate · /riattiva Nome carta\n"
     "/aiuto — questo elenco\n\n"
     "Il bot legge i comandi a ogni giro (ogni 20 minuti circa)."
 )
@@ -63,36 +75,63 @@ class Telegram:
         resp = requests.post(API.format(token=self.token, method=method), json=payload, timeout=30)
         return resp
 
-    def send(self, text, image_url=None):
+    def send(self, text, image_url=None, buttons=None):
         """True se inviato (o in dry-run). Con image_url Telegram mostra una
-        piccola anteprima dell'immagine accanto al testo."""
+        piccola anteprima dell'immagine accanto al testo; buttons è una lista
+        di (testo, dati) per i pulsanti sotto il messaggio."""
         if self.dry_run:
             print("----- [dry-run] messaggio Telegram -----\n" + text
-                  + (f"\n[immagine: {image_url}]" if image_url else "") + "\n")
+                  + (f"\n[immagine: {image_url}]" if image_url else "")
+                  + (f"\n[pulsanti: {' | '.join(b[0] for b in buttons)}]" if buttons else "") + "\n")
             return True
         if image_url:
             preview = {"url": image_url, "prefer_small_media": True, "show_above_text": False}
         else:
             preview = {"is_disabled": True}
+        extra = {}
+        if buttons:
+            extra["reply_markup"] = {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in buttons]]}
         try:
             resp = self._call("sendMessage", chat_id=self.chat_id, text=text,
-                              parse_mode="HTML", link_preview_options=preview)
+                              parse_mode="HTML", link_preview_options=preview, **extra)
         except requests.RequestException as e:
             print(f"  ! Errore invio Telegram: {e}")
             return False
         if resp.status_code == 400 and image_url:
             # anteprima rifiutata (es. immagine non raggiungibile): riprova senza
             print(f"  ! Anteprima immagine rifiutata, invio senza: {resp.text[:120]}")
-            return self.send(text)
+            return self.send(text, buttons=buttons)
         if resp.status_code != 200:
             print(f"  ! Errore invio Telegram: {resp.status_code} {resp.text}")
             return False
         return True
 
     def get_updates(self, offset):
-        resp = self._call("getUpdates", offset=offset, timeout=0, allowed_updates=["message"])
+        resp = self._call("getUpdates", offset=offset, timeout=0,
+                          allowed_updates=["message", "callback_query"])
         resp.raise_for_status()
         return resp.json().get("result", [])
+
+    def answer_button(self, callback_id, text):
+        """Risposta breve al tocco di un pulsante (può fallire se è passato
+        troppo tempo: in quel caso basta il messaggio di conferma)."""
+        try:
+            self._call("answerCallbackQuery", callback_query_id=callback_id, text=text)
+        except requests.RequestException:
+            pass
+
+    def send_document(self, filename, data: bytes, caption=""):
+        if self.dry_run:
+            print(f"----- [dry-run] file {filename} ({len(data)} byte) -----")
+            return True
+        try:
+            resp = requests.post(API.format(token=self.token, method="sendDocument"),
+                                 data={"chat_id": self.chat_id, "caption": caption},
+                                 files={"document": (filename, data)}, timeout=60)
+        except requests.RequestException as e:
+            print(f"  ! Errore invio file Telegram: {e}")
+            return False
+        return resp.status_code == 200
 
 
 # ---------------------------------------------------------------------------
@@ -248,12 +287,90 @@ def handle_command(text, config, bot_state, sent_alerts, wishlist=None):
             lines.append(f"• {html.escape(v['n'])} — {price} (−{v.get('s', '?')}%)")
         return "\n".join(lines), False
 
+    if cmd == "/silenziate":
+        sil = silenced_cards(bot_state)
+        if not sil:
+            return "Nessuna carta silenziata.", False
+        lines = ["🔕 <b>Carte silenziate</b>"]
+        for k, until in sorted(sil.items()):
+            lines.append(f"• {html.escape(k)} — fino al {date.fromisoformat(until).strftime('%d/%m')}")
+        lines.append("\nPer riattivarne una: /riattiva Nome carta")
+        return "\n".join(lines), False
+
+    if cmd == "/riattiva":
+        if bot_state.get("silenced", {}).pop(arg.strip().lower(), None) is None:
+            return f"«{html.escape(arg)}» non è tra le carte silenziate. Vedi /silenziate", False
+        return f"🔔 Di nuovo attive le notifiche per <b>{html.escape(arg)}</b>.", False
+
     return "Comando non riconosciuto. Scrivi /aiuto per l'elenco.", False
 
 
-def process_commands(tg, config, bot_state, sent_alerts, wishlist=None):
-    """Legge i messaggi arrivati dall'ultimo giro. Ritorna True se config
-    è cambiato (carte aggiunte/rimosse)."""
+# ---------------------------------------------------------------------------
+# Pulsanti e acquisti
+# ---------------------------------------------------------------------------
+
+CSV_COLUMNS = ["Game", "Set Name", "Item Name", "Rarity", "Condition", "Language", "First Edition",
+               "Price in EUR Cents", "Quantity", "Date", "Seller", "Blueprint ID", "Product ID"]
+
+
+def purchases_csv(purchases):
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=CSV_COLUMNS)
+    w.writeheader()
+    for p in purchases:
+        w.writerow({
+            "Game": "Yu-Gi-Oh!", "Set Name": p.get("set", ""), "Item Name": p.get("card", ""),
+            "Rarity": p.get("rarity", ""), "Condition": p.get("condition", ""), "Language": "en",
+            "First Edition": {True: "true", False: "false"}.get(p.get("first_edition"), ""),
+            "Price in EUR Cents": p.get("price_cents", ""), "Quantity": 1, "Date": p.get("date", ""),
+            "Seller": p.get("seller", ""), "Blueprint ID": p.get("bp", ""), "Product ID": p.get("pid", ""),
+        })
+    return out.getvalue().encode("utf-8-sig")
+
+
+def _bp_info(bp_id):
+    idx = load_json(INDEX_FILE, {})
+    for exp in idx.get("expansions", {}).values():
+        if bp_id in exp["blueprints"]:
+            return exp["name"], exp["blueprints"][bp_id]
+    return "", {}
+
+
+def handle_button(data, bot_state, sent_alerts, purchases):
+    """Pulsanti: "b:<bp>:<pid>" = comprata, "m:<bp>" = silenzia la carta 7 giorni.
+    Ritorna (risposta breve, messaggio di conferma)."""
+    kind, _, rest = data.partition(":")
+    if kind == "b":
+        bp_id, _, pid = rest.partition(":")
+        if any(str(p.get("pid")) == pid for p in purchases):
+            return "Già segnata", None
+        alert = sent_alerts.get(f"{bp_id}:{pid}") or sent_alerts.get(f"w:{bp_id}:{pid}") or {}
+        set_name, bp = _bp_info(bp_id)
+        card = alert.get("n") or bp.get("name", "?")
+        purchases.append({"date": today(), "card": card, "set": set_name, "rarity": bp.get("rarity"),
+                          "condition": alert.get("c"), "first_edition": alert.get("fe"),
+                          "price_cents": alert.get("p"), "seller": alert.get("sl"),
+                          "bp": bp_id, "pid": pid})
+        price = f" a {alert['p'] / 100:.2f} €".replace(".", ",") if alert.get("p") else ""
+        return "✅ Segnata come comprata", (f"✅ Segnata come comprata: <b>{html.escape(card)}</b>{price}. "
+                                            f"Acquisti registrati: {len(purchases)} (/acquisti per il file).")
+    if kind == "m":
+        _, bp = _bp_info(rest)
+        name = bp.get("name")
+        if not name:
+            return "Carta non trovata", None
+        until = (now() + timedelta(days=SILENCE_DAYS)).date().isoformat()
+        bot_state.setdefault("silenced", {})[name.lower()] = until
+        return "🔕 Silenziata", (f"🔕 <b>{html.escape(name)}</b> silenziata fino al "
+                                f"{date.fromisoformat(until).strftime('%d/%m')}. Per riattivarla: /riattiva {html.escape(name)}")
+    return "?", None
+
+
+def process_commands(tg, config, bot_state, sent_alerts, wishlist=None, purchases=None):
+    """Legge i messaggi e i tocchi sui pulsanti arrivati dall'ultimo giro.
+    Ritorna True se config è cambiato (carte aggiunte/rimosse)."""
+    if purchases is None:
+        purchases = []
     try:
         updates = tg.get_updates(bot_state["telegram_offset"])
     except Exception as e:
@@ -262,6 +379,16 @@ def process_commands(tg, config, bot_state, sent_alerts, wishlist=None):
     changed = False
     for u in updates:
         bot_state["telegram_offset"] = u["update_id"] + 1
+        cb = u.get("callback_query")
+        if cb:
+            if str(((cb.get("message") or {}).get("chat") or {}).get("id")) != tg.chat_id:
+                continue
+            print(f"Pulsante: {cb.get('data')}")
+            short, confirm = handle_button(cb.get("data", ""), bot_state, sent_alerts, purchases)
+            tg.answer_button(cb.get("id"), short)
+            if confirm:
+                tg.send(confirm)
+            continue
         msg = u.get("message") or {}
         text = (msg.get("text") or "").strip()
         if str((msg.get("chat") or {}).get("id")) != tg.chat_id:
@@ -269,6 +396,15 @@ def process_commands(tg, config, bot_state, sent_alerts, wishlist=None):
         if not text.startswith("/"):
             continue
         print(f"Comando ricevuto: {text}")
+        if text.split()[0].split("@")[0].lower() == "/acquisti":
+            if not purchases:
+                tg.send("Nessun acquisto registrato. Usa il pulsante ✅ Comprata sotto le occasioni.")
+            else:
+                spent = sum(p.get("price_cents") or 0 for p in purchases) / 100
+                tg.send_document(f"acquisti_ping-carte_{today()}.csv", purchases_csv(purchases),
+                                 caption=f"{len(purchases)} acquisti, {spent:.2f} € in tutto. "
+                                         "Formato export Cardtrader: importalo nell'archivio carte.")
+            continue
         reply, cfg_changed = handle_command(text, config, bot_state, sent_alerts, wishlist)
         changed = changed or cfg_changed
         tg.send(reply)
@@ -283,11 +419,13 @@ def main():
     bot_state = load_bot_state()
     sent_alerts = load_sent_alerts()
     wishlist = load_wishlist()
+    purchases = load_json(PURCHASES_FILE, [])
     tg = Telegram(token, chat_id)
-    if process_commands(tg, config, bot_state, sent_alerts, wishlist):
+    if process_commands(tg, config, bot_state, sent_alerts, wishlist, purchases):
         save_json(CONFIG_FILE, config)
     save_json(BOT_STATE_FILE, bot_state)
     save_json(WISHLIST_FILE, wishlist)
+    save_json(PURCHASES_FILE, purchases)
 
 
 if __name__ == "__main__":

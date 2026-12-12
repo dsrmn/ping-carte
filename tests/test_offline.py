@@ -50,10 +50,18 @@ class FakeTG:
         self.chat_id = str(chat_id)
         self.updates = []
     images = []
-    def send(self, text, image_url=None):
+    buttons = []
+    def send(self, text, image_url=None, buttons=None):
         FakeTG.sent.append(text)
         FakeTG.images.append(image_url)
+        FakeTG.buttons.append(buttons)
         return True
+    docs = []
+    def send_document(self, filename, data, caption=""):
+        FakeTG.docs.append((filename, data))
+        return True
+    def answer_button(self, cid, text):
+        pass
     def get_updates(self, offset):
         return [u for u in self.updates if u["update_id"] >= offset]
 
@@ -85,9 +93,13 @@ assert set(k for k, v in sent.items() if v.get("n")) == {"1:4", "3:23"}, sent
 assert "1:5" not in sent, "inserzione non CT Zero non deve essere notificata"
 assert "3:24" not in sent, "2,00 € su 2,20 € non è un'occasione"
 msgs = [m for m in FakeTG.sent if m.startswith("🃏")]
-assert len(msgs) == 2 and "Dark Armed Dragon" in msgs[0], msgs   # prima lo sconto più alto (−40%)
+assert len(msgs) == 1 and "Dark Armed Dragon" in msgs[0], msgs   # Sangan (1,40 €) va nel riepilogo economiche
+digest = [m for m in FakeTG.sent if m.startswith("🪙")]
+assert len(digest) == 1 and "Sangan" in digest[0] and "1,40 €" in digest[0], FakeTG.sent
 assert any(m.startswith("📊") for m in FakeTG.sent), "manca il riepilogo"
 assert FakeTG.images[0] == "https://www.cardtrader.com/uploads/blueprints/image/1/show_dad.jpg", FakeTG.images
+assert FakeTG.buttons[0] == [("✅ Comprata", "b:1:4"), ("🔕 Silenzia 7 gg", "m:1")], FakeTG.buttons
+assert sent["1:4"]["c"] == "NM" and sent["1:4"]["sl"] == "venditore4" and sent["1:4"]["fe"] is True
 hist = json.load(open("price_history.json"))
 assert hist["1:1st"][state.today()] == 1900
 print(msgs[0], "\n")
@@ -343,3 +355,62 @@ assert "🆕" not in monitor.format_message("Dark Armed Dragon", [dict(d2[0], ne
 r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), state.load_bot_state(), {}, {})
 assert "Versioni controllate nell'ultima ora" in r, r
 print("🆕 E /stato OK")
+
+# --- riepilogo economiche, attesa tra messaggi della stessa carta, silenziate --
+def deal(key, price, ref, card="X", **kw):
+    return dict({"alert_key": key, "price": price, "ref": ref, "discount": round((1 - price / ref) * 100),
+                 "expansion": "Set", "condition": "Near Mint", "url": "u", "card": card}, **kw)
+pend = {"cheap": {}, "held": {}}
+bs_n = {"card_last_msg": {"Dark Hole": 1000}, "silenced": {"rescue cat": "2999-01-01"}}
+notif = {"cheap_below_eur": 1.5, "card_cooldown_min": 180}
+deals_n = {"Dark Hole": [deal("9:1", 3.0, 5.0), deal("9:2", 0.5, 1.0), deal("9:3", 20.0, 40.0)],
+           "Mirror Force": [deal("8:1", 4.0, 6.0)], "Rescue Cat": [deal("7:1", 4.0, 6.0)]}
+plan = monitor.plan_notifications(deals_n, pend, bs_n, notif, 10, 1000 + 600)
+assert sorted(plan) == ["Dark Hole", "Mirror Force"], plan
+# durante l'attesa parte solo per la 🔥, e nello stesso messaggio va anche la trattenuta
+assert [x["alert_key"] for x in plan["Dark Hole"]] == ["9:3", "9:1"], plan
+assert list(pend["cheap"]) == ["9:2"] and list(pend["held"]["Dark Hole"]) == ["9:1"], pend
+# senza 🔥 la trattenuta aspetta la fine dell'attesa, poi parte da sola
+assert monitor.plan_notifications({"Dark Hole": [deal("9:5", 3.0, 5.0)]}, pend, bs_n, notif, 10, 1700) == {}
+plan2 = monitor.plan_notifications({}, pend, bs_n, notif, 10, 1000 + 180 * 60 + 1)
+assert sorted(x["alert_key"] for x in plan2["Dark Hole"]) == ["9:1", "9:5"], plan2
+# venduta nel frattempo (versione ricontrollata e inserzione sparita): tolta
+monitor.clean_pending(pend, {"9": {"1"}}, 2000, 24)
+assert pend["cheap"] == {} and "9:1" in pend["held"]["Dark Hole"], pend
+txt = monitor.format_cheap_digest({"9:2": deal("9:2", 0.5, 1.0, card="Dark Hole"),
+                                   "9:4": deal("9:4", 0.6, 1.0, card="Dark Hole"),
+                                   "6:1": deal("6:1", 0.2, 0.5, card="Fissure")})
+assert txt.startswith("🪙") and "Fissure" in txt and "(+1)" in txt, txt
+
+# --- pulsanti: comprata e silenzia; file acquisti ----------------------------
+bs_b, purch = {}, []
+sa_b = {"1:4": {"p": 1200, "d": "x", "n": "Dark Armed Dragon", "c": "NM", "fe": True, "sl": "venditore4"}}
+short, conf = telegram_bot.handle_button("b:1:4", bs_b, sa_b, purch)
+assert purch[0]["card"] == "Dark Armed Dragon" and purch[0]["price_cents"] == 1200 and purch[0]["set"] == "Phantom Darkness", purch
+assert telegram_bot.handle_button("b:1:4", bs_b, sa_b, purch)[0] == "Già segnata" and len(purch) == 1
+short, conf = telegram_bot.handle_button("m:1", bs_b, sa_b, purch)
+assert "dark armed dragon" in bs_b["silenced"] and "silenziata" in conf
+csv_txt = telegram_bot.purchases_csv(purch).decode("utf-8-sig")
+assert csv_txt.splitlines()[0].startswith("Game,Set Name,Item Name") and "Dark Armed Dragon" in csv_txt and ",1200," in csv_txt, csv_txt
+tg_b = FakeTG("t", "42")
+tg_b.updates = [{"update_id": 50, "callback_query": {"id": "c1", "data": "b:1:4", "message": {"chat": {"id": 42}}}},
+                {"update_id": 51, "message": {"chat": {"id": 42}, "text": "/acquisti"}}]
+purch2 = []
+FakeTG.docs = []
+telegram_bot.process_commands(tg_b, json.load(open("config.json")), {"telegram_offset": 0, "overrides": {}, "paused": False},
+                              sa_b, {}, purch2)
+assert len(purch2) == 1 and FakeTG.docs and FakeTG.docs[0][0].endswith(".csv"), (purch2, FakeTG.docs)
+r, _ = telegram_bot.handle_command("/silenziate", {"cards": [], "format_library": {}}, bs_b, {}, {})
+assert "dark armed dragon" in r
+r, _ = telegram_bot.handle_command("/riattiva Dark Armed Dragon", {"cards": [], "format_library": {}}, bs_b, {}, {})
+assert bs_b["silenced"] == {}
+print("RIEPILOGO, ATTESA, PULSANTI E ACQUISTI OK")
+
+# --- pagina web ---------------------------------------------------------------
+import dashboard
+dd = dashboard.build()
+assert dd["history"] and dd["alerts"] and "1" in dd["cards"], list(dd)
+k = next(iter(dd["history"]))
+assert k.count(":") == 1 and isinstance(dd["history"][k][0], int)
+assert all(len(a) == 8 for a in dd["alerts"])
+print("PAGINA WEB OK")

@@ -118,3 +118,45 @@ jobs:
           commit=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
                    commit-tree "$tree" -m "Stato del bot al $(date -u +%Y-%m-%dT%H:%MZ)")
           git push -f origin "$commit:refs/heads/stato"
+
+  # Pagina web con andamento prezzi e occasioni (GitHub Pages), rifatta dopo
+  # ogni giro vero. È un lavoro a parte: se fallisce, il bot non ne risente.
+  pagina:
+    needs: monitor
+    if: ${{ !cancelled() && inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Finché GitHub Pages non è attivo (Settings > Pages > GitHub Actions) la
+    # pubblicazione fallisce: non deve segnare il giro come fallito.
+    continue-on-error: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/checkout@v4
+        with:
+          ref: stato
+          path: stato
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepara la pagina
+        run: python dashboard.py --out sito
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+
+      - name: Pubblica la pagina
+        id: deploy
+        uses: actions/deploy-pages@v4
