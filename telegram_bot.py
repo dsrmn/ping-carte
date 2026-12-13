@@ -344,7 +344,8 @@ def handle_button(data, bot_state, sent_alerts, purchases):
         bp_id, _, pid = rest.partition(":")
         if any(str(p.get("pid")) == pid for p in purchases):
             return "Già segnata", None
-        alert = sent_alerts.get(f"{bp_id}:{pid}") or sent_alerts.get(f"w:{bp_id}:{pid}") or {}
+        alert = (sent_alerts.get(f"{bp_id}:{pid}") or sent_alerts.get(f"w:{bp_id}:{pid}")
+                 or sent_alerts.get(f"n:{bp_id}:{pid}") or {})
         set_name, bp = _bp_info(bp_id)
         card = alert.get("n") or bp.get("name", "?")
         purchases.append({"date": today(), "card": card, "set": set_name, "rarity": bp.get("rarity"),

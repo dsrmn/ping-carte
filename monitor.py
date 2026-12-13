@@ -150,7 +150,7 @@ def edition_key(product):
 
 
 def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, history, d, near,
-                    ref_only=(), unlimited_pool=()):
+                    ref_only=(), unlimited_pool=(), new_after=None, scarce=None):
     """Occasioni tra le inserzioni di UNA versione e UNA edizione.
 
     Riferimento per classe di condizione (NM, SP, MP): un'inserzione MP si
@@ -224,6 +224,13 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
     for price, p, hub in eligible:
         cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
         if cls not in refs:
+            # Troppe poche inserzioni per un prezzo di riferimento: niente
+            # sconto da calcolare, ma una copia appena caricata si segnala lo stesso
+            if scarce is not None:
+                item = new_scarce_listing(price, p, hub, bp_id, bp, exp, base, cls, len(eligible),
+                                          settings, sent_alerts, history, new_after)
+                if item:
+                    scarce.append(item)
             continue
         ref, from_hist, n_ref, ref_cls = refs[cls]
         if settings["ct_zero_only"] and not hub:
@@ -258,6 +265,35 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
             "alert_key": alert_key,
         })
     return found
+
+
+def new_scarce_listing(price, p, hub, bp_id, bp, exp, base, cls, n_listings, settings, sent_alerts,
+                       history, new_after):
+    """Copia appena caricata di una versione con poche o nessun'altra
+    inserzione (nessun prezzo di riferimento possibile). Stessi filtri delle
+    occasioni (CT Zero, paesi), più: deve essere nuova rispetto all'ultimo
+    controllo e non già segnalata."""
+    if not settings.get("scarce_enabled", True) or new_after is None:
+        return None
+    pid = p.get("id")
+    if not isinstance(pid, int) or pid <= new_after:
+        return None
+    if settings["ct_zero_only"] and not hub:
+        return None
+    if settings["deal_countries"] and (p.get("user") or {}).get("country_code") not in settings["deal_countries"]:
+        return None
+    if price < settings.get("scarce_min_price", 0):
+        return None
+    alert_key = f"n:{bp_id}:{pid}"
+    if alert_key in sent_alerts:
+        return None
+    # ultimo prezzo noto (storico degli ultimi 30 giorni), se c'è
+    series = history.get(f"{base}:{cls}") or history.get(base) or {}
+    known = history_reference(series, 1) if series else None
+    return listing_info(p, price, bp_id, bp, exp) | {
+        "alert_key": alert_key, "n_listings": n_listings, "known_ref": known,
+        "new": True, "cheaper_than": None,
+    }
 
 
 def listing_info(p, price, bp_id, bp, exp):
@@ -313,12 +349,14 @@ def is_old_expansion(exp, settings):
     return bool(release) and release[:10] <= settings.get("old_sets_until", "2012-11-03")
 
 
-def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, wishlist=None):
+def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, wishlist=None,
+                    new_after=None):
     """Ritorna {nome carta: [occasioni]} per una espansione e aggiorna lo storico.
     Le quasi occasioni finiscono in stats["near"], i desideri in stats["wishes"]."""
     found = {}
     stats.setdefault("near", [])
     stats.setdefault("wishes", {})
+    stats.setdefault("scarce", {})
     require_rarity_filter = not is_old_expansion(exp, settings)
     d = today()
 
@@ -363,10 +401,14 @@ def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, 
             ref_only_by_ed.setdefault(edition_key(item[1]), []).append(item)
         for edition, items in by_edition.items():
             unl_pool = (by_edition.get("unl", []) + ref_only_by_ed.get("unl", [])) if edition == "1st" else []
+            scarce = []
             deals = deals_for_group(bp_id, bp, exp, edition, items, settings, sent_alerts, history, d,
-                                    stats["near"], ref_only_by_ed.get(edition, []), unl_pool)
+                                    stats["near"], ref_only_by_ed.get(edition, []), unl_pool,
+                                    new_after, scarce)
             if deals:
                 found.setdefault(bp["name"], []).extend(deals)
+            if scarce:
+                stats["scarce"].setdefault(bp["name"], []).extend(scarce)
         hits = wishlist_hits(bp_id, bp, exp, eligible, settings, wishlist or {}, sent_alerts)
         if hits:
             stats["wishes"].setdefault(bp["name"], []).extend(hits)
@@ -529,6 +571,33 @@ def format_cheap_digest(cheap):
             lines.append(f"…e altre {len(rows) - i} carte")
             break
         lines.append(line)
+    return "\n".join(lines)
+
+
+def format_scarce_message(card_name, items, popularity=None):
+    """Copie appena caricate di carte con poche o nessun'altra inserzione."""
+    items = sorted(items, key=lambda x: x["price"])
+    title = f"🆕 <b>{html.escape(card_name)}</b>"
+    if popularity:
+        title += "  ⭐ " + " · ".join(f"n° {rank} in {fmt}" for fmt, rank in popularity)
+    others = items[0]["n_listings"] - 1
+    lines = [title, "Appena caricata · " + ("nessun'altra copia in vendita" if others <= 0 else
+             f"solo {others} altr{'a copia' if others == 1 else 'e copie'} in vendita") +
+             ": nessun prezzo medio da confrontare"]
+    for x in items[:MAX_LISTINGS_PER_MESSAGE]:
+        edition = " · ".join(html.escape(v) for v in (x["expansion"], x["number"], x["rarity"]) if v)
+        line = f"💰 <b>{eur(x['price'])}</b>"
+        if x.get("known_ref"):
+            diff = round((1 - x["price"] / x["known_ref"]) * 100)
+            line += (f" · ultimo prezzo noto {eur(x['known_ref'])} "
+                     + (f"(−{diff}%)" if diff > 0 else f"(+{-diff}%)" if diff < 0 else "(uguale)"))
+        lines += ["", line, f"📦 {edition}",
+                  f"{CONDITION_EMOJI.get(x['condition'], '✅')} {html.escape(details_line(x))}"]
+        country = x.get("country") or ""
+        lines.append(f"👤 {html.escape(str(x['seller']))} {flag(country)} {html.escape(country)}".rstrip())
+        lines.append(f"🔗 <a href=\"{html.escape(x['url'], quote=True)}\">Apri su Cardtrader</a>")
+    if len(items) > MAX_LISTINGS_PER_MESSAGE:
+        lines += ["", f"…e altre {len(items) - MAX_LISTINGS_PER_MESSAGE} inserzioni"]
     return "\n".join(lines)
 
 
@@ -779,6 +848,8 @@ def main():
         "min_condition_rank": condition_rank(config.get("min_condition", "Moderately Played")),
         "min_history_days": ph.get("min_days_for_reference", 7),
         "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
+        "scarce_enabled": config.get("new_uploads", {}).get("few_listings", True),
+        "scarce_min_price": config.get("new_uploads", {}).get("min_price_eur", 0),
         "near_min": config.get("daily_summary", {}).get("near_deal_min_pct", 20),
         "fallback_factors": config.get("condition_fallback_factors", {}),
         "ref_only_factors": config.get("reference_only_condition_factors", {}),
@@ -826,20 +897,24 @@ def main():
             continue
         checked += 1
         prev_max = scan_state.get("maxid", {}).get(bp_id)
+        # "nuova" = id più alto di quelli visti all'ultimo controllo; se la
+        # versione era già stata controllata senza inserzioni, ogni copia è nuova
+        new_after = prev_max if prev_max is not None else (0 if bp_id in scan_state["last"] else None)
         seen_ids[bp_id] = {str(p.get("id")) for p in products}
         update_scan_state(scan_state, bp_id, products, time.time())
         one = dict(exp, blueprints={bp_id: exp["blueprints"][bp_id]})
-        found = check_expansion(one, {int(bp_id): products}, settings, sent_alerts, history, stats, wishlist)
+        found = check_expansion(one, {int(bp_id): products}, settings, sent_alerts, history, stats, wishlist,
+                                new_after)
         for card, deals in found.items():
             for x in deals:
                 # 🆕 = comparsa dopo l'ultimo controllo di questa versione
                 pid = x["alert_key"].rsplit(":", 1)[-1]
-                x["new"] = prev_max is not None and pid.isdigit() and int(pid) > prev_max
+                x["new"] = new_after is not None and pid.isdigit() and int(pid) > new_after
             deals_by_card.setdefault(card, []).extend(deals)
         for card, hits in stats["wishes"].items():
             for x in hits:
                 pid = x["alert_key"].rsplit(":", 1)[-1]
-                x.setdefault("new", prev_max is not None and pid.isdigit() and int(pid) > prev_max)
+                x.setdefault("new", new_after is not None and pid.isdigit() and int(pid) > new_after)
     never = sum(1 for e in expansions.values() for b in e["blueprints"] if b not in scan_state["last"])
     ages = [time.time() - t for t in scan_state["last"].values()]
     print(f"Versioni controllate in questo giro: {checked}/{n_bp} · mai controllate: {never} · "
@@ -871,6 +946,26 @@ def main():
                 sent_alerts[h["alert_key"]] = alert_record(h, card, 0)
             sent_msgs += 1
             print(f"  -> Desiderio notificato: {card} ({len(hits)})")
+            if not dry_run:
+                time.sleep(1)
+
+        # Poi le copie appena caricate di carte con poche/nessun'altra inserzione
+        silenced = silenced_cards(bot_state)
+        for card, items in sorted(stats["scarce"].items(), key=lambda kv: best_rank(popularity, kv[0])):
+            if sent_msgs >= max_msgs:
+                break
+            items = [x for x in items if "w" + x["alert_key"][1:] not in sent_alerts]
+            if card.lower() in silenced or not items:
+                continue
+            best = min(items, key=lambda x: x["price"])
+            if not tg.send(format_scarce_message(card, items, popularity.get(card)), image_url=best.get("image"),
+                           buttons=deal_buttons(best)):
+                break
+            for x in items:
+                sent_alerts[x["alert_key"]] = alert_record(x, card, 0)
+            sent_msgs += 1
+            total += len(items)
+            print(f"  -> Nuovo caricamento (poche inserzioni): {card} ({len(items)})")
             if not dry_run:
                 time.sleep(1)
 

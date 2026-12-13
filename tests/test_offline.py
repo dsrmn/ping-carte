@@ -414,3 +414,33 @@ k = next(iter(dd["history"]))
 assert k.count(":") == 1 and isinstance(dd["history"][k][0], int)
 assert all(len(a) == 8 for a in dd["alerts"])
 print("PAGINA WEB OK")
+
+# --- nuovi caricamenti con poche/nessun'altra inserzione ----------------------
+exp_s = {"name": "Phantom Darkness", "code": "ptdn",
+         "blueprints": {"5": {"name": "Gorz the Emissary of Darkness", "number": "X", "rarity": "Secret Rare"}}}
+# una sola copia, id 900, versione già controllata senza inserzioni (new_after=0)
+st_s = {"listings": 0, "ct_zero": 0}
+monitor.check_expansion(exp_s, {5: [prod(900, 5, 30)]}, settings, {}, {}, st_s, {}, 0)
+sc = st_s["scarce"]["Gorz the Emissary of Darkness"]
+assert len(sc) == 1 and sc[0]["alert_key"] == "n:5:900" and sc[0]["n_listings"] == 1, sc
+# due copie, una vecchia (id 800) e una nuova (id 950): solo la nuova; con storico
+hist_s = {"5:1st": {(monitor.now() - monitor.timedelta(days=3)).date().isoformat(): 4000}}
+st_s = {"listings": 0, "ct_zero": 0}
+monitor.check_expansion(exp_s, {5: [prod(800, 5, 30), prod(950, 5, 25)]}, settings, {}, hist_s, st_s, {}, 900)
+sc = st_s["scarce"]["Gorz the Emissary of Darkness"]
+assert [x["alert_key"] for x in sc] == ["n:5:950"] and sc[0]["known_ref"] == 40.0, sc
+msg = monitor.format_scarce_message("Gorz the Emissary of Darkness", sc)
+assert msg.startswith("🆕") and "solo 1 altra copia" in msg and "ultimo prezzo noto 40,00 €" in msg and "(−38%)" in msg, msg
+# niente avviso: prima volta che la versione viene controllata, già segnalata, non CT Zero, Paese escluso
+for kw in ({"new_after": None}, {"sent": {"n:5:950": {}}}, {"hub": False}, {"country": "DE"}):
+    st_s = {"listings": 0, "ct_zero": 0}
+    p_ = prod(950, 5, 25, hub=kw.get("hub", True), country=kw.get("country", "US"))
+    monitor.check_expansion(exp_s, {5: [p_]}, settings, kw.get("sent", {}), {}, st_s, {}, kw.get("new_after", 900))
+    assert not st_s["scarce"], (kw, st_s["scarce"])
+# con 3+ copie si torna al confronto normale col prezzo medio: nessun avviso "nuovo caricamento"
+st_s = {"listings": 0, "ct_zero": 0}
+monitor.check_expansion(exp_s, {5: [prod(901, 5, 30), prod(902, 5, 31), prod(903, 5, 29)]}, settings, {}, {}, st_s, {}, 900)
+assert not st_s["scarce"], st_s["scarce"]
+r = telegram_bot.handle_button("b:5:950", {}, {"n:5:950": {"p": 2500, "n": "Gorz the Emissary of Darkness"}}, [])
+assert "25,00" in (r[1] or ""), r
+print("NUOVI CARICAMENTI CON POCHE INSERZIONI OK")

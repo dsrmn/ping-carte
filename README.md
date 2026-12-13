@@ -59,6 +59,12 @@ almeno `notifications.renotify_if_cheaper_pct`%.
   un'inserzione già segnalata partono comunque subito.
 - Le occasioni in attesa vendute nel frattempo, o più vecchie di
   `pending_max_hours` ore, vengono scartate.
+- **Carte con poche o nessun'altra inserzione** (meno di
+  `min_listings_for_average` copie, quindi nessun prezzo medio): una copia
+  appena caricata arriva lo stesso, con "🆕" e, se c'è, l'ultimo prezzo noto
+  dallo storico. Stessi filtri delle occasioni (CT Zero, Stati Uniti/Canada).
+  Si spegne con `new_uploads.few_listings: false`; `new_uploads.min_price_eur`
+  imposta un prezzo minimo.
 - Sotto ogni messaggio: **✅ Comprata** (segna l'acquisto) e **🔕 Silenzia 7 gg**
   (niente avvisi su quella carta per 7 giorni).
 
