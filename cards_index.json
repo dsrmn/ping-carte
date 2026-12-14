@@ -1,7 +1,7 @@
 {
  "version": 4,
- "fingerprint": "be272f539428",
- "built_at": "2026-12-14T16:48:51+00:00",
+ "fingerprint": "ff4bd819d3e2",
+ "built_at": "2026-12-14T20:02:24+00:00",
  "missing": [],
  "expansions": {
   "1016": {
@@ -250,12 +250,6 @@
      "number": "058",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/80754/show_trap-hole-1996-legend-of-blue-eyes-white-dragon.jpg"
-    },
-    "80781": {
-     "name": "Dragoness the Wicked Knight",
-     "number": "086",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/80781/show_dragoness-the-wicked-knight-1996-legend-of-blue-eyes-white-dragon.jpg"
     }
    }
   },
@@ -300,6 +294,12 @@
      "number": "027",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/79778/show_trap-hole-starter-deck-yugi.jpg"
+    },
+    "79791": {
+     "name": "Waboku",
+     "number": "040",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/79791/show_waboku-starter-deck-yugi.jpg"
     },
     "79792": {
      "name": "Soul Exchange",
@@ -351,12 +351,6 @@
    "code": "srl",
    "release": "2002-09-16",
    "blueprints": {
-    "85104": {
-     "name": "Dragoness the Wicked Knight",
-     "number": "126",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/85104/show_dragoness-the-wicked-knight-common-spell-ruler.jpg"
-    },
     "85112": {
      "name": "Fusionist",
      "number": "113",
@@ -393,12 +387,6 @@
      "number": "113",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/82339/show_fusionist-magic-ruler.jpg"
-    },
-    "82342": {
-     "name": "Dragoness the Wicked Knight",
-     "number": "126",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/82342/show_dragoness-the-wicked-knight-magic-ruler.jpg"
     },
     "82382": {
      "name": "Upstart Goblin",
@@ -579,6 +567,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/63106/show_trap-hole-starter-deck-joey.jpg"
     },
+    "63109": {
+     "name": "Waboku",
+     "number": "046",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/63109/show_waboku-starter-deck-joey.jpg"
+    },
     "63111": {
      "name": "Seven Tools of the Bandit",
      "number": "048",
@@ -621,6 +615,12 @@
      "number": "041",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/78820/show_trap-hole-starter-deck-pegasus.jpg"
+    },
+    "78823": {
+     "name": "Waboku",
+     "number": "044",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/78823/show_waboku-starter-deck-pegasus.jpg"
     },
     "78824": {
      "name": "Seven Tools of the Bandit",
@@ -859,6 +859,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/71655/show_trap-hole-starter-deck-yugi-evolution.jpg"
     },
+    "71656": {
+     "name": "Waboku",
+     "number": "042",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/71656/show_waboku-starter-deck-yugi-evolution.jpg"
+    },
     "71658": {
      "name": "Seven Tools of the Bandit",
      "number": "044",
@@ -1041,6 +1047,18 @@
    "code": "rds",
    "release": "2004-11-20",
    "blueprints": {
+    "72539": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "021",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/72539/show_thestalos-the-firestorm-monarch-rise-of-destiny.jpg"
+    },
+    "72540": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "021ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/72540/show_thestalos-the-firestorm-monarch-rise-of-destiny-72540.jpg"
+    },
     "72561": {
      "name": "Mokey Mokey King",
      "number": "036",
@@ -1469,6 +1487,12 @@
      "number": "029",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66514/show_jar-of-greed-structure-deck-blaze-of-destruction.jpg"
+    },
+    "66515": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "011",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66515/show_thestalos-the-firestorm-monarch-structure-deck-blaze-of-destruction.jpg"
     },
     "66516": {
      "name": "Heavy Storm",
@@ -2050,17 +2074,24 @@
     }
    }
   },
+  "1110": {
+   "name": "Tournament Pack 8",
+   "code": "tp8",
+   "release": "2006-04-28",
+   "blueprints": {
+    "74158": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "009",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/74158/show_thestalos-the-firestorm-monarch-tournament-pack-8.jpg"
+    }
+   }
+  },
   "1111": {
    "name": "Enemy of Justice",
    "code": "eoj",
    "release": "2006-05-17",
    "blueprints": {
-    "84180": {
-     "name": "Elemental Hero Mariner",
-     "number": "034",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/84180/show_elemental-hero-mariner-enemy-of-justice.jpg"
-    },
     "84186": {
      "name": "E - Emergency Call",
      "number": "039",
@@ -2097,6 +2128,12 @@
      "number": "032",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/70336/show_compulsory-evacuation-device-structure-deck-invincible-fortress.jpg"
+    },
+    "70339": {
+     "name": "Waboku",
+     "number": "026",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/70339/show_waboku-structure-deck-invincible-fortress.jpg"
     },
     "70348": {
      "name": "Brain Control",
@@ -2352,6 +2389,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/63896/show_mind-crush-dark-revelation-3.jpg"
     },
+    "63921": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "081",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/63921/show_thestalos-the-firestorm-monarch-dark-revelation-3.jpg"
+    },
     "63936": {
      "name": "Mokey Mokey King",
      "number": "096",
@@ -2469,12 +2512,6 @@
    "code": "cp02",
    "release": "2007-02-06",
    "blueprints": {
-    "62834": {
-     "name": "Magical Stone Excavation",
-     "number": "001",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/62834/show_magical-stone-excavation-champion-pack-game-two.jpg"
-    },
     "62838": {
      "name": "Smashing Ground",
      "number": "005",
@@ -2960,12 +2997,6 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/69251/show_karma-cut-dark-revelation-4.jpg"
     },
-    "69292": {
-     "name": "Elemental Hero Mariner",
-     "number": "214",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/69292/show_elemental-hero-mariner-dark-revelation-4.jpg"
-    },
     "69297": {
      "name": "E - Emergency Call",
      "number": "219",
@@ -3218,6 +3249,12 @@
      "number": "021",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66062/show_armageddon-knight-phantom-darkness.jpg"
+    },
+    "66067": {
+     "name": "Gigaplant",
+     "number": "026",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66067/show_gigaplant-phantom-darkness.jpg"
     },
     "66072": {
      "name": "Gladiator Beast Darius",
@@ -4067,11 +4104,11 @@
    "code": "sdzw",
    "release": "2008-10-21",
    "blueprints": {
-    "77538": {
-     "name": "Magical Stone Excavation",
-     "number": "020",
+    "77539": {
+     "name": "Waboku",
+     "number": "036",
      "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/77538/show_magical-stone-excavation-structure-deck-zombie-world.jpg"
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/77539/show_waboku-structure-deck-zombie-world.jpg"
     },
     "77542": {
      "name": "Dust Tornado",
@@ -4598,6 +4635,12 @@
      "number": "031",
      "rarity": "Gold Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/79305/show_dark-armed-dragon-gold-series-2.jpg"
+    },
+    "79306": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "008",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/79306/show_thestalos-the-firestorm-monarch-gold-series-2.jpg"
     },
     "79307": {
      "name": "Elemental HERO Neos Alius",
@@ -5633,12 +5676,6 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81222/show_chaos-sorcerer-turbo-pack-booster-two.jpg"
     },
-    "81226": {
-     "name": "Magical Stone Excavation",
-     "number": "008",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/81226/show_magical-stone-excavation-turbo-pack-booster-two.jpg"
-    },
     "81227": {
      "name": "Beckoning Light",
      "number": "005",
@@ -6517,6 +6554,12 @@
      "number": "098",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/88044/show_skill-drain-duel-terminal-3.jpg"
+    },
+    "88046": {
+     "name": "Waboku",
+     "number": "100",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/88046/show_waboku-duel-terminal-3.jpg"
     }
    }
   },
@@ -6542,12 +6585,6 @@
      "number": "026",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/77359/show_foolish-burial-structure-deck-marik.jpg"
-    },
-    "77360": {
-     "name": "Magical Stone Excavation",
-     "number": "027",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/77360/show_magical-stone-excavation-structure-deck-marik.jpg"
     },
     "77361": {
      "name": "Allure of Darkness",
@@ -7303,6 +7340,12 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/74134/show_jinzo-blue-duelist-league-12.jpg"
     },
+    "74136": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "007c-u",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/74136/show_thestalos-the-firestorm-monarch-blue-duelist-league-12.jpg"
+    },
     "74139": {
      "name": "Junk Synchron",
      "number": "010c-u",
@@ -7381,6 +7424,12 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201371/show_call-of-the-haunted-red-duelist-league-12.jpg"
     },
+    "201455": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "007c-r",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/201455/show_thestalos-the-firestorm-monarch-red-duelist-league-12.jpg"
+    },
     "201462": {
      "name": "Junk Synchron",
      "number": "010c-g",
@@ -7429,6 +7478,12 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201481/show_jinzo-green-duelist-league-12.jpg"
     },
+    "201483": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "007c-g",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/201483/show_thestalos-the-firestorm-monarch-green-duelist-league-12.jpg"
+    },
     "201486": {
      "name": "Jinzo",
      "number": "005c-p",
@@ -7440,6 +7495,12 @@
      "number": "005c-r",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201487/show_jinzo-red-duelist-league-12.jpg"
+    },
+    "201488": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "007c-p",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/201488/show_thestalos-the-firestorm-monarch-purple-duelist-league-12.jpg"
     }
    }
   },
@@ -7859,12 +7920,6 @@
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/76217/show_dandylion-legendary-collection-2-mega-pack.jpg"
     },
-    "76229": {
-     "name": "Elemental Hero Mariner",
-     "number": "054",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/76229/show_elemental-hero-mariner-legendary-collection-2-mega-pack.jpg"
-    },
     "76253": {
      "name": "Miracle Fusion",
      "number": "078",
@@ -8254,12 +8309,6 @@
      "number": "029",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/70904/show_book-of-moon-structure-deck-dragons-collide.jpg"
-    },
-    "70905": {
-     "name": "Magical Stone Excavation",
-     "number": "030",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/70905/show_magical-stone-excavation-structure-deck-dragons-collide.jpg"
     },
     "70909": {
      "name": "D.D.R. - Different Dimension Reincarnation",
@@ -11190,6 +11239,18 @@
      "rarity": "Mosaic Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73004/show_forbidden-lance-battle-pack-2-war-of-the-giants-73004.jpg"
     },
+    "73019": {
+     "name": "Waboku",
+     "number": "170",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73019/show_waboku-battle-pack-2-war-of-the-giants.jpg"
+    },
+    "73020": {
+     "name": "Waboku",
+     "number": "170m",
+     "rarity": "Mosaic Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73020/show_waboku-battle-pack-2-war-of-the-giants-73020.jpg"
+    },
     "73021": {
      "name": "Call of the Haunted",
      "number": "171m",
@@ -11755,12 +11816,6 @@
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/76826/show_bottomless-trap-hole-legendary-collection-4-mega-pack.jpg"
     },
-    "76875": {
-     "name": "Magical Stone Excavation",
-     "number": "127",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/76875/show_magical-stone-excavation-legendary-collection-4-mega-pack.jpg"
-    },
     "76878": {
      "name": "Mirror Force",
      "number": "130sec",
@@ -12051,6 +12106,12 @@
      "number": "038",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86075/show_trap-hole-starter-deck-yugi-reloaded.jpg"
+    },
+    "86076": {
+     "name": "Waboku",
+     "number": "039",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86076/show_waboku-starter-deck-yugi-reloaded.jpg"
     },
     "86077": {
      "name": "Mirror Force",
@@ -12507,6 +12568,12 @@
      "number": "034",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81551/show_malevolent-catastrophe-structure-deck-cyber-dragon-revolution.jpg"
+    },
+    "81552": {
+     "name": "Waboku",
+     "number": "035",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81552/show_waboku-structure-deck-cyber-dragon-revolution.jpg"
     },
     "81553": {
      "name": "Call of the Haunted",
@@ -15444,12 +15511,6 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73896/show_jinzo-duelist-pack-battle-city.jpg"
     },
-    "73904": {
-     "name": "Magical Stone Excavation",
-     "number": "035",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/73904/show_magical-stone-excavation-duelist-pack-battle-city.jpg"
-    },
     "73905": {
      "name": "Malevolent Catastrophe",
      "number": "036",
@@ -15493,6 +15554,12 @@
      "number": "004",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66313/show_caius-the-shadow-monarch-structure-deck-emperor-of-darkness.jpg"
+    },
+    "66317": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "008",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66317/show_thestalos-the-firestorm-monarch-structure-deck-emperor-of-darkness.jpg"
     },
     "66318": {
      "name": "Raiza the Storm Monarch",
@@ -18011,12 +18078,6 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/64936/show_beelze-of-the-diabolic-dragons-legendary-hero-decks.jpg"
     },
-    "64940": {
-     "name": "Magical Stone Excavation",
-     "number": "024",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/64940/show_magical-stone-excavation-legendary-hero-decks.jpg"
-    },
     "64942": {
      "name": "Forbidden Lance",
      "number": "017",
@@ -18813,6 +18874,12 @@
      "rarity": "Oversized",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/108022/show_stardust-dragon-duel-overload.jpg"
     },
+    "108087": {
+     "name": "Gigaplant",
+     "number": "062",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/108087/show_gigaplant-duel-overload.jpg"
+    },
     "108088": {
      "name": "Swap Frog",
      "number": "063",
@@ -18966,12 +19033,6 @@
      "number": "026",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/133319/show_allure-of-darkness-speed-duel-starter-decks-twisted-nightmares.png"
-    },
-    "133359": {
-     "name": "Magical Stone Excavation",
-     "number": "002",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/133359/show_magical-stone-excavation-speed-duel-starter-decks-twisted-nightmares.jpg"
     }
    }
   },
@@ -19554,6 +19615,12 @@
      "number": "139",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/151062/show_foolish-burial-speed-duel-battle-city-box-151062.jpg"
+    },
+    "151068": {
+     "name": "Waboku",
+     "number": "143",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/151068/show_waboku-speed-duel-battle-city-box.jpg"
     },
     "151073": {
      "name": "Jinzo",
@@ -20478,6 +20545,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/208242/show_dust-tornado-common-hidden-arsenal-chapter-1.jpg"
     },
+    "208243": {
+     "name": "Waboku",
+     "number": "026",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/208243/show_waboku-common-hidden-arsenal-chapter-1.jpg"
+    },
     "208246": {
      "name": "Goyo Guardian",
      "number": "021",
@@ -20591,6 +20664,12 @@
      "number": "089",
      "rarity": "Parallel Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/208427/show_ally-of-justice-cycle-reader-duel-terminal-common-hidden-arsenal-chapter-1.jpg"
+    },
+    "208431": {
+     "name": "Waboku",
+     "number": "026",
+     "rarity": "Parallel Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/208431/show_waboku-duel-terminal-common-hidden-arsenal-chapter-1.jpg"
     },
     "208432": {
      "name": "Red-Eyes Darkness Metal Dragon",
@@ -20789,12 +20868,6 @@
    "code": "sgx2",
    "release": "2022-10-06",
    "blueprints": {
-    "224126": {
-     "name": "Elemental HERO Mariner",
-     "number": "024",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/224126/show_elemental-hero-mariner-speed-duel-gx-midterm-paradox.jpg"
-    },
     "224213": {
      "name": "Soul Exchange",
      "number": "015",
@@ -21822,12 +21895,6 @@
      "number": "022",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/247590/show_fusionist-2020-legend-of-blue-eyes-white-dragon-25th-anniversary-edition.png"
-    },
-    "247615": {
-     "name": "Dragoness the Wicked Knight",
-     "number": "086",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/247615/show_dragoness-the-wicked-knight-2020-legend-of-blue-eyes-white-dragon-25th-anniversary-edition.png"
     }
    }
   },
@@ -22070,6 +22137,12 @@
      "number": "027",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/262773/show_hidden-armory-common-speed-duel-tournament-pack-6.jpg"
+    },
+    "262774": {
+     "name": "Waboku",
+     "number": "028",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/262774/show_waboku-common-speed-duel-tournament-pack-6.jpg"
     }
    }
   },
@@ -24852,6 +24925,18 @@
      "rarity": "Quarter Century Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/309691/show_return-from-the-different-dimension-quarter-century-secret-rare-quarter-century-bonanza.jpg"
     },
+    "309696": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "143psec",
+     "rarity": "Platinum Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/309696/show_thestalos-the-firestorm-monarch-platinum-secret-rare-quarter-century-bonanza.jpg"
+    },
+    "309697": {
+     "name": "Thestalos the Firestorm Monarch",
+     "number": "143qsec",
+     "rarity": "Quarter Century Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/309697/show_thestalos-the-firestorm-monarch-quarter-century-secret-rare-quarter-century-bonanza.jpg"
+    },
     "309706": {
      "name": "Lightning Vortex",
      "number": "148psec",
@@ -25718,6 +25803,12 @@
      "number": "ENI20",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/313479/show_prime-material-dragon-common-speed-duel-battle-city-finals.jpg"
+    },
+    "313494": {
+     "name": "Waboku",
+     "number": "ENG18",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/313494/show_waboku-common-speed-duel-battle-city-finals.jpg"
     },
     "313502": {
      "name": "Trade-In",
@@ -28517,6 +28608,12 @@
      "number": "083",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/409372/show_409372-ghostrick-alucard-ultra-rare-magnificent-monsters.jpg"
+    },
+    "409401": {
+     "name": "Waboku",
+     "number": "112",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/409401/show_409401-waboku-ultra-rare-magnificent-monsters.jpg"
     },
     "409404": {
      "name": "Breakthrough Skill",
