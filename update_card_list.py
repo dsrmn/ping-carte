@@ -9,7 +9,7 @@ prime top_n carte di ogni formato.
 
 Impostazioni in config.json -> "format_library":
   formats        elenco di formati, es. [{"format": "Edison", "top_n": 200},
-                 {"format": "Goat", "top_n": 100}]
+                 {"format": "HAT", "top_n": 300}]
   max_decks      quanti mazzi da torneo leggere per formato, dai più recenti
   extra_cards    carte da monitorare sempre, anche se non sono nella top
   excluded_cards carte da non monitorare mai

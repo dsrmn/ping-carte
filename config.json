@@ -60,12 +60,8 @@
         "top_n": 200
       },
       {
-        "format": "Goat",
-        "top_n": 100
-      },
-      {
         "format": "HAT",
-        "top_n": 100
+        "top_n": 300
       }
     ],
     "max_decks": 400,
