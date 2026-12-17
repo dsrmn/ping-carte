@@ -94,7 +94,7 @@
   </section>
 
   <section class="card" id="latest">
-    <h2>Ultime occasioni segnalate</h2>
+    <h2>Ultimi avvisi</h2>
     <input type="search" id="fq" placeholder="Filtra per carta o venditore…" autocomplete="off">
     <div class="scroll" style="margin-top:10px"><table id="t-alerts"></table></div>
     <div class="muted small" id="more" style="margin-top:8px"></div>
@@ -318,11 +318,11 @@
     t.append(el("tr", {}, el("th", { text: "Giorno" }), withCard ? el("th", { text: "Carta" }) : null,
       el("th", { class: "n", text: "Prezzo" }), el("th", { class: "n", text: "Sconto" }), el("th", { text: "Cond." }), el("th", { text: "Venditore" })));
     for (const a of list) {
-      const [bp, , name, p, s, d, c, sl] = a;
+      const [bp, , name, p, s, d, c, sl, kind] = a;
       const set = (D.cards[bp] || [])[2] || (D.cards[bp] || [])[1] || "";
       t.append(el("tr", {}, el("td", { class: "muted", text: fmtDay(d) }),
         withCard ? el("td", {}, el("a", { href: ctUrl(bp), target: "_blank", rel: "noopener", text: name }), set ? el("span", { class: "muted small", text: " · " + set }) : null) : null,
-        el("td", { class: "n", text: eur(p) }), el("td", { class: "n", text: s ? "−" + s + "%" : "—" }),
+        el("td", { class: "n", text: eur(p) }), el("td", { class: "n", text: s ? "−" + s + "%" : kind === "n" ? "🆕 nuova" : kind === "w" ? "⭐ desiderio" : "—" }),
         el("td", { text: c || "—" }), el("td", { class: "muted", text: sl || "—" })));
     }
     return t;
@@ -332,10 +332,10 @@
     let shown = 60;
     const draw = () => {
       const s = fq.value.trim().toLowerCase();
-      const list = D.alerts.filter(a => a[4] > 0 && (!s || a[2].toLowerCase().includes(s) || (a[7] || "").toLowerCase().includes(s)));
+      const list = D.alerts.filter(a => (a[4] > 0 || a[8]) && (!s || a[2].toLowerCase().includes(s) || (a[7] || "").toLowerCase().includes(s)));
       document.getElementById("t-alerts").replaceWith(Object.assign(alertTable(list.slice(0, shown), true), { id: "t-alerts" }));
       const more = document.getElementById("more"); more.replaceChildren();
-      more.append(list.length + " occasioni negli ultimi 30 giorni. ");
+      more.append(list.length + " avvisi negli ultimi 30 giorni. ");
       if (list.length > shown) {
         const b = el("button", { class: "chip", text: "Mostra altre" });
         b.addEventListener("click", () => { shown += 100; draw(); });

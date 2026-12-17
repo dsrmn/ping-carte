@@ -65,16 +65,18 @@ def build(today=None):
             arr[i - first] = c
         series[key] = [first] + arr
 
-    # Occasioni notificate negli ultimi ALERT_DAYS giorni (sconto > 0: le
-    # righe con sconto 0 sono i desideri o i vecchi formati)
+    # Avvisi degli ultimi ALERT_DAYS giorni: occasioni (sconto > 0), copie
+    # nuove di carte con poche inserzioni ("n") e lista desideri ("w")
     since = (today - timedelta(days=ALERT_DAYS - 1)).isoformat()
     alerts = []
     for key, a in sent.items():
         if not isinstance(a, dict) or (a.get("d") or "") < since or not a.get("n"):
             continue
-        bp_id, _, pid = key.rpartition(":")
+        parts = key.split(":")
+        kind = parts[0] if len(parts) == 3 else ""  # "n" = nuovo caricamento, "w" = desiderio
+        bp_id, pid = parts[-2], parts[-1]
         alerts.append([bp_id, pid, a["n"], a.get("p"), a.get("s") or 0, a["d"],
-                       a.get("c") or "", a.get("sl") or ""])
+                       a.get("c") or "", a.get("sl") or "", kind])
     alerts.sort(key=lambda x: (x[5], x[1]), reverse=True)
 
     used = {k.split(":")[0] for k in series} | {a[0] for a in alerts}

@@ -428,7 +428,7 @@ dd = dashboard.build()
 assert dd["history"] and dd["alerts"] and "1" in dd["cards"], list(dd)
 k = next(iter(dd["history"]))
 assert k.count(":") == 1 and isinstance(dd["history"][k][0], int)
-assert all(len(a) == 8 for a in dd["alerts"])
+assert all(len(a) == 9 and not a[0].startswith(("n", "w")) for a in dd["alerts"]), dd["alerts"]
 print("PAGINA WEB OK")
 
 # --- nuovi caricamenti con poche/nessun'altra inserzione ----------------------
@@ -460,3 +460,13 @@ assert not st_s["scarce"], st_s["scarce"]
 r = telegram_bot.handle_button("b:5:950", {}, {"n:5:950": {"p": 2500, "n": "Gorz the Emissary of Darkness"}}, [])
 assert "25,00" in (r[1] or ""), r
 print("NUOVI CARICAMENTI CON POCHE INSERZIONI OK")
+
+# copia già avvisata come "nuovo caricamento" che poi diventa un'occasione: niente doppione
+st_d = {"listings": 0, "ct_zero": 0}
+found = monitor.check_expansion(exp_s, {5: [prod(960, 5, 20), prod(961, 5, 40), prod(962, 5, 41), prod(963, 5, 42)]},
+                                settings, {"n:5:960": {"p": 2000}}, {}, st_d, {}, 999)
+assert not found, found
+found = monitor.check_expansion(exp_s, {5: [prod(960, 5, 20), prod(961, 5, 40), prod(962, 5, 41), prod(963, 5, 42)]},
+                                settings, {}, {}, st_d, {}, 999)
+assert found and found["Gorz the Emissary of Darkness"][0]["alert_key"] == "5:960", found
+print("NIENTE DOPPIONI TRA NUOVI CARICAMENTI E OCCASIONI OK")

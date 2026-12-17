@@ -248,7 +248,9 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                              "url": f"https://www.cardtrader.com/en/cards/{bp_id}"})
             continue
         alert_key = f"{bp_id}:{p.get('id')}"
-        previous = sent_alerts.get(alert_key)
+        # già avvisata come copia nuova di una carta con poche inserzioni: si
+        # riavvisa solo se il prezzo scende, come per le occasioni
+        previous = sent_alerts.get(alert_key) or sent_alerts.get(f"n:{alert_key}")
         cheaper_than = None
         if previous is not None:
             prev_cents = previous.get("p")
