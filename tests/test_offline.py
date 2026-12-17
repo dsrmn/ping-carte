@@ -470,3 +470,29 @@ found = monitor.check_expansion(exp_s, {5: [prod(960, 5, 20), prod(961, 5, 40), 
                                 settings, {}, {}, st_d, {}, 999)
 assert found and found["Gorz the Emissary of Darkness"][0]["alert_key"] == "5:960", found
 print("NIENTE DOPPIONI TRA NUOVI CARICAMENTI E OCCASIONI OK")
+
+# --- giro interrotto a metà: i messaggi già mandati restano segnati ----------
+MARKET[100][1].append(prod(70, 1, 5))
+orig_get = FakeCT.get_marketplace_products
+calls = {"n": 0}
+def boom(self, bp, language="en"):
+    calls["n"] += 1
+    if calls["n"] > 1:
+        raise KeyboardInterrupt("giro interrotto")
+    return orig_get(self, bp, language)
+FakeCT.get_marketplace_products = boom
+ss = json.load(open("scan_state.json")); ss["last"] = {}; json.dump(ss, open("scan_state.json", "w"))
+try:
+    monitor.main()
+    raise AssertionError("doveva interrompersi")
+except KeyboardInterrupt:
+    pass
+FakeCT.get_marketplace_products = orig_get
+sa_after = json.load(open("sent_alerts.json"))
+ss_after = json.load(open("scan_state.json"))
+pend_after = json.load(open("pending.json"))
+# la versione controllata prima dell'interruzione risulta salvata, e la nuova
+# occasione (Dark Armed Dragon è in attesa dopo l'avviso di poco fa) pure
+assert list(ss_after["last"]) == ["1"], ss_after["last"]
+assert "1:70" in pend_after["held"].get("Dark Armed Dragon", {}) or "1:70" in sa_after, (pend_after, sorted(sa_after))
+print("GIRO INTERROTTO: STATI SALVATI OK")

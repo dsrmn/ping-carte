@@ -24,6 +24,7 @@ Opzioni: --dry-run  stampa i messaggi nel log senza mandarli né salvare nulla
 """
 import html
 import os
+import signal
 import statistics
 import sys
 import time
@@ -1011,85 +1012,100 @@ def main():
     poll_every = notif.get("telegram_poll_seconds", 30)
     last_poll = time.time()
     checked = 0
-    for exp_id, bp_id in queue:
-        if time.time() - start > budget:
-            break
-        exp = expansions[exp_id]
-        try:
-            products = client.get_marketplace_products(int(bp_id), language="en")
-        except Exception as e:
-            print(f"  ! Errore inserzioni {exp['blueprints'][bp_id]['name']} ({exp['name']}): {e}")
-            continue
-        checked += 1
-        prev_max = scan_state.get("maxid", {}).get(bp_id)
-        # "nuova" = id più alto di quelli visti all'ultimo controllo; se la
-        # versione era già stata controllata senza inserzioni, ogni copia è nuova
-        new_after = prev_max if prev_max is not None else (0 if bp_id in scan_state["last"] else None)
-        seen_ids[bp_id] = {str(p.get("id")) for p in products}
-        update_scan_state(scan_state, bp_id, products, time.time())
-        one = dict(exp, blueprints={bp_id: exp["blueprints"][bp_id]})
-        found = check_expansion(one, {int(bp_id): products}, settings, sent_alerts, history, stats, wishlist,
-                                new_after)
-        for card, deals in found.items():
-            for x in deals:
-                # 🆕 = comparsa dopo l'ultimo controllo di questa versione
-                pid = x["alert_key"].rsplit(":", 1)[-1]
-                x["new"] = new_after is not None and pid.isdigit() and int(pid) > new_after
-        for card, hits in stats["wishes"].items():
-            for x in hits:
-                pid = x["alert_key"].rsplit(":", 1)[-1]
-                x.setdefault("new", new_after is not None and pid.isdigit() and int(pid) > new_after)
-        # Si manda subito: un'occasione trovata a inizio giro non aspetta la fine
-        if found or stats["wishes"] or stats["scarce"]:
-            notifier.flush(found, stats["wishes"], stats["scarce"])
-            stats["wishes"], stats["scarce"] = {}, {}
-        # Comandi e pulsanti Telegram anche durante il giro, non solo all'inizio
-        if not dry_run and time.time() - last_poll >= poll_every:
-            last_poll = time.time()
-            if process_commands(tg, config, bot_state, sent_alerts, wishlist, purchases):
-                save_json(CONFIG_FILE, config)
-    never = sum(1 for e in expansions.values() for b in e["blueprints"] if b not in scan_state["last"])
-    # le versioni tolte dalla lista carte non contano più (e si tolgono dallo stato)
-    in_index = {b for e in expansions.values() for b in e["blueprints"]}
-    for k in ("last", "count", "maxid", "val", "act"):
-        if isinstance(scan_state.get(k), dict):
-            scan_state[k] = {b: v for b, v in scan_state[k].items() if b in in_index}
-    ages = [time.time() - t for t in scan_state["last"].values()]
-    print(f"Versioni controllate in questo giro: {checked}/{n_bp} · mai controllate: {never} · "
-          f"ultimo controllo più vecchio: {int(max(ages) / 60) if ages else 0} min fa")
-
-    clean_pending(pending, seen_ids, time.time(), notif.get("pending_max_hours", 24))
-    print(f"Inserzioni idonee: {stats['listings']}, di cui CT Zero: {stats['ct_zero']}")
-    if settings["ct_zero_only"] and stats["listings"] and not stats["ct_zero"]:
-        print("ATTENZIONE: nessuna inserzione riconosciuta come CT Zero: controlla is_ct_zero() "
-              "con i campi stampati sopra.")
-
-    print(f"Occasioni trovate in questo giro: {notifier.found} (mandate subito, appena trovate)")
-    if bot_state["paused"]:
-        print("Bot in pausa: nessuna notifica inviata.")
-    else:
-        # occasioni trattenute la cui attesa è finita durante il giro
-        notifier.flush({}, {}, {})
-        notifier.digest()
-
-        summary_cfg = config.get("daily_summary", {})
-        if (summary_cfg and bot_state.get("last_summary_date") != today()
-                and now().hour >= summary_cfg.get("hour", 20)):
-            if tg.send(build_daily_summary(index, history, sent_alerts, summary_cfg, stats["near"], settings)):
-                bot_state["last_summary_date"] = today()
-                print("  -> Inviato il riepilogo giornaliero")
-
-    if not dry_run:
+    def save_all(success):
+        """Salva gli stati. Anche se il giro si interrompe a metà: i messaggi
+        già mandati restano segnati e non arrivano doppi al giro dopo."""
         prune_history(history, ph.get("keep_days", 60))
         save_json(HISTORY_FILE, history, compact=True)
         save_json(SENT_ALERTS_FILE, prune_sent_alerts(sent_alerts, notif.get("forget_after_days", 60)), indent=0)
-        bot_state["last_run_at"] = now().isoformat(timespec="seconds")
-        bot_state["failures_in_a_row"] = 0
+        if success:
+            bot_state["last_run_at"] = now().isoformat(timespec="seconds")
+            bot_state["failures_in_a_row"] = 0
         save_json(BOT_STATE_FILE, bot_state)
         save_json(SCAN_STATE_FILE, scan_state, compact=True)
         save_json(PENDING_FILE, pending, compact=True)
         save_json(WISHLIST_FILE, wishlist)
         save_json(PURCHASES_FILE, purchases)
+
+    def stop_on_sigterm(signum, frame):
+        raise SystemExit(f"Giro interrotto (segnale {signum})")
+    signal.signal(signal.SIGTERM, stop_on_sigterm)
+    try:
+        for exp_id, bp_id in queue:
+            if time.time() - start > budget:
+                break
+            exp = expansions[exp_id]
+            try:
+                products = client.get_marketplace_products(int(bp_id), language="en")
+            except Exception as e:
+                print(f"  ! Errore inserzioni {exp['blueprints'][bp_id]['name']} ({exp['name']}): {e}")
+                continue
+            checked += 1
+            prev_max = scan_state.get("maxid", {}).get(bp_id)
+            # "nuova" = id più alto di quelli visti all'ultimo controllo; se la
+            # versione era già stata controllata senza inserzioni, ogni copia è nuova
+            new_after = prev_max if prev_max is not None else (0 if bp_id in scan_state["last"] else None)
+            seen_ids[bp_id] = {str(p.get("id")) for p in products}
+            update_scan_state(scan_state, bp_id, products, time.time())
+            one = dict(exp, blueprints={bp_id: exp["blueprints"][bp_id]})
+            found = check_expansion(one, {int(bp_id): products}, settings, sent_alerts, history, stats, wishlist,
+                                    new_after)
+            for card, deals in found.items():
+                for x in deals:
+                    # 🆕 = comparsa dopo l'ultimo controllo di questa versione
+                    pid = x["alert_key"].rsplit(":", 1)[-1]
+                    x["new"] = new_after is not None and pid.isdigit() and int(pid) > new_after
+            for card, hits in stats["wishes"].items():
+                for x in hits:
+                    pid = x["alert_key"].rsplit(":", 1)[-1]
+                    x.setdefault("new", new_after is not None and pid.isdigit() and int(pid) > new_after)
+            # Si manda subito: un'occasione trovata a inizio giro non aspetta la fine
+            if found or stats["wishes"] or stats["scarce"]:
+                notifier.flush(found, stats["wishes"], stats["scarce"])
+                stats["wishes"], stats["scarce"] = {}, {}
+            # Comandi e pulsanti Telegram anche durante il giro, non solo all'inizio
+            if not dry_run and time.time() - last_poll >= poll_every:
+                last_poll = time.time()
+                if process_commands(tg, config, bot_state, sent_alerts, wishlist, purchases):
+                    save_json(CONFIG_FILE, config)
+        never = sum(1 for e in expansions.values() for b in e["blueprints"] if b not in scan_state["last"])
+        # le versioni tolte dalla lista carte non contano più (e si tolgono dallo stato)
+        in_index = {b for e in expansions.values() for b in e["blueprints"]}
+        for k in ("last", "count", "maxid", "val", "act"):
+            if isinstance(scan_state.get(k), dict):
+                scan_state[k] = {b: v for b, v in scan_state[k].items() if b in in_index}
+        ages = [time.time() - t for t in scan_state["last"].values()]
+        print(f"Versioni controllate in questo giro: {checked}/{n_bp} · mai controllate: {never} · "
+              f"ultimo controllo più vecchio: {int(max(ages) / 60) if ages else 0} min fa")
+
+        clean_pending(pending, seen_ids, time.time(), notif.get("pending_max_hours", 24))
+        print(f"Inserzioni idonee: {stats['listings']}, di cui CT Zero: {stats['ct_zero']}")
+        if settings["ct_zero_only"] and stats["listings"] and not stats["ct_zero"]:
+            print("ATTENZIONE: nessuna inserzione riconosciuta come CT Zero: controlla is_ct_zero() "
+                  "con i campi stampati sopra.")
+
+        print(f"Occasioni trovate in questo giro: {notifier.found} (mandate subito, appena trovate)")
+        if bot_state["paused"]:
+            print("Bot in pausa: nessuna notifica inviata.")
+        else:
+            # occasioni trattenute la cui attesa è finita durante il giro
+            notifier.flush({}, {}, {})
+            notifier.digest()
+
+            summary_cfg = config.get("daily_summary", {})
+            if (summary_cfg and bot_state.get("last_summary_date") != today()
+                    and now().hour >= summary_cfg.get("hour", 20)):
+                if tg.send(build_daily_summary(index, history, sent_alerts, summary_cfg, stats["near"], settings)):
+                    bot_state["last_summary_date"] = today()
+                    print("  -> Inviato il riepilogo giornaliero")
+
+    except BaseException:
+        if not dry_run:
+            print("Giro interrotto: salvo comunque gli stati.")
+            save_all(False)
+        raise
+    if not dry_run:
+        save_all(True)
     print(f"Scansione completata in {round(time.time() - start)}s. "
           f"Messaggi: {notifier.msgs}, occasioni notificate: {notifier.total}.")
 
