@@ -759,7 +759,7 @@
     "Mokey Mokey King"
   ],
   "scan": {
-    "seconds_per_run": 780,
+    "seconds_per_run": 810,
     "request_interval_s": 1.05,
     "weights": {
       "wishlist": 4,

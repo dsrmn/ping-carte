@@ -76,10 +76,8 @@ almeno `notifications.renotify_if_cheaper_pct`%.
 A ogni giro il bot rifà una pagina: occasioni al giorno, andamento del
 prezzo di una carta, rialzi e ribassi della settimana, ultime occasioni.
 Si apre su https://raw.githack.com/dsrmn/ping-carte/stato/pagina/index.html
-(i file stanno nel ramo `stato`, cartella `pagina/`). Se attivi GitHub Pages
-(**Settings → Pages → Source: GitHub Actions**) è anche su
-`https://dsrmn.github.io/ping-carte/`. La pagina è pubblica come il
-repository; gli acquisti non ci sono.
+(i file stanno nel ramo `stato`, cartella `pagina/`; non serve attivare
+nulla). La pagina è pubblica come il repository; gli acquisti non ci sono.
 
 ## Lista desideri
 
