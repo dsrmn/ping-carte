@@ -691,6 +691,17 @@ def build_daily_summary(index, history, sent_alerts, cfg, near=None, settings=No
     return "\n".join(lines + near_lines)
 
 
+def group_by_card(queue, expansions, n_this_run):
+    """Tra le versioni che entrano in questo giro mette vicine quelle della
+    stessa carta (nell'ordine della più urgente), così le occasioni di una carta
+    partono insieme in un solo messaggio. Il resto della coda resta com'è."""
+    head, tail = queue[:n_this_run], queue[n_this_run:]
+    groups = {}
+    for exp_id, bp_id in head:
+        groups.setdefault(expansions[exp_id]["blueprints"][bp_id]["name"], []).append((exp_id, bp_id))
+    return [x for g in groups.values() for x in g] + tail
+
+
 def scan_queue(index, scan_state, popularity, wishlist, cfg, low_value_eur=0.0):
     """Ordine in cui controllare le versioni in questo giro.
 
@@ -1001,6 +1012,7 @@ def main():
     # uno sconto di almeno min_saving € che sia anche ≥ sconto minimo (con margine)
     low_value = 0.8 * settings["min_saving"] / max(settings["discount"] / 100, 0.01)
     queue = scan_queue(index, scan_state, popularity, wishlist, scan_cfg, low_value)
+    queue = group_by_card(queue, expansions, int(budget / max(client.request_delay, 0.01)))
     print(f"[{now().strftime('%Y-%m-%d %H:%M:%S')}] Controllo carta per carta: {n_bp} versioni in elenco, "
           f"circa {int(budget / max(client.request_delay, 0.01))} in questo giro"
           f" · sconto minimo {settings['discount']}% · solo CT Zero: {settings['ct_zero_only']}"
@@ -1018,6 +1030,9 @@ def main():
         prune_history(history, ph.get("keep_days", 60))
         save_json(HISTORY_FILE, history, compact=True)
         save_json(SENT_ALERTS_FILE, prune_sent_alerts(sent_alerts, notif.get("forget_after_days", 60)), indent=0)
+        # attese per carta già finite: non servono più
+        bot_state["card_last_msg"] = {c: t for c, t in bot_state.get("card_last_msg", {}).items()
+                                      if time.time() - t < 2 * 86400}
         if success:
             bot_state["last_run_at"] = now().isoformat(timespec="seconds")
             bot_state["failures_in_a_row"] = 0
@@ -1031,10 +1046,22 @@ def main():
         raise SystemExit(f"Giro interrotto (segnale {signum})")
     signal.signal(signal.SIGTERM, stop_on_sigterm)
     try:
+        buf, buf_card = {}, None
+
+        def flush_buf():
+            if buf or stats["wishes"] or stats["scarce"]:
+                notifier.flush(dict(buf), stats["wishes"], stats["scarce"])
+                buf.clear()
+                stats["wishes"], stats["scarce"] = {}, {}
+
         for exp_id, bp_id in queue:
             if time.time() - start > budget:
                 break
             exp = expansions[exp_id]
+            card_name = exp["blueprints"][bp_id]["name"]
+            if card_name != buf_card:
+                flush_buf()
+                buf_card = card_name
             try:
                 products = client.get_marketplace_products(int(bp_id), language="en")
             except Exception as e:
@@ -1059,15 +1086,16 @@ def main():
                 for x in hits:
                     pid = x["alert_key"].rsplit(":", 1)[-1]
                     x.setdefault("new", new_after is not None and pid.isdigit() and int(pid) > new_after)
-            # Si manda subito: un'occasione trovata a inizio giro non aspetta la fine
-            if found or stats["wishes"] or stats["scarce"]:
-                notifier.flush(found, stats["wishes"], stats["scarce"])
-                stats["wishes"], stats["scarce"] = {}, {}
+            # Si manda appena finite le versioni di questa carta (in coda sono una
+            # dopo l'altra): un messaggio per carta, senza aspettare la fine del giro
+            for card, deals in found.items():
+                buf.setdefault(card, []).extend(deals)
             # Comandi e pulsanti Telegram anche durante il giro, non solo all'inizio
             if not dry_run and time.time() - last_poll >= poll_every:
                 last_poll = time.time()
                 if process_commands(tg, config, bot_state, sent_alerts, wishlist, purchases):
                     save_json(CONFIG_FILE, config)
+        flush_buf()
         never = sum(1 for e in expansions.values() for b in e["blueprints"] if b not in scan_state["last"])
         # le versioni tolte dalla lista carte non contano più (e si tolgono dallo stato)
         in_index = {b for e in expansions.values() for b in e["blueprints"]}

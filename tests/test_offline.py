@@ -477,7 +477,7 @@ orig_get = FakeCT.get_marketplace_products
 calls = {"n": 0}
 def boom(self, bp, language="en"):
     calls["n"] += 1
-    if calls["n"] > 1:
+    if calls["n"] > 2:   # dopo le due versioni di Dark Armed Dragon, su Sangan
         raise KeyboardInterrupt("giro interrotto")
     return orig_get(self, bp, language)
 FakeCT.get_marketplace_products = boom
@@ -493,6 +493,13 @@ ss_after = json.load(open("scan_state.json"))
 pend_after = json.load(open("pending.json"))
 # la versione controllata prima dell'interruzione risulta salvata, e la nuova
 # occasione (Dark Armed Dragon è in attesa dopo l'avviso di poco fa) pure
-assert list(ss_after["last"]) == ["1"], ss_after["last"]
+assert sorted(ss_after["last"]) == ["1", "2"], ss_after["last"]
 assert "1:70" in pend_after["held"].get("Dark Armed Dragon", {}) or "1:70" in sa_after, (pend_after, sorted(sa_after))
 print("GIRO INTERROTTO: STATI SALVATI OK")
+
+# --- coda: versioni della stessa carta vicine (solo nella parte di questo giro)
+exps_g = {"A": {"blueprints": {"1": {"name": "X"}, "2": {"name": "Y"}, "3": {"name": "X"}, "4": {"name": "Y"}}}}
+q = [("A", "1"), ("A", "2"), ("A", "3"), ("A", "4")]
+assert monitor.group_by_card(q, exps_g, 4) == [("A", "1"), ("A", "3"), ("A", "2"), ("A", "4")]
+assert monitor.group_by_card(q, exps_g, 2) == q       # la parte oltre il giro non si tocca
+print("CODA RAGGRUPPATA PER CARTA OK")
