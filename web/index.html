@@ -181,13 +181,15 @@
   function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1)))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; }
 
   // --- tendenze ------------------------------------------------------------
+  // prezzo "di adesso" e "di una settimana fa" come mediana di qualche giorno,
+  // così un singolo giorno strano non fa sembrare un rialzo del 600%
+  function med(xs) { const s = xs.slice().sort((a, b) => a - b); return s[Math.floor((s.length - 1) / 2)]; }
   function lastAndWeekAgo(arr) {
-    const vals = arr.slice(1);
-    let li = vals.length - 1; while (li >= 0 && vals[li] == null) li--;
-    if (li < 0) return null;
-    let wi = li - 7; while (wi >= 0 && vals[wi] == null) wi--;
-    if (wi < 0 || li - wi > 14) return null;
-    return [vals[wi], vals[li]];
+    const vals = arr.slice(1), n = vals.length;
+    const pick = (from, to) => vals.slice(Math.max(0, from), Math.max(0, to)).filter(v => v != null);
+    const now = pick(n - 3, n), before = pick(n - 10, n - 6);
+    if (now.length < 2 || before.length < 2) return null;
+    return [med(before), med(now)];
   }
   function drawTrends() {
     const rows = [];
