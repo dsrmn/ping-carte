@@ -22,6 +22,9 @@ MARKET = {
 }
 
 
+EVENTS = []   # ordine di richieste Cardtrader, messaggi e letture comandi
+
+
 class FakeCT:
     def __init__(self, token=None, request_delay=0.0): pass
     def get_yugioh_game_id(self): return 4
@@ -38,6 +41,7 @@ class FakeCT:
     request_delay = 0.0
 
     def get_marketplace_products(self, bp, language="en"):
+        EVENTS.append(("ct", bp))
         for by_bp in MARKET.values():
             if bp in by_bp:
                 return by_bp[bp]
@@ -52,6 +56,7 @@ class FakeTG:
     images = []
     buttons = []
     def send(self, text, image_url=None, buttons=None):
+        EVENTS.append(("tg", text[:1]))
         FakeTG.sent.append(text)
         FakeTG.images.append(image_url)
         FakeTG.buttons.append(buttons)
@@ -63,6 +68,7 @@ class FakeTG:
     def answer_button(self, cid, text):
         pass
     def get_updates(self, offset):
+        EVENTS.append(("poll",))
         return [u for u in self.updates if u["update_id"] >= offset]
 
 
@@ -73,6 +79,7 @@ cfg = json.load(open("config.json"))
 cfg["cards"] = ["Dark Armed Dragon", "Sangan"]
 cfg["old_expansion_codes"] = ["ptdn"]
 cfg["daily_summary"]["hour"] = 0          # riepilogo subito, per il test
+cfg["notifications"]["telegram_poll_seconds"] = 0  # comandi letti dopo ogni versione
 json.dump(cfg, open("config.json", "w"))
 build_card_index.CardTraderClient = FakeCT
 build_card_index.load_set_dates = lambda: {"by_code": {"lcgx": "2008-03-18"}, "by_name": {}}
@@ -92,6 +99,10 @@ sent = json.load(open("sent_alerts.json"))
 assert set(k for k, v in sent.items() if v.get("n")) == {"1:4", "3:23"}, sent
 assert "1:5" not in sent, "inserzione non CT Zero non deve essere notificata"
 assert "3:24" not in sent, "2,00 € su 2,20 € non è un'occasione"
+# l'occasione parte appena trovata, prima che il giro finisca di controllare le altre versioni
+first_msg = next(i for i, e in enumerate(EVENTS) if e == ("tg", "🃏"))
+assert any(e[0] == "ct" for e in EVENTS[first_msg:]), EVENTS
+assert any(e[0] == "poll" for e in EVENTS), "i comandi Telegram vanno letti anche durante il giro"
 msgs = [m for m in FakeTG.sent if m.startswith("🃏")]
 assert len(msgs) == 1 and "Dark Armed Dragon" in msgs[0], msgs   # Sangan (1,40 €) va nel riepilogo economiche
 digest = [m for m in FakeTG.sent if m.startswith("🪙")]
@@ -377,10 +388,15 @@ assert sorted(x["alert_key"] for x in plan2["Dark Hole"]) == ["9:1", "9:5"], pla
 # venduta nel frattempo (versione ricontrollata e inserzione sparita): tolta
 monitor.clean_pending(pend, {"9": {"1"}}, 2000, 24)
 assert pend["cheap"] == {} and "9:1" in pend["held"]["Dark Hole"], pend
-txt = monitor.format_cheap_digest({"9:2": deal("9:2", 0.5, 1.0, card="Dark Hole"),
+txt, dkeys = monitor.format_cheap_digest({"9:2": deal("9:2", 0.5, 1.0, card="Dark Hole"),
                                    "9:4": deal("9:4", 0.6, 1.0, card="Dark Hole"),
                                    "6:1": deal("6:1", 0.2, 0.5, card="Fissure")})
 assert txt.startswith("🪙") and "Fissure" in txt and "(+1)" in txt, txt
+assert sorted(dkeys) == ["6:1", "9:2", "9:4"], dkeys
+# riepilogo troppo lungo: le carte che non ci stanno restano per il messaggio dopo
+big = {f"{i}:1": deal(f"{i}:1", 0.5, 1.0, card=f"Carta numero {i} dal nome piuttosto lungo") for i in range(200)}
+txt, dkeys = monitor.format_cheap_digest(big)
+assert len(txt) <= 4096 and 0 < len(dkeys) < 200 and "prossimo messaggio" in txt, (len(txt), len(dkeys))
 
 # --- pulsanti: comprata e silenzia; file acquisti ----------------------------
 bs_b, purch = {}, []

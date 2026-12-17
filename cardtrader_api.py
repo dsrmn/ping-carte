@@ -39,12 +39,23 @@ class CardTraderClient:
         if wait > 0:
             time.sleep(wait)
         self._last_start = time.monotonic()
-        resp = self.session.get(url, params=params, timeout=60)
+        try:
+            resp = self.session.get(url, params=params, timeout=(10, 45))
+        except requests.RequestException as e:
+            # connessione caduta o troppo lenta: un secondo tentativo
+            print(f"  Richiesta non riuscita ({type(e).__name__}), riprovo...")
+            resp = None
+        if resp is None or resp.status_code >= 500:
+            # errore momentaneo del server (502/503/504): riprova una volta
+            time.sleep(2)
+            self._last_start = time.monotonic()
+            resp = self.session.get(url, params=params, timeout=(10, 45))
         if resp.status_code == 429:
             # Rate limited: aspetta e riprova una volta
             wait = int(resp.headers.get("Retry-After", 10))
             print(f"  Rate limit raggiunto, attendo {wait}s...")
             time.sleep(wait)
+            self._last_start = time.monotonic()
             resp = self.session.get(url, params=params, timeout=60)
         resp.raise_for_status()
         return resp.json()

@@ -50,6 +50,9 @@ almeno `notifications.renotify_if_cheaper_pct`%.
 
 ## Come arrivano i messaggi
 
+- Ogni occasione parte **appena trovata**, durante il giro, senza aspettare
+  che il giro finisca.
+
 - **Carte economiche** (prezzo sotto `notifications.cheap_below_eur`, 1,50 €):
   niente messaggio singolo, finiscono in un riepilogo "🪙 Carte economiche"
   al massimo ogni `cheap_digest_every_min` minuti (120).
@@ -70,11 +73,13 @@ almeno `notifications.renotify_if_cheaper_pct`%.
 
 ## Pagina web
 
-A ogni giro il bot rifà una pagina su GitHub Pages
-(`https://dsrmn.github.io/ping-carte/`): occasioni al giorno, andamento del
+A ogni giro il bot rifà una pagina: occasioni al giorno, andamento del
 prezzo di una carta, rialzi e ribassi della settimana, ultime occasioni.
-Va attivata una volta: **Settings → Pages → Source: GitHub Actions**. La
-pagina è pubblica come il repository; gli acquisti non ci sono.
+Si apre su https://raw.githack.com/dsrmn/ping-carte/stato/pagina/index.html
+(i file stanno nel ramo `stato`, cartella `pagina/`). Se attivi GitHub Pages
+(**Settings → Pages → Source: GitHub Actions**) è anche su
+`https://dsrmn.github.io/ping-carte/`. La pagina è pubblica come il
+repository; gli acquisti non ci sono.
 
 ## Lista desideri
 
@@ -100,7 +105,9 @@ scese di almeno `move_pct`% rispetto a 7 giorni prima, e **quasi occasioni**
 
 ## Comandi Telegram
 
-Il bot li legge all'inizio di ogni giro.
+Il bot li legge all'inizio di ogni giro e poi ogni 30 secondi mentre
+controlla le carte (`notifications.telegram_poll_seconds`), quindi comandi e
+pulsanti rispondono in meno di un minuto.
 
 | Comando | Cosa fa |
 |---|---|

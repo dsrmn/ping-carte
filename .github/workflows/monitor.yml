@@ -106,6 +106,12 @@ jobs:
             done
           fi
 
+      - name: Pagina web nel ramo degli stati
+        # visibile senza attivare nulla su https://raw.githack.com/dsrmn/ping-carte/stato/pagina/index.html
+        if: ${{ success() && inputs.dry_run != true }}
+        continue-on-error: true
+        run: python dashboard.py --out stato/pagina
+
       - name: Salva gli stati (ramo "stato", un solo commit)
         if: ${{ always() && inputs.dry_run != true }}
         run: |

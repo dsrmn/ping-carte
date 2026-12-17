@@ -32,10 +32,10 @@ from datetime import datetime, timedelta
 from cardtrader_api import CardTraderClient
 
 from state import (CONFIG_FILE, BOT_STATE_FILE, SENT_ALERTS_FILE, HISTORY_FILE, SCAN_STATE_FILE, TZ,
-                   PENDING_FILE, silenced_cards,
+                   PENDING_FILE, PURCHASES_FILE, WISHLIST_FILE, silenced_cards,
                    now, today, load_json, save_json, load_bot_state, load_sent_alerts,
                    load_wishlist, prune_sent_alerts, effective_discount)
-from telegram_bot import Telegram
+from telegram_bot import Telegram, process_commands
 
 INDEX_FILE = "cards_index.json"
 INDEX_VERSION = 4
@@ -553,25 +553,29 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
 
 
 def format_cheap_digest(cheap):
-    """Un messaggio con le occasioni sulle carte economiche, una riga per carta."""
+    """Un messaggio con le occasioni sulle carte economiche, una riga per carta.
+    Ritorna (testo, chiavi delle occasioni entrate nel messaggio)."""
     by_card = {}
-    for x in cheap.values():
-        by_card.setdefault(x["card"], []).append(x)
-    rows = sorted(by_card.items(), key=lambda kv: -max(x["discount"] for x in kv[1]))
-    lines = [f"🪙 <b>Carte economiche</b> · {len(cheap)} occasion{'e' if len(cheap) == 1 else 'i'} "
-             f"su {len(by_card)} cart{'a' if len(by_card) == 1 else 'e'}"]
+    for key, x in cheap.items():
+        by_card.setdefault(x["card"], []).append((key, x))
+    rows = sorted(by_card.items(), key=lambda kv: -max(x["discount"] for _, x in kv[1]))
+    n_all = len(cheap)
+    head = (f"🪙 <b>Carte economiche</b> · {n_all} occasion{'e' if n_all == 1 else 'i'} "
+            f"su {len(by_card)} cart{'a' if len(by_card) == 1 else 'e'}")
+    lines, keys = [head], []
     for i, (card, xs) in enumerate(rows):
-        xs.sort(key=lambda x: -x["discount"])
-        x = xs[0]
+        xs.sort(key=lambda kx: -kx[1]["discount"])
+        x = xs[0][1]
         more = f" (+{len(xs) - 1})" if len(xs) > 1 else ""
         line = (f"• <a href=\"{html.escape(x['url'], quote=True)}\">{html.escape(card)}</a> "
                 f"{eur(x['price'])} invece di {eur(x['ref'])} (−{x['discount']}%) · "
                 f"{html.escape(x['expansion'])} · {CONDITION_SHORT.get(x.get('condition'), '?')}{more}")
-        if len("\n".join(lines + [line])) > 3900:
-            lines.append(f"…e altre {len(rows) - i} carte")
+        if len("\n".join(lines + [line])) > 3850:
+            lines.append(f"…e altre {len(rows) - i} carte nel prossimo messaggio")
             break
         lines.append(line)
-    return "\n".join(lines)
+        keys.extend(k for k, _ in xs)
+    return "\n".join(lines), keys
 
 
 def format_scarce_message(card_name, items, popularity=None):
@@ -798,6 +802,122 @@ def health_messages(bot_state, cfg):
     return msgs
 
 
+class Notifier:
+    """Manda le notifiche man mano che il giro trova le occasioni."""
+
+    def __init__(self, tg, config, bot_state, sent_alerts, pending, popularity, dry_run):
+        self.tg, self.config, self.bot_state = tg, config, bot_state
+        self.sent_alerts, self.pending, self.popularity, self.dry_run = sent_alerts, pending, popularity, dry_run
+        self.notif = config.get("notifications", {})
+        self.max_msgs = self.notif.get("max_messages_per_run", 30)
+        self.big_saving = config["deal_criteria"].get("big_saving_eur", 0)
+        self.msgs = self.total = self.found = 0
+        self.limit_said = False
+
+    def _room(self):
+        if self.msgs < self.max_msgs:
+            return True
+        if not self.limit_said:
+            print(f"  Limite di {self.max_msgs} messaggi raggiunto: il resto al prossimo giro.")
+            self.limit_said = True
+        return False
+
+    def _send(self, text, image_url=None, buttons=None):
+        ok = self.tg.send(text, image_url=image_url, buttons=buttons)
+        if ok:
+            self.msgs += 1
+            if not self.dry_run:
+                time.sleep(1)  # Telegram: al massimo ~1 messaggio al secondo nella stessa chat
+        return ok
+
+    def flush(self, deals_by_card, wishes, scarce):
+        self.found += sum(len(v) for v in deals_by_card.values())
+        if self.bot_state["paused"]:
+            return
+        sa, popularity = self.sent_alerts, self.popularity
+        # Prima la lista desideri
+        for card, hits in sorted(wishes.items()):
+            if not self._room():
+                return
+            best = sorted(hits, key=lambda h: h["price"])[0]
+            if not self._send(format_wish_message(card, hits), best.get("image"), deal_buttons(best)):
+                return
+            for h in hits:
+                sa[h["alert_key"]] = alert_record(h, card, 0)
+            print(f"  -> Desiderio notificato: {card} ({len(hits)})")
+        # Poi le copie appena caricate di carte con poche/nessun'altra inserzione
+        silenced = silenced_cards(self.bot_state)
+        for card, items in sorted(scarce.items(), key=lambda kv: best_rank(popularity, kv[0])):
+            items = [x for x in items if "w" + x["alert_key"][1:] not in sa]
+            if card.lower() in silenced or not items:
+                continue
+            if not self._room():
+                return
+            best = min(items, key=lambda x: x["price"])
+            if not self._send(format_scarce_message(card, items, popularity.get(card)), best.get("image"),
+                              deal_buttons(best)):
+                return
+            for x in items:
+                sa[x["alert_key"]] = alert_record(x, card, 0)
+            self.total += len(items)
+            print(f"  -> Nuovo caricamento (poche inserzioni): {card} ({len(items)})")
+        # Infine le occasioni: subito, nel riepilogo economiche o trattenute
+        big_saving = self.big_saving
+        plan = plan_notifications(deals_by_card, self.pending, self.bot_state, self.notif, big_saving, time.time())
+
+        def priority(kv):
+            # prima le occasioni 🔥 (risparmio più alto), poi gli sconti "credibili"
+            # più alti, in fondo quelli sospetti
+            big = max((x["ref"] - x["price"] for x in kv[1] if is_big(x, big_saving)), default=None)
+            if big is not None:
+                return (0, -big, best_rank(popularity, kv[0]))
+            best = max((x["discount"] for x in kv[1] if x["discount"] < SUSPICIOUS_DISCOUNT), default=None)
+            if best is None:
+                return (2, 0, best_rank(popularity, kv[0]))
+            return (1, -best, best_rank(popularity, kv[0]))
+        for card, deals in sorted(plan.items(), key=priority):
+            if not self._room():
+                return
+            best = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))[0]
+            if not self._send(format_message(card, deals, popularity.get(card), big_saving),
+                              best.get("image"), deal_buttons(best)):
+                print("  Telegram ha rifiutato l'invio: verrà ritentato più avanti.")
+                return
+            for x in deals:
+                sa[x["alert_key"]] = alert_record(x, card, x["discount"])
+            self.pending["held"].pop(card, None)
+            self.bot_state.setdefault("card_last_msg", {})[card] = int(time.time())
+            self.total += len(deals)
+            print(f"  -> Notificata: {card} ({len(deals)})")
+
+    def digest(self):
+        """Riepilogo delle carte economiche, al massimo ogni cheap_digest_every_min.
+        Se non ci stanno in un messaggio se ne mandano fino a 3; il resto
+        aspetta il prossimo riepilogo."""
+        pending = self.pending
+        every = self.notif.get("cheap_digest_every_min", 120) * 60
+        if not pending["cheap"] or time.time() - (pending.get("last_digest") or 0) < every:
+            return
+        sent_any = False
+        for _ in range(3):
+            if not pending["cheap"]:
+                break
+            text, keys = format_cheap_digest(pending["cheap"])
+            if not self.tg.send(text):
+                break
+            self.msgs += 1
+            sent_any = True
+            for key in keys:
+                x = pending["cheap"].pop(key)
+                self.sent_alerts[key] = alert_record(x, x["card"], x["discount"])
+            self.total += len(keys)
+            print(f"  -> Riepilogo carte economiche: {len(keys)} occasioni")
+            if not self.dry_run:
+                time.sleep(1)
+        if sent_any:
+            pending["last_digest"] = int(time.time())
+
+
 def main():
     dry_run = "--dry-run" in sys.argv
     ct_token = os.environ.get("CARDTRADER_TOKEN")
@@ -883,8 +1003,11 @@ def main():
           f" · sconto minimo {settings['discount']}% · solo CT Zero: {settings['ct_zero_only']}"
           f"{' · IN PAUSA' if bot_state['paused'] else ''}")
 
-    stats = {"listings": 0, "ct_zero": 0, "near": [], "wishes": {}}
-    deals_by_card = {}
+    stats = {"listings": 0, "ct_zero": 0, "near": [], "wishes": {}, "scarce": {}}
+    notifier = Notifier(tg, config, bot_state, sent_alerts, pending, popularity, dry_run)
+    purchases = load_json(PURCHASES_FILE, [])
+    poll_every = notif.get("telegram_poll_seconds", 30)
+    last_poll = time.time()
     checked = 0
     for exp_id, bp_id in queue:
         if time.time() - start > budget:
@@ -910,12 +1033,25 @@ def main():
                 # 🆕 = comparsa dopo l'ultimo controllo di questa versione
                 pid = x["alert_key"].rsplit(":", 1)[-1]
                 x["new"] = new_after is not None and pid.isdigit() and int(pid) > new_after
-            deals_by_card.setdefault(card, []).extend(deals)
         for card, hits in stats["wishes"].items():
             for x in hits:
                 pid = x["alert_key"].rsplit(":", 1)[-1]
                 x.setdefault("new", new_after is not None and pid.isdigit() and int(pid) > new_after)
+        # Si manda subito: un'occasione trovata a inizio giro non aspetta la fine
+        if found or stats["wishes"] or stats["scarce"]:
+            notifier.flush(found, stats["wishes"], stats["scarce"])
+            stats["wishes"], stats["scarce"] = {}, {}
+        # Comandi e pulsanti Telegram anche durante il giro, non solo all'inizio
+        if not dry_run and time.time() - last_poll >= poll_every:
+            last_poll = time.time()
+            if process_commands(tg, config, bot_state, sent_alerts, wishlist, purchases):
+                save_json(CONFIG_FILE, config)
     never = sum(1 for e in expansions.values() for b in e["blueprints"] if b not in scan_state["last"])
+    # le versioni tolte dalla lista carte non contano più (e si tolgono dallo stato)
+    in_index = {b for e in expansions.values() for b in e["blueprints"]}
+    for k in ("last", "count", "maxid", "val", "act"):
+        if isinstance(scan_state.get(k), dict):
+            scan_state[k] = {b: v for b, v in scan_state[k].items() if b in in_index}
     ages = [time.time() - t for t in scan_state["last"].values()]
     print(f"Versioni controllate in questo giro: {checked}/{n_bp} · mai controllate: {never} · "
           f"ultimo controllo più vecchio: {int(max(ages) / 60) if ages else 0} min fa")
@@ -926,94 +1062,13 @@ def main():
         print("ATTENZIONE: nessuna inserzione riconosciuta come CT Zero: controlla is_ct_zero() "
               "con i campi stampati sopra.")
 
-    n_found = sum(len(v) for v in deals_by_card.values())
-    print(f"Occasioni da notificare: {n_found} su {len(deals_by_card)} carte")
-    sent_msgs = 0
-    total = 0
-    max_msgs = notif.get("max_messages_per_run", 30)
+    print(f"Occasioni trovate in questo giro: {notifier.found} (mandate subito, appena trovate)")
     if bot_state["paused"]:
         print("Bot in pausa: nessuna notifica inviata.")
     else:
-        # Prima la lista desideri (sempre subito)
-        for card, hits in sorted(stats["wishes"].items()):
-            if sent_msgs >= max_msgs:
-                break
-            best = sorted(hits, key=lambda h: h["price"])[0]
-            if not tg.send(format_wish_message(card, hits), image_url=best.get("image"),
-                           buttons=deal_buttons(best)):
-                break
-            for h in hits:
-                sent_alerts[h["alert_key"]] = alert_record(h, card, 0)
-            sent_msgs += 1
-            print(f"  -> Desiderio notificato: {card} ({len(hits)})")
-            if not dry_run:
-                time.sleep(1)
-
-        # Poi le copie appena caricate di carte con poche/nessun'altra inserzione
-        silenced = silenced_cards(bot_state)
-        for card, items in sorted(stats["scarce"].items(), key=lambda kv: best_rank(popularity, kv[0])):
-            if sent_msgs >= max_msgs:
-                break
-            items = [x for x in items if "w" + x["alert_key"][1:] not in sent_alerts]
-            if card.lower() in silenced or not items:
-                continue
-            best = min(items, key=lambda x: x["price"])
-            if not tg.send(format_scarce_message(card, items, popularity.get(card)), image_url=best.get("image"),
-                           buttons=deal_buttons(best)):
-                break
-            for x in items:
-                sent_alerts[x["alert_key"]] = alert_record(x, card, 0)
-            sent_msgs += 1
-            total += len(items)
-            print(f"  -> Nuovo caricamento (poche inserzioni): {card} ({len(items)})")
-            if not dry_run:
-                time.sleep(1)
-
-        big_saving = config["deal_criteria"].get("big_saving_eur", 0)
-        plan = plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, time.time())
-        print(f"Da mandare subito: {len(plan)} carte · in attesa: {len(pending['cheap'])} economiche, "
-              f"{sum(len(v) for v in pending['held'].values())} di carte già avvisate da poco")
-
-        def priority(kv):
-            # prima le occasioni 🔥 (risparmio più alto), poi gli sconti "credibili"
-            # più alti, in fondo quelli sospetti
-            big = max((x["ref"] - x["price"] for x in kv[1] if is_big(x, big_saving)), default=None)
-            if big is not None:
-                return (0, -big, best_rank(popularity, kv[0]))
-            best = max((x["discount"] for x in kv[1] if x["discount"] < SUSPICIOUS_DISCOUNT), default=None)
-            if best is None:
-                return (2, 0, best_rank(popularity, kv[0]))
-            return (1, -best, best_rank(popularity, kv[0]))
-        for card, deals in sorted(plan.items(), key=priority):
-            if sent_msgs >= max_msgs:
-                print(f"  Limite di {max_msgs} messaggi raggiunto: il resto al prossimo giro.")
-                break
-            best = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))[0]
-            if not tg.send(format_message(card, deals, popularity.get(card), big_saving),
-                           image_url=best.get("image"), buttons=deal_buttons(best)):
-                print("  Telegram ha rifiutato l'invio: il resto verrà ritentato al prossimo giro.")
-                break
-            for x in deals:
-                sent_alerts[x["alert_key"]] = alert_record(x, card, x["discount"])
-            pending["held"].pop(card, None)
-            bot_state.setdefault("card_last_msg", {})[card] = int(time.time())
-            sent_msgs += 1
-            total += len(deals)
-            print(f"  -> Notificata: {card} ({len(deals)})")
-            if not dry_run:
-                time.sleep(1)
-
-        # Riepilogo delle carte economiche, al massimo ogni cheap_digest_every_min
-        every = notif.get("cheap_digest_every_min", 120) * 60
-        if pending["cheap"] and time.time() - (pending.get("last_digest") or 0) >= every:
-            text = format_cheap_digest(pending["cheap"])
-            if tg.send(text):
-                for key, x in pending["cheap"].items():
-                    sent_alerts[key] = alert_record(x, x["card"], x["discount"])
-                total += len(pending["cheap"])
-                print(f"  -> Riepilogo carte economiche: {len(pending['cheap'])} occasioni")
-                pending["cheap"] = {}
-                pending["last_digest"] = int(time.time())
+        # occasioni trattenute la cui attesa è finita durante il giro
+        notifier.flush({}, {}, {})
+        notifier.digest()
 
         summary_cfg = config.get("daily_summary", {})
         if (summary_cfg and bot_state.get("last_summary_date") != today()
@@ -1031,8 +1086,10 @@ def main():
         save_json(BOT_STATE_FILE, bot_state)
         save_json(SCAN_STATE_FILE, scan_state, compact=True)
         save_json(PENDING_FILE, pending, compact=True)
+        save_json(WISHLIST_FILE, wishlist)
+        save_json(PURCHASES_FILE, purchases)
     print(f"Scansione completata in {round(time.time() - start)}s. "
-          f"Messaggi: {sent_msgs}, occasioni notificate: {total}.")
+          f"Messaggi: {notifier.msgs}, occasioni notificate: {notifier.total}.")
 
 
 if __name__ == "__main__":
