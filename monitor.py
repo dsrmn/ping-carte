@@ -1047,6 +1047,7 @@ def main():
     signal.signal(signal.SIGTERM, stop_on_sigterm)
     try:
         buf, buf_card = {}, None
+        errors_in_a_row = 0
 
         def flush_buf():
             if buf or stats["wishes"] or stats["scarce"]:
@@ -1066,7 +1067,13 @@ def main():
                 products = client.get_marketplace_products(int(bp_id), language="en")
             except Exception as e:
                 print(f"  ! Errore inserzioni {exp['blueprints'][bp_id]['name']} ({exp['name']}): {e}")
+                errors_in_a_row += 1
+                if errors_in_a_row >= 15:
+                    # token scaduto o Cardtrader giù: meglio fallire (arriva l'avviso
+                    # su Telegram) che girare a vuoto risultando "riuscito"
+                    raise SystemExit(f"Cardtrader non risponde: {errors_in_a_row} errori di fila ({e})")
                 continue
+            errors_in_a_row = 0
             checked += 1
             prev_max = scan_state.get("maxid", {}).get(bp_id)
             # "nuova" = id più alto di quelli visti all'ultimo controllo; se la

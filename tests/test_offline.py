@@ -503,3 +503,19 @@ q = [("A", "1"), ("A", "2"), ("A", "3"), ("A", "4")]
 assert monitor.group_by_card(q, exps_g, 4) == [("A", "1"), ("A", "3"), ("A", "2"), ("A", "4")]
 assert monitor.group_by_card(q, exps_g, 2) == q       # la parte oltre il giro non si tocca
 print("CODA RAGGRUPPATA PER CARTA OK")
+
+# --- Cardtrader che risponde solo errori: il giro fallisce (e parte l'avviso)
+def always_401(self, bp, language="en"):
+    raise RuntimeError("401 Unauthorized")
+FakeCT.get_marketplace_products = always_401
+ss = json.load(open("scan_state.json")); ss["last"] = {}; json.dump(ss, open("scan_state.json", "w"))
+big_idx = json.load(open("cards_index.json"))
+big_idx["expansions"]["100"]["blueprints"].update({str(900 + i): {"name": f"Carta {i}"} for i in range(20)})
+json.dump(big_idx, open("cards_index.json", "w"))
+try:
+    monitor.main()
+    raise AssertionError("doveva fallire")
+except SystemExit as e:
+    assert "errori di fila" in str(e), e
+FakeCT.get_marketplace_products = orig_get
+print("CARDTRADER IN ERRORE: GIRO FALLITO OK")

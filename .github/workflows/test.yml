@@ -1,0 +1,23 @@
+name: Test
+
+# Prove offline (nessuna chiamata a Cardtrader o Telegram) a ogni modifica del codice.
+on:
+  push:
+    paths: ["**.py", "config.json", "requirements.txt", ".github/workflows/test.yml"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyflakes
+      - name: Controllo errori nel codice
+        run: python -m pyflakes *.py tests/*.py
+      - name: Prove offline
+        run: python tests/test_offline.py
