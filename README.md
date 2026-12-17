@@ -137,4 +137,9 @@ Il ramo principale contiene solo codice, configurazione e indice carte.
 
 Secrets necessari: `CARDTRADER_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 
-Test senza rete: `python tests/test_offline.py`
+Test senza rete: `python tests/test_offline.py` (partono da soli su GitHub a ogni
+modifica del codice, workflow "Test").
+
+Se Cardtrader risponde solo errori (15 di fila, per esempio token scaduto) il
+giro si ferma come fallito e arriva l'avviso su Telegram. Se un giro si
+interrompe a metà, gli stati vengono salvati comunque.
