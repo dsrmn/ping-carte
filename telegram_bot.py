@@ -26,6 +26,7 @@ Uso dal workflow:  python telegram_bot.py   (elabora i comandi in attesa)
 import html
 import os
 import sys
+import time
 
 import requests
 
@@ -72,7 +73,13 @@ class Telegram:
         self.dry_run = dry_run
 
     def _call(self, method, **payload):
-        resp = requests.post(API.format(token=self.token, method=method), json=payload, timeout=30)
+        url = API.format(token=self.token, method=method)
+        try:
+            resp = requests.post(url, json=payload, timeout=30)
+        except requests.ConnectionError:
+            # connessione caduta (capita ogni tanto): un secondo tentativo
+            time.sleep(2)
+            resp = requests.post(url, json=payload, timeout=30)
         return resp
 
     def send(self, text, image_url=None, buttons=None):
