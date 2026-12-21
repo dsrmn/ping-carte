@@ -1,7 +1,7 @@
 {
  "version": 4,
- "fingerprint": "ff4bd819d3e2",
- "built_at": "2026-12-14T20:02:24+00:00",
+ "fingerprint": "2c3d731e443d",
+ "built_at": "2026-12-21T11:17:52+00:00",
  "missing": [],
  "expansions": {
   "1016": {
@@ -1058,12 +1058,6 @@
      "number": "021ul",
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/72540/show_thestalos-the-firestorm-monarch-rise-of-destiny-72540.jpg"
-    },
-    "72561": {
-     "name": "Mokey Mokey King",
-     "number": "036",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/72561/show_mokey-mokey-king-rise-of-destiny.jpg"
     },
     "72575": {
      "name": "Monster Reincarnation",
@@ -2395,12 +2389,6 @@
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/63921/show_thestalos-the-firestorm-monarch-dark-revelation-3.jpg"
     },
-    "63936": {
-     "name": "Mokey Mokey King",
-     "number": "096",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/63936/show_mokey-mokey-king-dark-revelation-3.jpg"
-    },
     "63945": {
      "name": "Monster Reincarnation",
      "number": "105",
@@ -2512,6 +2500,12 @@
    "code": "cp02",
    "release": "2007-02-06",
    "blueprints": {
+    "62834": {
+     "name": "Magical Stone Excavation",
+     "number": "001",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/62834/show_magical-stone-excavation-champion-pack-game-two.jpg"
+    },
     "62838": {
      "name": "Smashing Ground",
      "number": "005",
@@ -3249,12 +3243,6 @@
      "number": "021",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66062/show_armageddon-knight-phantom-darkness.jpg"
-    },
-    "66067": {
-     "name": "Gigaplant",
-     "number": "026",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/66067/show_gigaplant-phantom-darkness.jpg"
     },
     "66072": {
      "name": "Gladiator Beast Darius",
@@ -4104,6 +4092,12 @@
    "code": "sdzw",
    "release": "2008-10-21",
    "blueprints": {
+    "77538": {
+     "name": "Magical Stone Excavation",
+     "number": "020",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/77538/show_magical-stone-excavation-structure-deck-zombie-world.jpg"
+    },
     "77539": {
      "name": "Waboku",
      "number": "036",
@@ -5676,6 +5670,12 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81222/show_chaos-sorcerer-turbo-pack-booster-two.jpg"
     },
+    "81226": {
+     "name": "Magical Stone Excavation",
+     "number": "008",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81226/show_magical-stone-excavation-turbo-pack-booster-two.jpg"
+    },
     "81227": {
      "name": "Beckoning Light",
      "number": "005",
@@ -6585,6 +6585,12 @@
      "number": "026",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/77359/show_foolish-burial-structure-deck-marik.jpg"
+    },
+    "77360": {
+     "name": "Magical Stone Excavation",
+     "number": "027",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/77360/show_magical-stone-excavation-structure-deck-marik.jpg"
     },
     "77361": {
      "name": "Allure of Darkness",
@@ -8188,6 +8194,18 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75919/show_photon-thrasher-order-of-chaos.jpg"
     },
+    "75959": {
+     "name": "Number 12: Crimson Shadow Armor Ninja",
+     "number": "042",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/75959/show_number-12-crimson-shadow-armor-ninja-order-of-chaos.jpg"
+    },
+    "75960": {
+     "name": "Number 12: Crimson Shadow Armor Ninja",
+     "number": "042ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/75960/show_number-12-crimson-shadow-armor-ninja-ultimate-rare-order-of-chaos.png"
+    },
     "76022": {
      "name": "Wind-Up Arsenal Zenmaioh",
      "number": "098sec",
@@ -8309,6 +8327,12 @@
      "number": "029",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/70904/show_book-of-moon-structure-deck-dragons-collide.jpg"
+    },
+    "70905": {
+     "name": "Magical Stone Excavation",
+     "number": "030",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/70905/show_magical-stone-excavation-structure-deck-dragons-collide.jpg"
     },
     "70909": {
      "name": "D.D.R. - Different Dimension Reincarnation",
@@ -10278,12 +10302,6 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86666/show_abyss-sphere-ultra-rare-abyss-rising.png"
     },
-    "86669": {
-     "name": "Memory of an Adversary",
-     "number": "075",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/86669/show_memory-of-an-adversary-abyss-rising.jpg"
-    },
     "86679": {
      "name": "Abyss Dweller",
      "number": "084",
@@ -10571,6 +10589,18 @@
    "code": "sdok",
    "release": "2013-02-08",
    "blueprints": {
+    "74626": {
+     "name": "Fire King High Avatar Garunix",
+     "number": "001",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/74626/show_fire-king-high-avatar-garunix-structure-deck-onslaught-of-the-fire-kings.jpg"
+    },
+    "74647": {
+     "name": "Onslaught of the Fire Kings",
+     "number": "022",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/74647/show_onslaught-of-the-fire-kings-structure-deck-onslaught-of-the-fire-kings.jpg"
+    },
     "74652": {
      "name": "Pot of Duality",
      "number": "027",
@@ -10619,6 +10649,18 @@
      "number": "9st",
      "rarity": "Starfoil Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73662/show_kagetokage-star-pack-2013-73662.jpg"
+    },
+    "73703": {
+     "name": "Number 12: Crimson Shadow Armor Ninja",
+     "number": "30st",
+     "rarity": "Starfoil Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73703/show_number-12-crimson-shadow-armor-ninja-star-pack-2013.jpg"
+    },
+    "73704": {
+     "name": "Number 12: Crimson Shadow Armor Ninja",
+     "number": "030",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73704/show_number-12-crimson-shadow-armor-ninja-star-pack-2013-73704.jpg"
     },
     "73743": {
      "name": "One for One",
@@ -11287,18 +11329,6 @@
      "rarity": "Mosaic Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73048/show_threatening-roar-battle-pack-2-war-of-the-giants-73048.jpg"
     },
-    "73103": {
-     "name": "Memory of an Adversary",
-     "number": "212m",
-     "rarity": "Mosaic Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/73103/show_memory-of-an-adversary-battle-pack-2-war-of-the-giants.jpg"
-    },
-    "73104": {
-     "name": "Memory of an Adversary",
-     "number": "212",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/73104/show_memory-of-an-adversary-battle-pack-2-war-of-the-giants-73104.jpg"
-    },
     "73109": {
      "name": "Breakthrough Skill",
      "number": "215",
@@ -11529,6 +11559,12 @@
      "number": "093sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75713/show_coach-soldier-wolfbark-judgment-of-the-light.jpg"
+    },
+    "75715": {
+     "name": "Fire King Avatar Yaksha",
+     "number": "095",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/75715/show_fire-king-avatar-yaksha-judgment-of-the-light.jpg"
     }
    }
   },
@@ -11815,6 +11851,12 @@
      "number": "078sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/76826/show_bottomless-trap-hole-legendary-collection-4-mega-pack.jpg"
+    },
+    "76875": {
+     "name": "Magical Stone Excavation",
+     "number": "127",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/76875/show_magical-stone-excavation-legendary-collection-4-mega-pack.jpg"
     },
     "76878": {
      "name": "Mirror Force",
@@ -12648,12 +12690,6 @@
      "number": "014",
      "rarity": "Gold Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/83876/show_dynatherium-premium-gold.jpg"
-    },
-    "83878": {
-     "name": "Beelze of the Diabolic Dragons",
-     "number": "016",
-     "rarity": "Gold Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/83878/show_beelze-of-the-diabolic-dragons-premium-gold.jpg"
     },
     "83887": {
      "name": "Number 82: Heartlandraco",
@@ -13984,6 +14020,12 @@
      "number": "119sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/84455/show_coach-soldier-wolfbark-2014-mega-tins-mega-pack.jpg"
+    },
+    "84457": {
+     "name": "Fire King Avatar Yaksha",
+     "number": "121",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/84457/show_fire-king-avatar-yaksha-2014-mega-tins-mega-pack.jpg"
     },
     "84470": {
      "name": "Mythic Tree Dragon",
@@ -15510,6 +15552,12 @@
      "number": "027",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73896/show_jinzo-duelist-pack-battle-city.jpg"
+    },
+    "73904": {
+     "name": "Magical Stone Excavation",
+     "number": "035",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73904/show_magical-stone-excavation-duelist-pack-battle-city.jpg"
     },
     "73905": {
      "name": "Malevolent Catastrophe",
@@ -17569,12 +17617,6 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/79451/show_ancient-fairy-dragon-legendary-collection-kaiba-mega-pack.jpg"
     },
-    "79452": {
-     "name": "Beelze of the Diabolic Dragons",
-     "number": "071sec",
-     "rarity": "Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/79452/show_beelze-of-the-diabolic-dragons-legendary-collection-kaiba-mega-pack.jpg"
-    },
     "79456": {
      "name": "Dragon Shrine",
      "number": "075sec",
@@ -18072,11 +18114,11 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/64935/show_soul-charge-legendary-hero-decks.jpg"
     },
-    "64936": {
-     "name": "Beelze of the Diabolic Dragons",
-     "number": "036",
+    "64940": {
+     "name": "Magical Stone Excavation",
+     "number": "024",
      "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/64936/show_beelze-of-the-diabolic-dragons-legendary-hero-decks.jpg"
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/64940/show_magical-stone-excavation-legendary-hero-decks.jpg"
     },
     "64942": {
      "name": "Forbidden Lance",
@@ -18200,6 +18242,12 @@
      "number": "051sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81507/show_gold-sarcophagus-hidden-summoners.jpg"
+    },
+    "81511": {
+     "name": "Onslaught of the Fire Kings",
+     "number": "055",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81511/show_onslaught-of-the-fire-kings-hidden-summoners.jpg"
     },
     "81515": {
      "name": "Rivalry of Warlords",
@@ -18874,12 +18922,6 @@
      "rarity": "Oversized",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/108022/show_stardust-dragon-duel-overload.jpg"
     },
-    "108087": {
-     "name": "Gigaplant",
-     "number": "062",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/108087/show_gigaplant-duel-overload.jpg"
-    },
     "108088": {
      "name": "Swap Frog",
      "number": "063",
@@ -19033,6 +19075,12 @@
      "number": "026",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/133319/show_allure-of-darkness-speed-duel-starter-decks-twisted-nightmares.png"
+    },
+    "133359": {
+     "name": "Magical Stone Excavation",
+     "number": "002",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/133359/show_magical-stone-excavation-speed-duel-starter-decks-twisted-nightmares.jpg"
     }
    }
   },
@@ -22457,6 +22505,24 @@
      "number": "038",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/269936/show_solemn-judgment-common-structure-deck-fire-kings.jpg"
+    },
+    "269950": {
+     "name": "Onslaught of the Fire Kings",
+     "number": "026",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/269950/show_onslaught-of-the-fire-kings-common-structure-deck-fire-kings.jpg"
+    },
+    "269953": {
+     "name": "Fire King Avatar Yaksha",
+     "number": "006",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/269953/show_fire-king-avatar-yaksha-common-structure-deck-fire-kings.jpg"
+    },
+    "269957": {
+     "name": "Fire King High Avatar Garunix",
+     "number": "046",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/269957/show_fire-king-high-avatar-garunix-common-structure-deck-fire-kings.jpg"
     }
    }
   },
@@ -22895,12 +22961,6 @@
      "number": "A02",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/282616/show_elemental-hero-neos-alius-common-speed-duel-gx-midterm-destruction.jpg"
-    },
-    "282617": {
-     "name": "Mokey Mokey King",
-     "number": "E08",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/282617/show_mokey-mokey-king-common-speed-duel-gx-midterm-destruction.jpg"
     },
     "282618": {
      "name": "Mystical Space Typhoon",
@@ -26773,6 +26833,18 @@
      "rarity": "Quarter Century Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/329127/show_starliege-paladynamo-quarter-century-secret-rare-quarter-century-stampede.webp"
     },
+    "329128": {
+     "name": "Fire King High Avatar Garunix",
+     "number": "194psec",
+     "rarity": "Platinum Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/329128/show_fire-king-high-avatar-garunix-platinum-secret-rare-quarter-century-stampede.webp"
+    },
+    "329129": {
+     "name": "Fire King High Avatar Garunix",
+     "number": "194qsec",
+     "rarity": "Quarter Century Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/329129/show_fire-king-high-avatar-garunix-quarter-century-secret-rare-quarter-century-stampede.jpg"
+    },
     "329136": {
      "name": "Brotherhood of the Fire Fist - Bear",
      "number": "198psec",
@@ -27210,12 +27282,6 @@
      "rarity": "Starlight Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/348580/show_starlight-road-starlight-rare-2025-mega-tin-mega-pack(2).jpg"
     },
-    "348581": {
-     "name": "Beelze of the Diabolic Dragons",
-     "number": "023",
-     "rarity": "Starlight Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/348581/show_beelze-of-the-diabolic-dragons-starlight-rare-2025-mega-tin-mega-pack(2).jpg"
-    },
     "348688": {
      "name": "Dark Hole",
      "number": "130",
@@ -27537,12 +27603,6 @@
      "number": "070",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/353964/show_ancient-fairy-dragon-secret-rare-2020-legendary-collection-kaiba-2025-reprint.jpg"
-    },
-    "353965": {
-     "name": "Beelze of the Diabolic Dragons",
-     "number": "071",
-     "rarity": "Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/353965/show_beelze-of-the-diabolic-dragons-secret-rare-2020-legendary-collection-kaiba-2025-reprint.jpg"
     },
     "353969": {
      "name": "Dragon Shrine",
