@@ -388,6 +388,38 @@ assert sorted(x["alert_key"] for x in plan2["Dark Hole"]) == ["9:1", "9:5"], pla
 # venduta nel frattempo (versione ricontrollata e inserzione sparita): tolta
 monitor.clean_pending(pend, {"9": {"1"}}, 2000, 24)
 assert pend["cheap"] == {} and "9:1" in pend["held"]["Dark Hole"], pend
+# limite di messaggi raggiunto o Telegram che rifiuta: le occasioni non mandate
+# restano in attesa e partono al prossimo invio (prima si perdevano)
+class TgFinto:
+    def __init__(self, ok=True): self.ok, self.sent = ok, []
+    def send(self, text, image_url=None, buttons=None):
+        if self.ok: self.sent.append(text)
+        return self.ok
+def dl(key, price, ref):
+    return deal(key, price, ref, number=None, rarity=None, ref_is_history=False, n_listings=5,
+                cheaper_than=None, first_edition=True, seller="s", country="US", image=None)
+cfg_l = {"notifications": {"max_messages_per_run": 1, "card_cooldown_min": 180, "cheap_below_eur": 1.5},
+         "deal_criteria": {"big_saving_eur": 10}}
+pend_l, sa_l, bs_l = {"cheap": {}, "held": {}}, {}, {"paused": False}
+tg_l = TgFinto()
+nt = monitor.Notifier(tg_l, cfg_l, bs_l, sa_l, pend_l, {}, True)
+nt.flush({"Dark Hole": [dl("9:1", 3.0, 6.0)], "Mirror Force": [dl("8:1", 4.0, 6.0)]}, {}, {})
+assert len(tg_l.sent) == 1 and "9:1" in sa_l, (tg_l.sent, sa_l)
+assert "8:1" in pend_l["held"]["Mirror Force"] and "8:1" not in sa_l, pend_l
+nt2 = monitor.Notifier(tg_l, cfg_l, bs_l, sa_l, pend_l, {}, True)   # giro dopo
+nt2.flush({}, {}, {})
+assert len(tg_l.sent) == 2 and "8:1" in sa_l and "Mirror Force" not in pend_l["held"], (pend_l, sa_l)
+# Telegram rifiuta: niente segnato come mandato, tutto in attesa (anche la 🔥)
+pend_f, sa_f = {"cheap": {}, "held": {}}, {}
+bs_f = {"paused": False, "card_last_msg": {"Dark Hole": int(__import__("time").time())}}
+monitor.Notifier(TgFinto(ok=False), cfg_l, bs_f, sa_f, pend_f, {}, True).flush(
+    {"Dark Hole": [dl("9:3", 20.0, 40.0)]}, {}, {})
+assert sa_f == {} and "9:3" in pend_f["held"]["Dark Hole"], pend_f
+# la 🔥 trattenuta parte subito anche se la carta è in attesa
+tg_ok = TgFinto()
+monitor.Notifier(tg_ok, cfg_l, bs_f, sa_f, pend_f, {}, True).flush({}, {}, {})
+assert len(tg_ok.sent) == 1 and "9:3" in sa_f, (tg_ok.sent, pend_f)
+print("OCCASIONI NON MANDATE: RESTANO IN ATTESA OK")
 txt, dkeys = monitor.format_cheap_digest({"9:2": deal("9:2", 0.5, 1.0, card="Dark Hole"),
                                    "9:4": deal("9:4", 0.6, 1.0, card="Dark Hole"),
                                    "6:1": deal("6:1", 0.2, 0.5, card="Fissure")})
@@ -519,3 +551,12 @@ except SystemExit as e:
     assert "errori di fila" in str(e), e
 FakeCT.get_marketplace_products = orig_get
 print("CARDTRADER IN ERRORE: GIRO FALLITO OK")
+
+# --- Retry-After di Cardtrader: numeri decimali o date non fanno fallire la richiesta
+import cardtrader_api  # noqa: E402
+assert cardtrader_api.retry_after_seconds("7") == 7
+assert cardtrader_api.retry_after_seconds("1.5") == 1.5
+assert cardtrader_api.retry_after_seconds("Wed, 21 Oct 2026 07:28:00 GMT") == 10
+assert cardtrader_api.retry_after_seconds(None) == 10
+assert cardtrader_api.retry_after_seconds("3600") == 60
+print("RETRY-AFTER OK")

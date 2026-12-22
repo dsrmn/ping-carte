@@ -549,7 +549,10 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
     for card, held in list(pending["held"].items()):
         if card.lower() in silenced:
             continue
-        if card not in last_msg or nowt - last_msg[card] >= cooldown or card in plan:
+        # (🔥 e ribassi finiscono qui solo se un invio precedente non è riuscito:
+        # partono subito anche durante l'attesa, come la prima volta)
+        urgent = any(is_big(x, big_saving) or x.get("cheaper_than") for x in held.values())
+        if card not in last_msg or nowt - last_msg[card] >= cooldown or card in plan or urgent:
             known = {x["alert_key"] for x in plan.get(card, [])}
             plan.setdefault(card, []).extend(x for k, x in held.items() if k not in known)
     return plan
@@ -889,13 +892,16 @@ class Notifier:
             if best is None:
                 return (2, 0, best_rank(popularity, kv[0]))
             return (1, -best, best_rank(popularity, kv[0]))
-        for card, deals in sorted(plan.items(), key=priority):
+        ordered = sorted(plan.items(), key=priority)
+        for i, (card, deals) in enumerate(ordered):
             if not self._room():
+                self._keep_for_later(ordered[i:])
                 return
             best = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))[0]
             if not self._send(format_message(card, deals, popularity.get(card), big_saving),
                               best.get("image"), deal_buttons(best)):
                 print("  Telegram ha rifiutato l'invio: verrà ritentato più avanti.")
+                self._keep_for_later(ordered[i:])
                 return
             for x in deals:
                 sa[x["alert_key"]] = alert_record(x, card, x["discount"])
@@ -903,6 +909,17 @@ class Notifier:
             self.bot_state.setdefault("card_last_msg", {})[card] = int(time.time())
             self.total += len(deals)
             print(f"  -> Notificata: {card} ({len(deals)})")
+
+    def _keep_for_later(self, cards):
+        """Occasioni non mandate (limite di messaggi del giro raggiunto o
+        Telegram che rifiuta): restano in attesa in pending["held"] e partono
+        al prossimo invio, invece di perdersi fino al prossimo controllo
+        di quella versione (che può arrivare ore dopo). Le vendute o troppo
+        vecchie le toglie clean_pending come le altre attese."""
+        for card, deals in cards:
+            held = self.pending["held"].setdefault(card, {})
+            for x in deals:
+                held.setdefault(x["alert_key"], x)
 
     def digest(self):
         """Riepilogo delle carte economiche, al massimo ogni cheap_digest_every_min.
