@@ -82,7 +82,7 @@ class Telegram:
             resp = requests.post(url, json=payload, timeout=30)
         return resp
 
-    def send(self, text, image_url=None, buttons=None):
+    def send(self, text, image_url=None, buttons=None, _retry=True):
         """True se inviato (o in dry-run). Con image_url Telegram mostra una
         piccola anteprima dell'immagine accanto al testo; buttons è una lista
         di (testo, dati) per i pulsanti sotto il messaggio."""
@@ -104,6 +104,14 @@ class Telegram:
         except requests.RequestException as e:
             print(f"  ! Errore invio Telegram: {e}")
             return False
+        if resp.status_code == 429 and _retry:
+            # troppi messaggi: aspetta quanto chiede Telegram (al massimo 60 s) e riprova una volta
+            try:
+                wait = float(resp.json()["parameters"]["retry_after"])
+            except (ValueError, KeyError, TypeError):
+                wait = 5
+            time.sleep(min(max(wait, 1), 60))
+            return self.send(text, image_url, buttons, _retry=False)
         if resp.status_code == 400 and image_url:
             # anteprima rifiutata (es. immagine non raggiungibile): riprova senza
             print(f"  ! Anteprima immagine rifiutata, invio senza: {resp.text[:120]}")

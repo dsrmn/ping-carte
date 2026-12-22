@@ -46,6 +46,7 @@ CONDITION_ORDER = ["Mint", "Near Mint", "Slightly Played", "Moderately Played", 
 CONDITION_SHORT = {"Mint": "M", "Near Mint": "NM", "Slightly Played": "SP",
                    "Moderately Played": "MP", "Played": "PL", "Poor": "PO"}
 MAX_LISTINGS_PER_MESSAGE = 5
+MAX_SEND_FAILS = 3  # invii Telegram rifiutati di fila dopo cui si aspetta il prossimo invio
 SUSPICIOUS_DISCOUNT = 80  # oltre questo sconto il riferimento è probabilmente falsato
 # Emoji della condizione nei messaggi
 CONDITION_EMOJI = {"Mint": "✅", "Near Mint": "✅", "Slightly Played": "🟢", "Moderately Played": "🟠"}
@@ -509,10 +510,12 @@ def clean_pending(pending, seen_ids, nowt, max_hours):
             return False
         return nowt - x.get("_t", nowt) <= max_hours * 3600
     pending["cheap"] = {k: x for k, x in pending["cheap"].items() if keep(k, x)}
-    for card in list(pending["held"]):
-        pending["held"][card] = {k: x for k, x in pending["held"][card].items() if keep(k, x)}
-        if not pending["held"][card]:
-            del pending["held"][card]
+    for kind in ("held", "wishes", "scarce"):
+        group = pending.setdefault(kind, {})
+        for card in list(group):
+            group[card] = {k: x for k, x in group[card].items() if keep(k, x)}
+            if not group[card]:
+                del group[card]
 
 
 def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, nowt):
@@ -549,7 +552,10 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
     for card, held in list(pending["held"].items()):
         if card.lower() in silenced:
             continue
-        if card not in last_msg or nowt - last_msg[card] >= cooldown or card in plan:
+        # (🔥 e ribassi finiscono qui solo se un invio precedente non è riuscito:
+        # partono subito anche durante l'attesa, come la prima volta)
+        urgent = any(is_big(x, big_saving) or x.get("cheaper_than") for x in held.values())
+        if card not in last_msg or nowt - last_msg[card] >= cooldown or card in plan or urgent:
             known = {x["alert_key"] for x in plan.get(card, [])}
             plan.setdefault(card, []).extend(x for k, x in held.items() if k not in known)
     return plan
@@ -825,7 +831,7 @@ class Notifier:
         self.notif = config.get("notifications", {})
         self.max_msgs = self.notif.get("max_messages_per_run", 30)
         self.big_saving = config["deal_criteria"].get("big_saving_eur", 0)
-        self.msgs = self.total = self.found = 0
+        self.msgs = self.total = self.found = self.fails = 0
         self.limit_said = False
 
     def _room(self):
@@ -838,6 +844,7 @@ class Notifier:
 
     def _send(self, text, image_url=None, buttons=None):
         ok = self.tg.send(text, image_url=image_url, buttons=buttons)
+        self.fails = 0 if ok else self.fails + 1
         if ok:
             self.msgs += 1
             if not self.dry_run:
@@ -849,13 +856,17 @@ class Notifier:
         if self.bot_state["paused"]:
             return
         sa, popularity = self.sent_alerts, self.popularity
+        self.fails = 0
+        # Desideri e copie nuove rimasti fuori da un invio precedente (limite di
+        # messaggi o Telegram che rifiuta) si uniscono a quelli appena trovati
+        wishes, scarce = self._with_pending("wishes", wishes), self._with_pending("scarce", scarce)
         # Prima la lista desideri
         for card, hits in sorted(wishes.items()):
-            if not self._room():
-                return
             best = sorted(hits, key=lambda h: h["price"])[0]
-            if not self._send(format_wish_message(card, hits), best.get("image"), deal_buttons(best)):
-                return
+            if not self._can_send() or not self._send(format_wish_message(card, hits), best.get("image"),
+                                                      deal_buttons(best)):
+                self._keep("wishes", card, hits)
+                continue
             for h in hits:
                 sa[h["alert_key"]] = alert_record(h, card, 0)
             print(f"  -> Desiderio notificato: {card} ({len(hits)})")
@@ -865,12 +876,11 @@ class Notifier:
             items = [x for x in items if "w" + x["alert_key"][1:] not in sa]
             if card.lower() in silenced or not items:
                 continue
-            if not self._room():
-                return
             best = min(items, key=lambda x: x["price"])
-            if not self._send(format_scarce_message(card, items, popularity.get(card)), best.get("image"),
-                              deal_buttons(best)):
-                return
+            if not self._can_send() or not self._send(format_scarce_message(card, items, popularity.get(card)),
+                                                      best.get("image"), deal_buttons(best)):
+                self._keep("scarce", card, items)
+                continue
             for x in items:
                 sa[x["alert_key"]] = alert_record(x, card, 0)
             self.total += len(items)
@@ -890,19 +900,45 @@ class Notifier:
                 return (2, 0, best_rank(popularity, kv[0]))
             return (1, -best, best_rank(popularity, kv[0]))
         for card, deals in sorted(plan.items(), key=priority):
-            if not self._room():
-                return
+            if not self._can_send():
+                self._keep("held", card, deals)
+                continue
             best = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))[0]
             if not self._send(format_message(card, deals, popularity.get(card), big_saving),
                               best.get("image"), deal_buttons(best)):
                 print("  Telegram ha rifiutato l'invio: verrà ritentato più avanti.")
-                return
+                self._keep("held", card, deals)
+                continue
             for x in deals:
                 sa[x["alert_key"]] = alert_record(x, card, x["discount"])
             self.pending["held"].pop(card, None)
             self.bot_state.setdefault("card_last_msg", {})[card] = int(time.time())
             self.total += len(deals)
             print(f"  -> Notificata: {card} ({len(deals)})")
+
+    def _can_send(self):
+        """C'è ancora posto nel giro e Telegram non sta rifiutando tutto. Un
+        rifiuto isolato non ferma gli altri messaggi; dopo MAX_SEND_FAILS di
+        fila si smette e si riprova al prossimo invio."""
+        return self.fails < MAX_SEND_FAILS and self._room()
+
+    def _keep(self, kind, card, items):
+        """Mette in attesa quello che non è partito (limite di messaggi del
+        giro o Telegram che rifiuta) invece di perderlo. Vendute e troppo
+        vecchie le toglie clean_pending come le altre attese."""
+        group = self.pending.setdefault(kind, {}).setdefault(card, {})
+        for x in items:
+            x.setdefault("_t", int(time.time()))
+            group.setdefault(x["alert_key"], x)
+
+    def _with_pending(self, kind, found):
+        """{carta: [inserzioni]} unendo quelle in attesa a quelle nuove (se la
+        stessa inserzione c'è in entrambe vale la più recente)."""
+        merged = {card: dict(items) for card, items in self.pending.get(kind, {}).items()}
+        self.pending[kind] = {}
+        for card, items in found.items():
+            merged.setdefault(card, {}).update((x["alert_key"], x) for x in items)
+        return {card: list(items.values()) for card, items in merged.items() if items}
 
     def digest(self):
         """Riepilogo delle carte economiche, al massimo ogni cheap_digest_every_min.
