@@ -581,6 +581,16 @@ except SystemExit as e:
 FakeCT.get_marketplace_products = orig_get
 print("CARDTRADER IN ERRORE: GIRO FALLITO OK")
 
+# --- inserzioni a 0 € o senza prezzo: scartate, il giro continua
+def all_zero(self, bp, language="en"):
+    bad = prod(9011, bp, 5); bad["price"]["cents"] = None
+    return [prod(9000 + i, bp, 0) for i in range(4)] + [prod(9010, bp, 5), bad]
+FakeCT.get_marketplace_products = all_zero
+ss = json.load(open("scan_state.json")); ss["last"] = {}; json.dump(ss, open("scan_state.json", "w"))
+monitor.main()
+FakeCT.get_marketplace_products = orig_get
+print("PREZZO ZERO OK")
+
 # --- Retry-After di Cardtrader: numeri decimali o date non fanno fallire la richiesta
 import cardtrader_api  # noqa: E402
 assert cardtrader_api.retry_after_seconds("7") == 7

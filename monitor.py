@@ -370,7 +370,10 @@ def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, 
         for p in products_by_bp.get(int(bp_id), []):
             price_info = p.get("price", {}) or {}
             cents = price_info.get("cents")
-            if cents is None or price_info.get("currency", "EUR") != "EUR":
+            # prezzo mancante, zero o non numerico: inserzione scartata (una
+            # copia a 0 € non è un'occasione vera e falserebbe la media)
+            if (not isinstance(cents, (int, float)) or isinstance(cents, bool) or cents <= 0
+                    or price_info.get("currency", "EUR") != "EUR"):
                 continue
             if p.get("on_vacation") or (p.get("user") or {}).get("on_vacation"):
                 continue
@@ -756,8 +759,10 @@ def update_scan_state(scan_state, bp_id, products, nowt):
     indicativo (75° percentile dei prezzi, o il massimo se sono poche),
     inserzioni nuove all'ora (dagli id più alti di quelli già visti)."""
     prev_last = scan_state["last"].get(bp_id)
-    prices = sorted((p.get("price") or {}).get("cents", 0) / 100 for p in products
-                    if (p.get("price") or {}).get("currency", "EUR") == "EUR")
+    # solo prezzi in euro validi: un prezzo mancante (None) faceva fallire il giro
+    prices = sorted(c / 100 for c in ((p.get("price") or {}).get("cents") for p in products
+                                      if (p.get("price") or {}).get("currency", "EUR") == "EUR")
+                    if isinstance(c, (int, float)) and not isinstance(c, bool) and c > 0)
     ids = [p.get("id") for p in products if isinstance(p.get("id"), int)]
     st_val, st_max, st_act = (scan_state.setdefault("val", {}), scan_state.setdefault("maxid", {}),
                               scan_state.setdefault("act", {}))
