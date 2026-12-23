@@ -31,12 +31,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Scarica gli stati (ramo "stato")
         id: stato
         continue-on-error: true
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: stato
           path: stato
@@ -49,7 +49,7 @@ jobs:
             if [ -f "$f" ]; then cp "$f" stato/; fi
           done
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -123,4 +123,12 @@ jobs:
           tree=$(git write-tree)
           commit=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
                    commit-tree "$tree" -m "Stato del bot al $(date -u +%Y-%m-%dT%H:%MZ)")
-          git push -f origin "$commit:refs/heads/stato"
+          # GitHub ogni tanto rifiuta il push con un errore suo (es. "fatal error in
+          # commit_refs_rules"): senza nuovo tentativo lo stato del giro andrebbe perso
+          for i in 1 2 3 4 5; do
+            if git push -f origin "$commit:refs/heads/stato"; then exit 0; fi
+            echo "Push dello stato fallito (tentativo $i), riprovo tra $((i * 5)) secondi..."
+            sleep $((i * 5))
+          done
+          echo "::error::Stato non salvato dopo 5 tentativi"
+          exit 1
