@@ -185,6 +185,63 @@ def cache_test(index, client):
             time.sleep(120)
 
 
+def speed_test(index, token, rates=(2, 4, 6, 8), seconds=20, fresh_rounds=8):
+    """Prova di velocità: a quante richieste al secondo Cardtrader risponde
+    senza rifiutare (429)? Poi: i dati di una versione cambiano se la si
+    richiede più spesso (quanto è fresca la cache per singola versione)?"""
+    import time
+    import json as _json
+    from concurrent.futures import ThreadPoolExecutor
+    bps = [b for e in index["expansions"].values() for b in e["blueprints"]]
+    probe = CardTraderClient(token)
+    r = probe.session.get("https://api.cardtrader.com/api/v2/marketplace/products",
+                          params={"blueprint_id": int(bps[0]), "language": "en"}, timeout=30)
+    hdr = {k: v for k, v in r.headers.items() if any(w in k.lower() for w in ("rate", "limit", "retry", "cache", "age"))}
+    print(f"Intestazioni utili della risposta (HTTP {r.status_code}): {_json.dumps(hdr) or '{}'}")
+    pos = 0
+    print("\n== Velocità ==")
+    for rate in rates:
+        client = CardTraderClient(token, request_delay=1 / rate, parallel=rate)
+        n = int(rate * seconds)
+        ids = [bps[(pos + i) % len(bps)] for i in range(n)]
+        pos += n
+        errors = []
+
+        def one(bp):
+            try:
+                client.get_marketplace_products(int(bp), language="en")
+            except Exception as e:
+                errors.append(str(e)[:80])
+        t = time.monotonic()
+        with ThreadPoolExecutor(rate) as ex:
+            list(ex.map(one, ids))
+        el = time.monotonic() - t
+        lat = sorted(client.stats["latency"])
+        print(f"{rate}/s chieste: {n} versioni in {el:.1f} s = {n / el:.2f}/s reali · "
+              f"429: {client.stats['rate_limited']} · errori server: {client.stats['server_errors']} · "
+              f"fallite: {len(errors)} · risposta media {statistics.mean(lat):.2f} s, "
+              f"lenta (95%) {lat[int(len(lat) * 0.95)]:.2f} s" + (f" · es. {errors[0]}" if errors else ""))
+        time.sleep(12)   # finestra dei 10 secondi del limite generale libera
+    print("\n== Freschezza dei dati di una singola versione ==")
+    scan = load_json(os.path.join(os.environ.get("STATE_DIR", "."), "scan_state.json"), {})
+    busy = sorted(scan.get("count", {}).items(), key=lambda kv: -kv[1])[:30] or [(b, 0) for b in bps[:30]]
+    client = CardTraderClient(token, request_delay=0.25, parallel=4)
+    prev = {}
+    for rnd in range(fresh_rounds):
+        t = time.monotonic()
+        with ThreadPoolExecutor(4) as ex:
+            snaps = dict(zip([b for b, _ in busy], ex.map(
+                lambda b: {(p.get("id"), (p.get("price") or {}).get("cents"))
+                           for p in client.get_marketplace_products(int(b), language="en")}, [b for b, _ in busy])))
+        if prev:
+            changed = sum(1 for b in snaps if snaps[b] != prev.get(b))
+            added = sum(len({i for i, _ in snaps[b]} - {i for i, _ in prev.get(b, set())}) for b in snaps)
+            print(f"giro {rnd}: {changed}/{len(snaps)} versioni cambiate rispetto a 1 minuto fa · "
+                  f"inserzioni nuove: {added}")
+        prev = snaps
+        time.sleep(max(0, 60 - (time.monotonic() - t)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--card", default="")
@@ -212,6 +269,9 @@ def main():
     if card.endswith("|tutte"):  # "Nome carta|tutte" = inserzioni in tutte le lingue
         card, language = card[:-len("|tutte")].strip(), None
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+    if card == "velocita":
+        speed_test(index, os.environ["CARDTRADER_TOKEN"])
+        return
     if card == "aggira":
         import time
         exps = sorted(index["expansions"].items(), key=lambda kv: -len(kv[1]["blueprints"]))[:40]

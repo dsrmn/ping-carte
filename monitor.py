@@ -697,6 +697,67 @@ def build_daily_summary(index, history, sent_alerts, cfg, near=None, settings=No
     return "\n".join(lines + near_lines)
 
 
+def request_interval(scan_cfg):
+    """Secondi tra l'inizio di due richieste: da requests_per_second se c'è,
+    altrimenti dal vecchio request_interval_s."""
+    rps = scan_cfg.get("requests_per_second")
+    if rps:
+        return 1.0 / max(min(float(rps), 9.5), 0.1)   # mai oltre il limite di 10/s
+    return float(scan_cfg.get("request_interval_s", 1.05))
+
+
+def scan_budget(scan_cfg, start_ts):
+    """Secondi di controllo in questo giro. Con seconds_per_run "auto" il giro
+    dura fino a poco dopo il prossimo quarto d'ora, quando cron-job.org ha già
+    lanciato il giro dopo: quello parte appena questo finisce, senza tempi morti."""
+    spr = scan_cfg.get("seconds_per_run", 660)
+    if spr != "auto":
+        return float(spr)
+    every = scan_cfg.get("auto_every_min", 15) * 60
+    after = scan_cfg.get("auto_end_after_boundary_s", 70)
+    next_boundary = (int(start_ts) // every + 1) * every
+    return float(min(max(next_boundary + after - start_ts, 240), every + after))
+
+
+def fetch_in_order(client, queue, workers, out_of_time):
+    """Scarica le inserzioni delle versioni in coda e le restituisce nello
+    stesso ordine: (exp_id, bp_id, inserzioni, errore). Con workers > 1 più
+    richieste sono in corso insieme (il ritmo lo tiene il client). Smette di
+    chiederne di nuove quando out_of_time() è vero."""
+    def fetch(bp_id):
+        return client.get_marketplace_products(int(bp_id), language="en")
+    if workers <= 1:
+        for exp_id, bp_id in queue:
+            if out_of_time():
+                return
+            try:
+                yield exp_id, bp_id, fetch(bp_id), None
+            except Exception as e:
+                yield exp_id, bp_id, None, e
+        return
+    from collections import deque
+    from concurrent.futures import ThreadPoolExecutor
+    pool = ThreadPoolExecutor(max_workers=workers)
+    pending_f = deque()
+    it = iter(queue)
+    try:
+        while True:
+            while len(pending_f) < workers * 2 and not out_of_time():
+                nxt = next(it, None)
+                if nxt is None:
+                    break
+                pending_f.append((nxt[0], nxt[1], pool.submit(fetch, nxt[1])))
+            if not pending_f:
+                return
+            exp_id, bp_id, fut = pending_f.popleft()
+            try:
+                yield exp_id, bp_id, fut.result(), None
+            except Exception as e:
+                yield exp_id, bp_id, None, e
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+
+
 def group_by_card(queue, expansions, n_this_run):
     """Tra le versioni che entrano in questo giro mette vicine quelle della
     stessa carta (nell'ordine della più urgente), così le occasioni di una carta
@@ -1039,18 +1100,22 @@ def main():
                    + "\n".join(f"• {html.escape(m)}" for m in missing)):
             bot_state.setdefault("reported_missing", []).extend(missing)
 
-    client = CardTraderClient(ct_token, request_delay=scan_cfg.get("request_interval_s", 1.05))
+    interval = request_interval(scan_cfg)
+    workers = max(1, int(scan_cfg.get("parallel_requests", 1)))
+    client = CardTraderClient(ct_token, request_delay=interval, parallel=workers)
     expansions = index["expansions"]
     n_bp = sum(len(e["blueprints"]) for e in expansions.values())
     start = time.time()
-    budget = scan_cfg.get("seconds_per_run", 660)
+    budget = scan_budget(scan_cfg, start)
     # Sotto questo valore un'inserzione non può essere un'occasione: servirebbe
     # uno sconto di almeno min_saving € che sia anche ≥ sconto minimo (con margine)
     low_value = 0.8 * settings["min_saving"] / max(settings["discount"] / 100, 0.01)
     queue = scan_queue(index, scan_state, popularity, wishlist, scan_cfg, low_value)
-    queue = group_by_card(queue, expansions, int(budget / max(client.request_delay, 0.01)))
+    n_est = int(budget / max(interval, 0.01))
+    queue = group_by_card(queue, expansions, n_est)
     print(f"[{now().strftime('%Y-%m-%d %H:%M:%S')}] Controllo carta per carta: {n_bp} versioni in elenco, "
-          f"circa {int(budget / max(client.request_delay, 0.01))} in questo giro"
+          f"circa {min(n_est, n_bp)} in questo giro ({round(budget)} s, {1 / interval:.1f} richieste/s, "
+          f"{workers} in parallelo)"
           f" · sconto minimo {settings['discount']}% · solo CT Zero: {settings['ct_zero_only']}"
           f"{' · IN PAUSA' if bot_state['paused'] else ''}")
 
@@ -1091,17 +1156,17 @@ def main():
                 buf.clear()
                 stats["wishes"], stats["scarce"] = {}, {}
 
-        for exp_id, bp_id in queue:
-            if time.time() - start > budget:
-                break
+        pos = -1
+        stream = fetch_in_order(client, queue, workers, lambda: time.time() - start > budget)
+        for exp_id, bp_id, products, err in stream:
+            pos += 1
             exp = expansions[exp_id]
             card_name = exp["blueprints"][bp_id]["name"]
             if card_name != buf_card:
                 flush_buf()
                 buf_card = card_name
-            try:
-                products = client.get_marketplace_products(int(bp_id), language="en")
-            except Exception as e:
+            if err is not None:
+                e = err
                 print(f"  ! Errore inserzioni {exp['blueprints'][bp_id]['name']} ({exp['name']}): {e}")
                 errors_in_a_row += 1
                 if errors_in_a_row >= 15:
@@ -1133,6 +1198,10 @@ def main():
             # dopo l'altra): un messaggio per carta, senza aspettare la fine del giro
             for card, deals in found.items():
                 buf.setdefault(card, []).extend(deals)
+            # ultima versione di questa carta in coda: si manda subito
+            nxt = queue[pos + 1] if pos + 1 < len(queue) else None
+            if nxt is None or expansions[nxt[0]]["blueprints"][nxt[1]]["name"] != card_name:
+                flush_buf()
             # Comandi e pulsanti Telegram anche durante il giro, non solo all'inizio
             if not dry_run and time.time() - last_poll >= poll_every:
                 last_poll = time.time()
@@ -1148,6 +1217,13 @@ def main():
         ages = [time.time() - t for t in scan_state["last"].values()]
         print(f"Versioni controllate in questo giro: {checked}/{n_bp} · mai controllate: {never} · "
               f"ultimo controllo più vecchio: {int(max(ages) / 60) if ages else 0} min fa")
+        cs = getattr(client, "stats", None)
+        if cs and cs.get("requests"):
+            lat = sorted(cs["latency"])
+            print(f"Richieste a Cardtrader: {cs['requests']} in {round(time.time() - start)} s "
+                  f"({cs['requests'] / max(time.time() - start, 1):.2f}/s) · rifiutate per troppe richieste (429): "
+                  f"{cs['rate_limited']} · errori del server: {cs['server_errors']} · "
+                  f"risposta media {statistics.mean(lat):.2f} s, lenta (95%) {lat[int(len(lat) * 0.95)]:.2f} s")
 
         clean_pending(pending, seen_ids, time.time(), notif.get("pending_max_hours", 24))
         print(f"Inserzioni idonee: {stats['listings']}, di cui CT Zero: {stats['ct_zero']}")
@@ -1171,6 +1247,8 @@ def main():
                     print("  -> Inviato il riepilogo giornaliero")
 
     except BaseException:
+        if "stream" in locals():
+            stream.close()   # niente altre richieste in parallelo dopo l'interruzione
         if not dry_run:
             print("Giro interrotto: salvo comunque gli stati.")
             save_all(False)
