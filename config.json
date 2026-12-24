@@ -760,8 +760,10 @@
     "Fire King Avatar Yaksha"
   ],
   "scan": {
-    "seconds_per_run": 810,
-    "request_interval_s": 1.05,
+    "seconds_per_run": "auto",
+    "auto_end_after_boundary_s": 70,
+    "requests_per_second": 5,
+    "parallel_requests": 3,
     "weights": {
       "wishlist": 4,
       "top50": 3,

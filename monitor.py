@@ -772,8 +772,8 @@ def group_by_card(queue, expansions, n_this_run):
 def scan_queue(index, scan_state, popularity, wishlist, cfg, low_value_eur=0.0):
     """Ordine in cui controllare le versioni in questo giro.
 
-    Cardtrader permette 1 richiesta al secondo, quindi a ogni giro si
-    controlla solo una parte delle versioni. Si parte da quelle "più in
+    Se il giro non fa in tempo a controllare tutte le versioni si parte da
+    quelle "più in
     ritardo", pesando il ritardo per importanza:
       - lista desideri e carte più giocate contano di più;
       - le versioni dove compaiono spesso inserzioni nuove contano di più;
