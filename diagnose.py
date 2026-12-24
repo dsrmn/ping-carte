@@ -222,24 +222,47 @@ def speed_test(index, token, rates=(2, 4, 6, 8), seconds=20, fresh_rounds=8):
               f"fallite: {len(errors)} · risposta media {statistics.mean(lat):.2f} s, "
               f"lenta (95%) {lat[int(len(lat) * 0.95)]:.2f} s" + (f" · es. {errors[0]}" if errors else ""))
         time.sleep(12)   # finestra dei 10 secondi del limite generale libera
-    print("\n== Freschezza dei dati di una singola versione ==")
+    fresh_test(index, token, rounds=fresh_rounds)
+
+
+def fresh_test(index, token, n=30, every=60, rounds=8):
+    """Richiede le stesse n versioni (quelle con più inserzioni) ogni `every`
+    secondi e scrive quando i dati cambiano: se i cambi arrivano a scatti
+    regolari, quello è l'intervallo della cache di Cardtrader."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import datetime, timezone
+    print(f"\n== Freschezza: {n} versioni ogni {every} s per {rounds} giri ==")
+    bps = [b for e in index["expansions"].values() for b in e["blueprints"]]
     scan = load_json(os.path.join(os.environ.get("STATE_DIR", "."), "scan_state.json"), {})
-    busy = sorted(scan.get("count", {}).items(), key=lambda kv: -kv[1])[:30] or [(b, 0) for b in bps[:30]]
+    busy = [b for b, _ in sorted(scan.get("count", {}).items(), key=lambda kv: -kv[1])[:n]] or bps[:n]
     client = CardTraderClient(token, request_delay=0.25, parallel=4)
+
+    def snap(b):
+        try:
+            return {(p.get("id"), (p.get("price") or {}).get("cents"))
+                    for p in client.get_marketplace_products(int(b), language="en")}
+        except Exception:
+            return None
     prev = {}
-    for rnd in range(fresh_rounds):
+    for rnd in range(rounds):
         t = time.monotonic()
         with ThreadPoolExecutor(4) as ex:
-            snaps = dict(zip([b for b, _ in busy], ex.map(
-                lambda b: {(p.get("id"), (p.get("price") or {}).get("cents"))
-                           for p in client.get_marketplace_products(int(b), language="en")}, [b for b, _ in busy])))
+            snaps = dict(zip(busy, ex.map(snap, busy)))
+        stamp = datetime.now(timezone.utc).strftime("%H:%M:%S")
         if prev:
-            changed = sum(1 for b in snaps if snaps[b] != prev.get(b))
-            added = sum(len({i for i, _ in snaps[b]} - {i for i, _ in prev.get(b, set())}) for b in snaps)
-            print(f"giro {rnd}: {changed}/{len(snaps)} versioni cambiate rispetto a 1 minuto fa · "
-                  f"inserzioni nuove: {added}")
+            ok = [b for b in snaps if snaps[b] is not None and prev.get(b) is not None]
+            changed = [b for b in ok if snaps[b] != prev[b]]
+            ids = lambda x: {i for i, _ in x}
+            added = sum(len(ids(snaps[b]) - ids(prev[b])) for b in ok)
+            gone = sum(len(ids(prev[b]) - ids(snaps[b])) for b in ok)
+            repriced = sum(len({i for i, c in snaps[b] if (i, c) not in prev[b] and i in ids(prev[b])}) for b in ok)
+            print(f"{stamp} giro {rnd}: {len(changed)}/{len(ok)} versioni cambiate · nuove {added} · "
+                  f"sparite {gone} · prezzo cambiato {repriced}")
+        else:
+            print(f"{stamp} giro 0: {sum(1 for v in snaps.values() if v is not None)} versioni lette")
         prev = snaps
-        time.sleep(max(0, 60 - (time.monotonic() - t)))
+        time.sleep(max(0, every - (time.monotonic() - t)))
 
 
 def main():
@@ -271,6 +294,9 @@ def main():
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
     if card == "velocita":
         speed_test(index, os.environ["CARDTRADER_TOKEN"])
+        return
+    if card == "freschezza":
+        fresh_test(index, os.environ["CARDTRADER_TOKEN"], n=100, every=120, rounds=16)
         return
     if card == "aggira":
         import time
