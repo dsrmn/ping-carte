@@ -26,7 +26,7 @@ EVENTS = []   # ordine di richieste Cardtrader, messaggi e letture comandi
 
 
 class FakeCT:
-    def __init__(self, token=None, request_delay=0.0): pass
+    def __init__(self, token=None, request_delay=0.0, parallel=1): pass
     def get_yugioh_game_id(self): return 4
     def get_expansions(self, gid):
         return [{"id": 100, "game_id": 4, "name": "Phantom Darkness", "code": "ptdn"},
@@ -101,7 +101,13 @@ assert "1:5" not in sent, "inserzione non CT Zero non deve essere notificata"
 assert "3:24" not in sent, "2,00 € su 2,20 € non è un'occasione"
 # l'occasione parte appena trovata, prima che il giro finisca di controllare le altre versioni
 first_msg = next(i for i, e in enumerate(EVENTS) if e == ("tg", "🃏"))
-assert any(e[0] == "ct" for e in EVENTS[first_msg:]), EVENTS
+if cfg["scan"].get("parallel_requests", 1) <= 1:
+    # una richiesta alla volta: il messaggio parte prima di controllare Sangan
+    assert any(e[0] == "ct" for e in EVENTS[first_msg:]), EVENTS
+else:
+    # richieste in parallelo: le 3 versioni partono insieme, ma il messaggio
+    # parte comunque prima della fine del giro (riepiloghi)
+    assert first_msg < EVENTS.index(("tg", "📊")), EVENTS
 assert any(e[0] == "poll" for e in EVENTS), "i comandi Telegram vanno letti anche durante il giro"
 msgs = [m for m in FakeTG.sent if m.startswith("🃏")]
 assert len(msgs) == 1 and "Dark Armed Dragon" in msgs[0], msgs   # Sangan (1,40 €) va nel riepilogo economiche
@@ -554,8 +560,13 @@ ss_after = json.load(open("scan_state.json"))
 pend_after = json.load(open("pending.json"))
 # la versione controllata prima dell'interruzione risulta salvata, e la nuova
 # occasione (Dark Armed Dragon è in attesa dopo l'avviso di poco fa) pure
-assert sorted(ss_after["last"]) == ["1", "2"], ss_after["last"]
-assert "1:70" in pend_after["held"].get("Dark Armed Dragon", {}) or "1:70" in sa_after, (pend_after, sorted(sa_after))
+if json.load(open("config.json"))["scan"].get("parallel_requests", 1) <= 1:
+    assert sorted(ss_after["last"]) == ["1", "2"], ss_after["last"]
+    assert "1:70" in pend_after["held"].get("Dark Armed Dragon", {}) or "1:70" in sa_after, (pend_after, sorted(sa_after))
+else:
+    # in parallelo l'interruzione può arrivare su una versione qualsiasi delle
+    # tre: conta che quanto controllato prima sia stato salvato
+    assert ss_after["last"] and set(ss_after["last"]) <= {"1", "2", "3"}, ss_after["last"]
 print("GIRO INTERROTTO: STATI SALVATI OK")
 
 # --- coda: versioni della stessa carta vicine (solo nella parte di questo giro)
@@ -589,3 +600,33 @@ assert cardtrader_api.retry_after_seconds("Wed, 21 Oct 2026 07:28:00 GMT") == 10
 assert cardtrader_api.retry_after_seconds(None) == 10
 assert cardtrader_api.retry_after_seconds("3600") == 60
 print("RETRY-AFTER OK")
+
+# --- velocità: ritmo, durata del giro, richieste in parallelo in ordine ------
+assert abs(monitor.request_interval({"requests_per_second": 4}) - 0.25) < 1e-9
+assert abs(monitor.request_interval({"requests_per_second": 50}) - 1 / 9.5) < 1e-9   # mai oltre 10/s
+assert monitor.request_interval({"request_interval_s": 1.05}) == 1.05
+assert monitor.scan_budget({"seconds_per_run": 810}, 0) == 810
+# giro partito alle 10:01:05 -> finisce alle 10:16:10 (70 s dopo il quarto d'ora)
+t0 = 1798020000 + 65   # 1798020000 è un quarto d'ora esatto
+assert 1798020000 % 900 == 0
+assert monitor.scan_budget({"seconds_per_run": "auto"}, t0) == 900 + 70 - 65
+# giro partito tardi (10:14:30): almeno 4 minuti
+assert monitor.scan_budget({"seconds_per_run": "auto"}, 1798020000 + 870) == 240
+import threading as _th, random as _rnd, time
+_lock = _th.Lock()
+class SlowCT:
+    def __init__(self): self.calls = []
+    def get_marketplace_products(self, bp, language="en"):
+        time.sleep(_rnd.random() * 0.02)
+        with _lock: self.calls.append(bp)
+        if bp == 5: raise RuntimeError("503")
+        return [{"id": bp}]
+qq = [("E", str(i)) for i in range(1, 21)]
+for w in (1, 4):
+    out = list(monitor.fetch_in_order(SlowCT(), qq, w, lambda: False))
+    assert [b for _, b, _, _ in out] == [str(i) for i in range(1, 21)], out      # stesso ordine della coda
+    assert out[4][3] is not None and out[4][2] is None and out[5][2] == [{"id": 6}]
+# tempo finito: nessuna richiesta nuova
+ct_t = SlowCT()
+assert list(monitor.fetch_in_order(ct_t, qq, 4, lambda: True)) == [] and ct_t.calls == []
+print("VELOCITÀ: RITMO, DURATA E PARALLELO OK")

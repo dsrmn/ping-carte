@@ -10,9 +10,11 @@ on:
         default: ""
 
 # Nella stessa coda del monitor: così le due cose non chiedono insieme a
-# Cardtrader e si rispetta il limite di 1 richiesta al secondo.
+# Cardtrader e non si supera il suo limite di richieste.
+# La prova "freschezza" è leggera (meno di 1 richiesta al secondo): gira in
+# parallelo al monitor senza superare il limite di Cardtrader.
 concurrency:
-  group: monitor
+  group: ${{ inputs.card == 'freschezza' && 'freschezza' || 'monitor' }}
   cancel-in-progress: false
 
 jobs:

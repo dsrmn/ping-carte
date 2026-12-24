@@ -17,10 +17,14 @@ Gira su GitHub Actions, avviato da cron-job.org ogni 15 minuti.
    solo se la lista cambia.
 3. **Monitor** – `monitor.py` chiede le inserzioni a Cardtrader **carta per
    carta** (la richiesta per espansione arriva da una cache vecchia anche di
-   ore). Cardtrader permette 1 richiesta al secondo, quindi ogni giro
-   controlla circa 650 versioni (`scan.seconds_per_run`), partendo da quelle
-   controllate da più tempo e pesando lista desideri e carte più giocate
-   (`scan.weights`). Poi
+   ore). Cardtrader permette fino a 10 richieste al secondo: il bot ne fa
+   `scan.requests_per_second` (5), con `scan.parallel_requests` richieste in
+   corso insieme, così in un giro passa quasi tutte le versioni. Se
+   Cardtrader risponde "troppe richieste" (429) il ritmo si dimezza da solo
+   per il resto del giro. Con `scan.seconds_per_run: "auto"` ogni giro dura
+   fino a poco dopo il quarto d'ora, quando è già partito il giro dopo:
+   niente tempo morto. L'ordine parte dalle versioni controllate da più
+   tempo, pesando lista desideri e carte più giocate (`scan.weights`). Poi
    calcola i prezzi di riferimento e manda prima i messaggi della lista
    desideri, poi un messaggio per carta, dagli sconti più alti (max
    `notifications.max_messages_per_run` messaggi per giro).
@@ -136,6 +140,11 @@ Il ramo principale contiene solo codice, configurazione e indice carte.
 - **Build card index** – automatico il lunedì; a mano per aggiornare subito.
 
 Secrets necessari: `CARDTRADER_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+
+Prova di velocità (workflow "Diagnosi", carta `velocita`): 2, 4, 6 e 8
+richieste al secondo, con quante vengono rifiutate e i tempi di risposta.
+Carta `freschezza`: le stesse 100 versioni ogni 2 minuti per mezz'ora, per
+vedere ogni quanto Cardtrader aggiorna i dati (gira insieme al monitor).
 
 Test senza rete: `python tests/test_offline.py` (partono da soli su GitHub a ogni
 modifica del codice, workflow "Test").
