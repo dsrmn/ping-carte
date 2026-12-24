@@ -950,12 +950,18 @@ class Notifier:
         Se non ci stanno in un messaggio se ne mandano fino a 3; il resto
         aspetta il prossimo riepilogo."""
         pending = self.pending
+        # carte silenziate con 🔕 dopo che le loro occasioni economiche erano
+        # già in attesa: non devono arrivare nemmeno nel riepilogo
+        silenced = silenced_cards(self.bot_state)
+        pending["cheap"] = {k: x for k, x in pending["cheap"].items()
+                            if str(x.get("card", "")).lower() not in silenced}
         every = self.notif.get("cheap_digest_every_min", 120) * 60
         if not pending["cheap"] or time.time() - (pending.get("last_digest") or 0) < every:
             return
         sent_any = False
         for _ in range(3):
-            if not pending["cheap"]:
+            # stesso limite di messaggi per giro delle altre notifiche
+            if not pending["cheap"] or not self._room():
                 break
             text, keys = format_cheap_digest(pending["cheap"])
             if not self.tg.send(text):
