@@ -420,6 +420,23 @@ tg_ok = TgFinto()
 monitor.Notifier(tg_ok, cfg_l, bs_f, sa_f, pend_f, {}, True).flush({}, {}, {})
 assert len(tg_ok.sent) == 1 and "9:3" in sa_f, (tg_ok.sent, pend_f)
 print("OCCASIONI NON MANDATE: RESTANO IN ATTESA OK")
+# --- riepilogo economiche: niente carte silenziate e rispetto del limite di messaggi
+cfg_d = {"notifications": {"max_messages_per_run": 1, "cheap_digest_every_min": 0},
+         "deal_criteria": {"big_saving_eur": 10}}
+pend_d = {"cheap": {"6:1": dl("6:1", 0.5, 1.0) | {"card": "Rescue Cat"},
+                    "6:2": dl("6:2", 0.6, 1.2) | {"card": "Sangan"}}, "held": {}}
+sa_d, tg_d = {}, TgFinto()
+nd = monitor.Notifier(tg_d, cfg_d, {"paused": False, "silenced": {"rescue cat": "2999-01-01"}},
+                      sa_d, pend_d, {}, True)
+nd.digest()
+assert len(tg_d.sent) == 1 and "Sangan" in tg_d.sent[0] and "Rescue Cat" not in tg_d.sent[0], tg_d.sent
+assert "6:2" in sa_d and "6:1" not in sa_d and pend_d["cheap"] == {}, (sa_d, pend_d)
+# limite di messaggi già raggiunto: il riepilogo aspetta il giro dopo
+pend_d["cheap"]["6:3"] = dl("6:3", 0.6, 1.2) | {"card": "Sangan"}
+nd.digest()
+assert len(tg_d.sent) == 1 and "6:3" in pend_d["cheap"], pend_d
+print("RIEPILOGO ECONOMICHE: SILENZIATE E LIMITE OK")
+
 # limite raggiunto dai desideri: restano in attesa le occasioni normali, i desideri e le copie nuove
 wish = dl("w:7:1", 5.0, 6.0) | {"target": 6.0}
 wish2 = dl("w:7:9", 5.0, 6.0) | {"target": 6.0}
@@ -599,20 +616,3 @@ assert cardtrader_api.retry_after_seconds("Wed, 21 Oct 2026 07:28:00 GMT") == 10
 assert cardtrader_api.retry_after_seconds(None) == 10
 assert cardtrader_api.retry_after_seconds("3600") == 60
 print("RETRY-AFTER OK")
-
-# --- riepilogo economiche: niente carte silenziate e rispetto del limite di messaggi
-cfg_d = {"notifications": {"max_messages_per_run": 1, "cheap_digest_every_min": 0},
-         "deal_criteria": {"big_saving_eur": 10}}
-pend_d = {"cheap": {"6:1": dl("6:1", 0.5, 1.0) | {"card": "Rescue Cat"},
-                    "6:2": dl("6:2", 0.6, 1.2) | {"card": "Sangan"}}, "held": {}}
-sa_d, tg_d = {}, TgFinto()
-nd = monitor.Notifier(tg_d, cfg_d, {"paused": False, "silenced": {"rescue cat": "2999-01-01"}},
-                      sa_d, pend_d, {}, True)
-nd.digest()
-assert len(tg_d.sent) == 1 and "Sangan" in tg_d.sent[0] and "Rescue Cat" not in tg_d.sent[0], tg_d.sent
-assert "6:2" in sa_d and "6:1" not in sa_d and pend_d["cheap"] == {}, (sa_d, pend_d)
-# limite di messaggi già raggiunto: il riepilogo aspetta il giro dopo
-pend_d["cheap"]["6:3"] = dl("6:3", 0.6, 1.2) | {"card": "Sangan"}
-nd.digest()
-assert len(tg_d.sent) == 1 and "6:3" in pend_d["cheap"], pend_d
-print("RIEPILOGO ECONOMICHE: SILENZIATE E LIMITE OK")
