@@ -420,6 +420,17 @@ tg_ok = TgFinto()
 monitor.Notifier(tg_ok, cfg_l, bs_f, sa_f, pend_f, {}, True).flush({}, {}, {})
 assert len(tg_ok.sent) == 1 and "9:3" in sa_f, (tg_ok.sent, pend_f)
 print("OCCASIONI NON MANDATE: RESTANO IN ATTESA OK")
+# più di 5 occasioni sulla stessa carta: si segnano come mandate solo le 5
+# mostrate nel messaggio, le altre ("…e altre N") restano da mandare
+cfg_7 = {"notifications": {"max_messages_per_run": 5, "card_cooldown_min": 180, "cheap_below_eur": 1.5},
+         "deal_criteria": {"big_saving_eur": 100}}
+sa_7, tg_7 = {}, TgFinto()
+seven = [dl(f"7:{i}", 5.0 + i * 0.1, 10.0) for i in range(7)]
+monitor.Notifier(tg_7, cfg_7, {"paused": False}, sa_7, {"cheap": {}, "held": {}}, {}, True).flush(
+    {"Jinzo": seven}, {}, {})
+assert len(tg_7.sent) == 1 and "altre 2 inserzioni" in tg_7.sent[0], tg_7.sent
+assert sorted(sa_7) == [f"7:{i}" for i in range(5)], sorted(sa_7)
+print("OLTRE LE 5 MOSTRATE: NON SEGNATE OK")
 # --- riepilogo economiche: niente carte silenziate e rispetto del limite di messaggi
 cfg_d = {"notifications": {"max_messages_per_run": 1, "cheap_digest_every_min": 0},
          "deal_criteria": {"big_saving_eur": 10}}
