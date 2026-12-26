@@ -42,12 +42,16 @@ def load_json(path, default):
 
 
 def save_json(path, data, indent=2, compact=False):
-    with open(path, "w", encoding="utf-8") as f:
+    # scrive su un file temporaneo e poi lo sostituisce in un colpo solo: se il
+    # giro viene interrotto a metà scrittura il file vecchio resta intatto
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         if compact:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         else:
             json.dump(data, f, indent=indent, ensure_ascii=False)
         f.write("\n")
+    os.replace(tmp, path)
 
 
 def load_bot_state():
@@ -83,6 +87,18 @@ def load_sent_alerts():
         d = today()
         return {k: {"p": None, "d": d} for k in raw}
     return raw
+
+
+def alerts_of_day(sent, d):
+    """(occasioni, altri avvisi) notificati il giorno d. Desideri ("w:...") e
+    copie nuove di carte con poche inserzioni ("n:...") hanno sconto 0 e non
+    sono occasioni: si contano a parte."""
+    deals, others = [], []
+    for k, v in sent.items():
+        if v.get("d") != d or not v.get("n"):
+            continue
+        (others if k.startswith(("w:", "n:")) else deals).append(v)
+    return deals, others
 
 
 def prune_sent_alerts(sent, days):

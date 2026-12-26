@@ -35,7 +35,7 @@ from cardtrader_api import CardTraderClient
 from state import (CONFIG_FILE, BOT_STATE_FILE, SENT_ALERTS_FILE, HISTORY_FILE, SCAN_STATE_FILE, TZ,
                    PENDING_FILE, PURCHASES_FILE, WISHLIST_FILE, silenced_cards,
                    now, today, load_json, save_json, load_bot_state, load_sent_alerts,
-                   load_wishlist, prune_sent_alerts, effective_discount)
+                   load_wishlist, prune_sent_alerts, effective_discount, alerts_of_day)
 from telegram_bot import Telegram, process_commands
 
 INDEX_FILE = "cards_index.json"
@@ -370,7 +370,10 @@ def check_expansion(exp, products_by_bp, settings, sent_alerts, history, stats, 
         for p in products_by_bp.get(int(bp_id), []):
             price_info = p.get("price", {}) or {}
             cents = price_info.get("cents")
-            if cents is None or price_info.get("currency", "EUR") != "EUR":
+            # prezzo mancante, zero o non numerico: inserzione scartata (una
+            # copia a 0 € non è un'occasione vera e falserebbe la media)
+            if (not isinstance(cents, (int, float)) or isinstance(cents, bool) or cents <= 0
+                    or price_info.get("currency", "EUR") != "EUR"):
                 continue
             if p.get("on_vacation") or (p.get("user") or {}).get("on_vacation"):
                 continue
@@ -675,9 +678,10 @@ def build_daily_summary(index, history, sent_alerts, cfg, near=None, settings=No
         if abs(change) >= cfg["move_pct"]:
             label = labels[bp_id] + (f" · {ed_label[edition]}" if edition in ed_label else "")
             moves.append((change, label, old, cur))
-    n_today = sum(1 for v in sent_alerts.values() if v.get("d") == d and v.get("n"))
+    deals_today, others_today = alerts_of_day(sent_alerts, d)
     lines = [f"📊 <b>Riepilogo del {now().strftime('%d/%m')}</b>",
-             f"Occasioni notificate oggi: {n_today} (dettagli con /oggi)"]
+             f"Occasioni notificate oggi: {len(deals_today)} (dettagli con /oggi)"
+             + (f" · desideri e copie nuove: {len(others_today)}" if others_today else "")]
     near_lines = near_deals_section(near or [], cfg, settings) if settings else []
     if not moves:
         has_week = any(value_days_ago(s, 7) is not None for s in history.values())
@@ -756,8 +760,10 @@ def update_scan_state(scan_state, bp_id, products, nowt):
     indicativo (75° percentile dei prezzi, o il massimo se sono poche),
     inserzioni nuove all'ora (dagli id più alti di quelli già visti)."""
     prev_last = scan_state["last"].get(bp_id)
-    prices = sorted((p.get("price") or {}).get("cents", 0) / 100 for p in products
-                    if (p.get("price") or {}).get("currency", "EUR") == "EUR")
+    # solo prezzi in euro validi: un prezzo mancante (None) faceva fallire il giro
+    prices = sorted(c / 100 for c in ((p.get("price") or {}).get("cents") for p in products
+                                      if (p.get("price") or {}).get("currency", "EUR") == "EUR")
+                    if isinstance(c, (int, float)) and not isinstance(c, bool) and c > 0)
     ids = [p.get("id") for p in products if isinstance(p.get("id"), int)]
     st_val, st_max, st_act = (scan_state.setdefault("val", {}), scan_state.setdefault("maxid", {}),
                               scan_state.setdefault("act", {}))
@@ -903,18 +909,24 @@ class Notifier:
             if not self._can_send():
                 self._keep("held", card, deals)
                 continue
-            best = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))[0]
+            ordered = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))
+            best = ordered[0]
             if not self._send(format_message(card, deals, popularity.get(card), big_saving),
                               best.get("image"), deal_buttons(best)):
                 print("  Telegram ha rifiutato l'invio: verrà ritentato più avanti.")
                 self._keep("held", card, deals)
                 continue
-            for x in deals:
+            # si segnano come notificate solo le inserzioni mostrate nel messaggio
+            # (lo stesso ordine di format_message): quelle oltre il limite
+            # ("…e altre N") si ritrovano al giro dopo e partono a fine attesa
+            shown = ordered[:MAX_LISTINGS_PER_MESSAGE]
+            for x in shown:
                 sa[x["alert_key"]] = alert_record(x, card, x["discount"])
             self.pending["held"].pop(card, None)
             self.bot_state.setdefault("card_last_msg", {})[card] = int(time.time())
-            self.total += len(deals)
-            print(f"  -> Notificata: {card} ({len(deals)})")
+            self.total += len(shown)
+            print(f"  -> Notificata: {card} ({len(shown)}"
+                  + (f", altre {len(deals) - len(shown)} più avanti)" if len(deals) > len(shown) else ")"))
 
     def _can_send(self):
         """C'è ancora posto nel giro e Telegram non sta rifiutando tutto. Un
@@ -945,12 +957,18 @@ class Notifier:
         Se non ci stanno in un messaggio se ne mandano fino a 3; il resto
         aspetta il prossimo riepilogo."""
         pending = self.pending
+        # carte silenziate con 🔕 dopo che le loro occasioni economiche erano
+        # già in attesa: non devono arrivare nemmeno nel riepilogo
+        silenced = silenced_cards(self.bot_state)
+        pending["cheap"] = {k: x for k, x in pending["cheap"].items()
+                            if str(x.get("card", "")).lower() not in silenced}
         every = self.notif.get("cheap_digest_every_min", 120) * 60
         if not pending["cheap"] or time.time() - (pending.get("last_digest") or 0) < every:
             return
         sent_any = False
         for _ in range(3):
-            if not pending["cheap"]:
+            # stesso limite di messaggi per giro delle altre notifiche
+            if not pending["cheap"] or not self._room():
                 break
             text, keys = format_cheap_digest(pending["cheap"])
             if not self.tg.send(text):

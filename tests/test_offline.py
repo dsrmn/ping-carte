@@ -367,6 +367,22 @@ r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), sta
 assert "Versioni controllate nell'ultima ora" in r, r
 print("🆕 E /stato OK")
 
+# --- desideri e copie nuove (sconto 0) non contano come occasioni del giorno
+_d = state.today()
+_sa = {"1:10": {"p": 500, "d": _d, "n": "Jinzo", "s": 40},
+       "w:2:20": {"p": 300, "d": _d, "n": "Sangan", "s": 0},
+       "n:3:30": {"p": 900, "d": _d, "n": "Goyo Guardian", "s": 0},
+       "4:40": {"p": None, "d": _d}}  # vecchio formato: non conta
+_deals, _others = state.alerts_of_day(_sa, _d)
+assert len(_deals) == 1 and len(_others) == 2
+r, _ = telegram_bot.handle_command("/oggi", json.load(open("config.json")), state.load_bot_state(), _sa, {})
+assert "(1 in totale)" in r and "Sangan" not in r and "Goyo" not in r, r
+r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), state.load_bot_state(), _sa, {})
+assert "Occasioni notificate oggi: 1 (più 2 desideri e copie nuove)" in r, r
+_sum = monitor.build_daily_summary({"expansions": {}}, {}, _sa, json.load(open("config.json"))["daily_summary"])
+assert "Occasioni notificate oggi: 1 (dettagli con /oggi) · desideri e copie nuove: 2" in _sum, _sum
+print("OCCASIONI DEL GIORNO SENZA DESIDERI E COPIE NUOVE OK")
+
 # --- riepilogo economiche, attesa tra messaggi della stessa carta, silenziate --
 def deal(key, price, ref, card="X", **kw):
     return dict({"alert_key": key, "price": price, "ref": ref, "discount": round((1 - price / ref) * 100),
@@ -420,6 +436,34 @@ tg_ok = TgFinto()
 monitor.Notifier(tg_ok, cfg_l, bs_f, sa_f, pend_f, {}, True).flush({}, {}, {})
 assert len(tg_ok.sent) == 1 and "9:3" in sa_f, (tg_ok.sent, pend_f)
 print("OCCASIONI NON MANDATE: RESTANO IN ATTESA OK")
+# più di 5 occasioni sulla stessa carta: si segnano come mandate solo le 5
+# mostrate nel messaggio, le altre ("…e altre N") restano da mandare
+cfg_7 = {"notifications": {"max_messages_per_run": 5, "card_cooldown_min": 180, "cheap_below_eur": 1.5},
+         "deal_criteria": {"big_saving_eur": 100}}
+sa_7, tg_7 = {}, TgFinto()
+seven = [dl(f"7:{i}", 5.0 + i * 0.1, 10.0) for i in range(7)]
+monitor.Notifier(tg_7, cfg_7, {"paused": False}, sa_7, {"cheap": {}, "held": {}}, {}, True).flush(
+    {"Jinzo": seven}, {}, {})
+assert len(tg_7.sent) == 1 and "altre 2 inserzioni" in tg_7.sent[0], tg_7.sent
+assert sorted(sa_7) == [f"7:{i}" for i in range(5)], sorted(sa_7)
+print("OLTRE LE 5 MOSTRATE: NON SEGNATE OK")
+# --- riepilogo economiche: niente carte silenziate e rispetto del limite di messaggi
+cfg_d = {"notifications": {"max_messages_per_run": 1, "cheap_digest_every_min": 0},
+         "deal_criteria": {"big_saving_eur": 10}}
+pend_d = {"cheap": {"6:1": dl("6:1", 0.5, 1.0) | {"card": "Rescue Cat"},
+                    "6:2": dl("6:2", 0.6, 1.2) | {"card": "Sangan"}}, "held": {}}
+sa_d, tg_d = {}, TgFinto()
+nd = monitor.Notifier(tg_d, cfg_d, {"paused": False, "silenced": {"rescue cat": "2999-01-01"}},
+                      sa_d, pend_d, {}, True)
+nd.digest()
+assert len(tg_d.sent) == 1 and "Sangan" in tg_d.sent[0] and "Rescue Cat" not in tg_d.sent[0], tg_d.sent
+assert "6:2" in sa_d and "6:1" not in sa_d and pend_d["cheap"] == {}, (sa_d, pend_d)
+# limite di messaggi già raggiunto: il riepilogo aspetta il giro dopo
+pend_d["cheap"]["6:3"] = dl("6:3", 0.6, 1.2) | {"card": "Sangan"}
+nd.digest()
+assert len(tg_d.sent) == 1 and "6:3" in pend_d["cheap"], pend_d
+print("RIEPILOGO ECONOMICHE: SILENZIATE E LIMITE OK")
+
 # limite raggiunto dai desideri: restano in attesa le occasioni normali, i desideri e le copie nuove
 wish = dl("w:7:1", 5.0, 6.0) | {"target": 6.0}
 wish2 = dl("w:7:9", 5.0, 6.0) | {"target": 6.0}
@@ -580,6 +624,16 @@ except SystemExit as e:
     assert "errori di fila" in str(e), e
 FakeCT.get_marketplace_products = orig_get
 print("CARDTRADER IN ERRORE: GIRO FALLITO OK")
+
+# --- inserzioni a 0 € o senza prezzo: scartate, il giro continua
+def all_zero(self, bp, language="en"):
+    bad = prod(9011, bp, 5); bad["price"]["cents"] = None
+    return [prod(9000 + i, bp, 0) for i in range(4)] + [prod(9010, bp, 5), bad]
+FakeCT.get_marketplace_products = all_zero
+ss = json.load(open("scan_state.json")); ss["last"] = {}; json.dump(ss, open("scan_state.json", "w"))
+monitor.main()
+FakeCT.get_marketplace_products = orig_get
+print("PREZZO ZERO OK")
 
 # --- Retry-After di Cardtrader: numeri decimali o date non fanno fallire la richiesta
 import cardtrader_api  # noqa: E402

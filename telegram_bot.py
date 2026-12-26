@@ -39,7 +39,7 @@ from datetime import timedelta
 
 from state import (CONFIG_FILE, BOT_STATE_FILE, WISHLIST_FILE, PURCHASES_FILE,
                    load_json, save_json, load_bot_state, load_sent_alerts, load_wishlist,
-                   effective_discount, silenced_cards, today, now)
+                   effective_discount, silenced_cards, today, now, alerts_of_day)
 
 INDEX_FILE = "cards_index.json"
 SILENCE_DAYS = 7
@@ -278,21 +278,22 @@ def handle_command(text, config, bot_state, sent_alerts, wishlist=None):
 
     if cmd == "/stato":
         d = today()
-        n_today = sum(1 for v in sent_alerts.values() if v.get("d") == d and v.get("n"))
+        deals_today, others_today = alerts_of_day(sent_alerts, d)
         state = "⏸ in pausa" if bot_state["paused"] else "▶️ attivo"
         return (f"<b>Stato bot Yu-Gi-Oh!</b>\n"
                 f"Notifiche: {state}\n"
                 f"Carte monitorate: {len(config['cards'])}\n"
                 f"Sconto minimo: {effective_discount(config, bot_state)}%\n"
                 f"Solo CT Zero: {'sì' if config.get('ct_zero_only', True) else 'no'}\n"
-                f"Occasioni notificate oggi: {n_today}\n"
+                f"Occasioni notificate oggi: {len(deals_today)}"
+                + (f" (più {len(others_today)} desideri e copie nuove)" if others_today else "") + "\n"
                 f"Lista desideri: {len(wishlist)} carte\n"
                 f"{_coverage()}"
                 f"Scadenza token cron-job.org: {bot_state.get('cron_token_expires') or 'non impostata (/scadenza)'}"), False
 
     if cmd == "/oggi":
         d = today()
-        rows = [v for v in sent_alerts.values() if v.get("d") == d and v.get("n")]
+        rows, _ = alerts_of_day(sent_alerts, d)
         if not rows:
             return "Oggi nessuna occasione notificata, per ora.", False
         rows.sort(key=lambda v: -(v.get("s") or 0))
