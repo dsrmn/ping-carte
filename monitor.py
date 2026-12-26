@@ -35,7 +35,7 @@ from cardtrader_api import CardTraderClient
 from state import (CONFIG_FILE, BOT_STATE_FILE, SENT_ALERTS_FILE, HISTORY_FILE, SCAN_STATE_FILE, TZ,
                    PENDING_FILE, PURCHASES_FILE, WISHLIST_FILE, silenced_cards,
                    now, today, load_json, save_json, load_bot_state, load_sent_alerts,
-                   load_wishlist, prune_sent_alerts, effective_discount)
+                   load_wishlist, prune_sent_alerts, effective_discount, alerts_of_day)
 from telegram_bot import Telegram, process_commands
 
 INDEX_FILE = "cards_index.json"
@@ -678,9 +678,10 @@ def build_daily_summary(index, history, sent_alerts, cfg, near=None, settings=No
         if abs(change) >= cfg["move_pct"]:
             label = labels[bp_id] + (f" · {ed_label[edition]}" if edition in ed_label else "")
             moves.append((change, label, old, cur))
-    n_today = sum(1 for v in sent_alerts.values() if v.get("d") == d and v.get("n"))
+    deals_today, others_today = alerts_of_day(sent_alerts, d)
     lines = [f"📊 <b>Riepilogo del {now().strftime('%d/%m')}</b>",
-             f"Occasioni notificate oggi: {n_today} (dettagli con /oggi)"]
+             f"Occasioni notificate oggi: {len(deals_today)} (dettagli con /oggi)"
+             + (f" · desideri e copie nuove: {len(others_today)}" if others_today else "")]
     near_lines = near_deals_section(near or [], cfg, settings) if settings else []
     if not moves:
         has_week = any(value_days_ago(s, 7) is not None for s in history.values())

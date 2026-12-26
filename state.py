@@ -89,6 +89,18 @@ def load_sent_alerts():
     return raw
 
 
+def alerts_of_day(sent, d):
+    """(occasioni, altri avvisi) notificati il giorno d. Desideri ("w:...") e
+    copie nuove di carte con poche inserzioni ("n:...") hanno sconto 0 e non
+    sono occasioni: si contano a parte."""
+    deals, others = [], []
+    for k, v in sent.items():
+        if v.get("d") != d or not v.get("n"):
+            continue
+        (others if k.startswith(("w:", "n:")) else deals).append(v)
+    return deals, others
+
+
 def prune_sent_alerts(sent, days):
     limit = (now() - timedelta(days=days)).date().isoformat()
     return {k: v for k, v in sent.items() if (v.get("d") or "") >= limit}

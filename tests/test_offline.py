@@ -367,6 +367,22 @@ r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), sta
 assert "Versioni controllate nell'ultima ora" in r, r
 print("🆕 E /stato OK")
 
+# --- desideri e copie nuove (sconto 0) non contano come occasioni del giorno
+_d = state.today()
+_sa = {"1:10": {"p": 500, "d": _d, "n": "Jinzo", "s": 40},
+       "w:2:20": {"p": 300, "d": _d, "n": "Sangan", "s": 0},
+       "n:3:30": {"p": 900, "d": _d, "n": "Goyo Guardian", "s": 0},
+       "4:40": {"p": None, "d": _d}}  # vecchio formato: non conta
+_deals, _others = state.alerts_of_day(_sa, _d)
+assert len(_deals) == 1 and len(_others) == 2
+r, _ = telegram_bot.handle_command("/oggi", json.load(open("config.json")), state.load_bot_state(), _sa, {})
+assert "(1 in totale)" in r and "Sangan" not in r and "Goyo" not in r, r
+r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), state.load_bot_state(), _sa, {})
+assert "Occasioni notificate oggi: 1 (più 2 desideri e copie nuove)" in r, r
+_sum = monitor.build_daily_summary({"expansions": {}}, {}, _sa, json.load(open("config.json"))["daily_summary"])
+assert "Occasioni notificate oggi: 1 (dettagli con /oggi) · desideri e copie nuove: 2" in _sum, _sum
+print("OCCASIONI DEL GIORNO SENZA DESIDERI E COPIE NUOVE OK")
+
 # --- riepilogo economiche, attesa tra messaggi della stessa carta, silenziate --
 def deal(key, price, ref, card="X", **kw):
     return dict({"alert_key": key, "price": price, "ref": ref, "discount": round((1 - price / ref) * 100),
