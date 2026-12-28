@@ -654,7 +654,26 @@ def near_deals_section(near, cfg, settings):
     return lines
 
 
+# Telegram rifiuta i messaggi oltre 4096 caratteri: il riepilogo resta sotto
+# (contando anche i tag HTML, quindi con margine)
+SUMMARY_MAX_CHARS = 4000
+
+
 def build_daily_summary(index, history, sent_alerts, cfg, near=None, settings=None):
+    """Come _summary_text, ma se il messaggio è troppo lungo per Telegram
+    accorcia le liste (salite, discese, quasi occasioni) una riga alla volta.
+    Prima un riepilogo troppo lungo veniva rifiutato e riprovato a vuoto a
+    ogni giro fino a mezzanotte."""
+    short_cfg = dict(cfg)
+    short_cfg["max_lines"] = cfg.get("max_lines", 10)
+    text = _summary_text(index, history, sent_alerts, short_cfg, near, settings)
+    while len(text) > SUMMARY_MAX_CHARS and short_cfg["max_lines"] > 1:
+        short_cfg["max_lines"] -= 1
+        text = _summary_text(index, history, sent_alerts, short_cfg, near, settings)
+    return text
+
+
+def _summary_text(index, history, sent_alerts, cfg, near=None, settings=None):
     """Carte salite/scese di più rispetto a 7 giorni fa + occasioni del giorno."""
     d = today()
     moves = []

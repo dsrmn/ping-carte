@@ -218,6 +218,18 @@ print(monitor.format_wish_message("Dark Armed Dragon", wish).splitlines()[:2])
 summary = monitor.build_daily_summary({"expansions": {}}, {}, {}, {"min_reference_eur": 2, "move_pct": 25, "max_lines": 10},
                                       stats["near"], settings)
 assert "Quasi occasioni" in summary and "15,50 €" in summary, summary
+# riepilogo pieno (10 salite, 10 discese, 10 quasi occasioni con nomi lunghi): sta nel limite di Telegram
+_lname = "Gladiator Beast Heraklinos dal nome molto lungo"
+_idx = {"expansions": {"1": {"name": "Legendary Duelists: espansione dal nome lungo", "blueprints": {
+    str(i): {"name": f"{_lname} {i}", "rarity": "Ultimate Rare"} for i in range(20)}}}}
+_d0, _d7 = state.today(), (state.now() - timedelta(days=7)).date().isoformat()
+_hist = {f"{i}:1st": {_d7: 1000, _d0: (2000 if i < 10 else 500)} for i in range(20)}
+_near = [dict(stats["near"][0], name=f"{_lname} {i}", expansion="Legendary Duelists: espansione dal nome lungo",
+              url=f"https://www.cardtrader.com/en/cards/{900000 + i}") for i in range(10)]
+_scfg = {"min_reference_eur": 2, "move_pct": 25, "max_lines": 10}
+_full = monitor._summary_text(_idx, _hist, {}, _scfg, _near, settings)
+_fit = monitor.build_daily_summary(_idx, _hist, {}, _scfg, _near, settings)
+assert len(_full) > 4096 and len(_fit) <= monitor.SUMMARY_MAX_CHARS and "Quasi occasioni" in _fit, (len(_full), len(_fit))
 
 # --- comandi lista desideri / scadenza ---------------------------------------
 c = json.load(open("config.json")); bs = state.load_bot_state(); wl2 = {}
