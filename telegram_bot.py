@@ -139,14 +139,30 @@ class Telegram:
         if self.dry_run:
             print(f"----- [dry-run] file {filename} ({len(data)} byte) -----")
             return True
-        try:
-            resp = requests.post(API.format(token=self.token, method="sendDocument"),
-                                 data={"chat_id": self.chat_id, "caption": caption},
-                                 files={"document": (filename, data)}, timeout=60)
-        except requests.RequestException as e:
-            print(f"  ! Errore invio file Telegram: {e}")
-            return False
-        return resp.status_code == 200
+        url = API.format(token=self.token, method="sendDocument")
+        for attempt in (1, 2):
+            try:
+                resp = requests.post(url, data={"chat_id": self.chat_id, "caption": caption},
+                                     files={"document": (filename, data)}, timeout=60)
+            except requests.RequestException as e:
+                # connessione caduta o lenta: un secondo tentativo
+                print(f"  ! Errore invio file Telegram: {e}")
+                if attempt == 1:
+                    time.sleep(2)
+                    continue
+                return False
+            if resp.status_code == 429 and attempt == 1:
+                # troppi messaggi: aspetta quanto chiede Telegram (al massimo 60 s) e riprova
+                try:
+                    wait = float(resp.json()["parameters"]["retry_after"])
+                except (ValueError, KeyError, TypeError):
+                    wait = 5
+                time.sleep(min(max(wait, 1), 60))
+                continue
+            if resp.status_code != 200:
+                print(f"  ! Errore invio file Telegram: {resp.status_code} {resp.text[:200]}")
+            return resp.status_code == 200
+        return False
 
 
 # ---------------------------------------------------------------------------
@@ -229,6 +245,9 @@ def handle_command(text, config, bot_state, sent_alerts, wishlist=None):
         if not m:
             return "Scrivi nome inglese e prezzo massimo, es. /voglio Dark Armed Dragon 15", False
         name, price = m.group(1).strip(), float(m.group(2).replace(",", "."))
+        if price <= 0:
+            # con 0 € l'avviso non arriverebbe mai
+            return "Il prezzo massimo deve essere più di 0 €, es. /voglio Dark Armed Dragon 15", False
         name = _find_card(name, config["cards"]) or name
         added = _add_card(name, config)
         wishlist[name.lower()] = {"name": name, "max": price, "since": today()}
@@ -418,9 +437,12 @@ def process_commands(tg, config, bot_state, sent_alerts, wishlist=None, purchase
                 tg.send("Nessun acquisto registrato. Usa il pulsante ✅ Comprata sotto le occasioni.")
             else:
                 spent = sum(p.get("price_cents") or 0 for p in purchases) / 100
-                tg.send_document(f"acquisti_ping-carte_{today()}.csv", purchases_csv(purchases),
-                                 caption=f"{len(purchases)} acquisti, {spent:.2f} € in tutto. "
-                                         "Formato export Cardtrader: importalo nell'archivio carte.")
+                if not tg.send_document(f"acquisti_ping-carte_{today()}.csv", purchases_csv(purchases),
+                                        caption=f"{len(purchases)} acquisti, {spent:.2f} € in tutto. "
+                                                "Formato export Cardtrader: importalo nell'archivio carte."):
+                    # prima, se il file non partiva, non arrivava nessuna risposta
+                    tg.send("⚠️ Non sono riuscito a mandare il file degli acquisti. "
+                            "Riprova con /acquisti tra qualche minuto.")
             continue
         reply, cfg_changed = handle_command(text, config, bot_state, sent_alerts, wishlist)
         changed = changed or cfg_changed

@@ -521,6 +521,19 @@ FakeTG.docs = []
 telegram_bot.process_commands(tg_b, json.load(open("config.json")), {"telegram_offset": 0, "overrides": {}, "paused": False},
                               sa_b, {}, purch2)
 assert len(purch2) == 1 and FakeTG.docs and FakeTG.docs[0][0].endswith(".csv"), (purch2, FakeTG.docs)
+# file degli acquisti non partito: arriva comunque una risposta
+_orig_doc = FakeTG.send_document
+FakeTG.send_document = lambda self, filename, data, caption="": False
+tg_b.updates = [{"update_id": 52, "message": {"chat": {"id": 42}, "text": "/acquisti"}}]
+FakeTG.sent = []
+telegram_bot.process_commands(tg_b, json.load(open("config.json")), {"telegram_offset": 52, "overrides": {}, "paused": False},
+                              sa_b, {}, purch2)
+FakeTG.send_document = _orig_doc
+assert any("Non sono riuscito a mandare il file" in m for m in FakeTG.sent), FakeTG.sent
+# /voglio con prezzo 0: rifiutato (l'avviso non arriverebbe mai)
+_wl0 = {}
+r, ch = telegram_bot.handle_command("/voglio Dark Armed Dragon 0", {"cards": [], "format_library": {}}, {}, {}, _wl0)
+assert not _wl0 and not ch and "più di 0" in r, (r, _wl0)
 r, _ = telegram_bot.handle_command("/silenziate", {"cards": [], "format_library": {}}, bs_b, {}, {})
 assert "dark armed dragon" in r
 r, _ = telegram_bot.handle_command("/riattiva Dark Armed Dragon", {"cards": [], "format_library": {}}, bs_b, {}, {})
