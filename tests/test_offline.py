@@ -589,3 +589,26 @@ assert cardtrader_api.retry_after_seconds("Wed, 21 Oct 2026 07:28:00 GMT") == 10
 assert cardtrader_api.retry_after_seconds(None) == 10
 assert cardtrader_api.retry_after_seconds("3600") == 60
 print("RETRY-AFTER OK")
+
+# --- NM con poche copie: riferimento "equivalente NM", non la mediana grezza --
+# Caso reale 28/12: Moray of Greed SOVR Unlimited, Anonymous Bards (US, CT Zero)
+# NM a 5,75 €; le altre copie in inglese sono SP (7,11, 7,11, 10,05). Prima il
+# riferimento della NM era la mediana grezza 7,11 € (quasi tutta SP): −19%,
+# sotto la soglia del 20%, nessun avviso.
+exp_m = {"name": "Stardust Overdrive", "code": "sovr", "release": "2009-11-01",
+         "blueprints": {"75114": {"name": "Moray of Greed", "number": "058", "rarity": "Common"}}}
+prods_m = {75114: [prod_ed(1, 75114, 5.75, False, rarity="Common"),
+                   prod_ed(2, 75114, 7.11, False, cond="Slightly Played", country="DE", rarity="Common"),
+                   prod_ed(3, 75114, 7.11, False, cond="Slightly Played", country="DE", rarity="Common"),
+                   prod_ed(4, 75114, 10.05, False, cond="Slightly Played", country="IT", rarity="Common")]}
+s_m = dict(s4, discount=20, min_saving=0.10)
+hist_m = {"75114:unl": {(monitor.now() - monitor.timedelta(days=i)).date().isoformat(): 711 for i in range(1, 10)}}
+f_m = monitor.check_expansion(exp_m, prods_m, s_m, {}, hist_m, {"listings": 0, "ct_zero": 0}, {})
+d_m = f_m.get("Moray of Greed", [])
+assert [x["alert_key"] for x in d_m] == ["75114:1"], f_m
+assert d_m[0]["ref"] > 8 and d_m[0]["discount"] >= 30 and "tutte le condizioni" in d_m[0]["ref_condition"], d_m
+# NM con almeno 3 copie NM: resta la mediana delle NM (nessun cambiamento)
+prods_m2 = {75114: [prod_ed(i, 75114, p, False, rarity="Common") for i, p in enumerate([8.0, 8.2, 8.4, 6.0], 1)]}
+f_m2 = monitor.check_expansion(exp_m, prods_m2, s_m, {}, {}, {"listings": 0, "ct_zero": 0}, {})
+assert f_m2["Moray of Greed"][0]["ref_condition"] == "NM" and f_m2["Moray of Greed"][0]["ref"] == 8.0, f_m2
+print("RIFERIMENTO NM CON POCHE COPIE OK")

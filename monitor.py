@@ -183,8 +183,10 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
         if len(items) >= settings["min_listings"]:
             ref, from_hist = reference(items, f"{base}:{cls}")
             refs[cls] = (ref, from_hist, len(items), cls)
-        elif cls == "NM" and overall:
-            refs[cls] = (overall[0], overall[1], len(eligible), None)
+    # NM con troppe poche copie: NON la mediana grezza di tutte le condizioni
+    # (fatta quasi solo di SP/MP, quindi troppo bassa per una NM: una Moray of
+    # Greed NM a 5,75 € contro SP a 7,11 € risultava solo −19%), ma il
+    # riferimento "equivalente NM" qui sotto, che riporta ogni condizione a NM.
     # SP/MP con troppe poche copie: riferimento stimato dalle Near Mint, ridotto
     # di una percentuale fissa (config: condition_fallback_factors)
     factors = settings.get("fallback_factors", {})
@@ -222,6 +224,10 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                     f = all_f[cls]
                     note = "stimata dalle Unlimited" + (f" (−{round((1 - f) * 100)}%)" if f < 1 else "")
                     refs[cls] = (nm_equiv * f, False, len(norm_u), note)
+
+    if "NM" in by_class and "NM" not in refs and overall:
+        # ultima risorsa (es. condizioni non riconosciute): la mediana grezza
+        refs["NM"] = (overall[0], overall[1], len(eligible), None)
 
     for price, p, hub in eligible:
         cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")

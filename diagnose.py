@@ -91,8 +91,6 @@ def evaluate(bp, exp, products, s):
         for cls, its in by_cls.items():
             if len(its) >= s["min_listings"]:
                 refs[cls] = trimmed_median([x for x, _, _ in its], s["trim"])
-            elif cls == "NM" and overall:
-                refs[cls] = overall
         if "NM" in refs:
             for cls, factor in s["fallback"].items():
                 if cls in by_cls and cls not in refs:
@@ -118,6 +116,8 @@ def evaluate(bp, exp, products, s):
                     eq = trimmed_median(norm_u, s["trim"])
                     for cls in missing:
                         refs[cls] = eq * all_f[cls]
+        if "NM" in by_cls and "NM" not in refs and overall:
+            refs["NM"] = overall   # ultima risorsa, come nel bot
         for price, p, hub in items:
             cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
             ref = refs.get(cls)
