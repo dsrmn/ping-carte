@@ -1,7 +1,7 @@
 {
  "version": 4,
- "fingerprint": "2c3d731e443d",
- "built_at": "2026-12-21T11:17:52+00:00",
+ "fingerprint": "6ae95e9792ad",
+ "built_at": "2026-12-28T12:19:29+00:00",
  "missing": [],
  "expansions": {
   "1016": {
@@ -250,6 +250,12 @@
      "number": "058",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/80754/show_trap-hole-1996-legend-of-blue-eyes-white-dragon.jpg"
+    },
+    "80781": {
+     "name": "Dragoness the Wicked Knight",
+     "number": "086",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/80781/show_dragoness-the-wicked-knight-1996-legend-of-blue-eyes-white-dragon.jpg"
     }
    }
   },
@@ -351,6 +357,12 @@
    "code": "srl",
    "release": "2002-09-16",
    "blueprints": {
+    "85104": {
+     "name": "Dragoness the Wicked Knight",
+     "number": "126",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/85104/show_dragoness-the-wicked-knight-common-spell-ruler.jpg"
+    },
     "85112": {
      "name": "Fusionist",
      "number": "113",
@@ -387,6 +399,12 @@
      "number": "113",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/82339/show_fusionist-magic-ruler.jpg"
+    },
+    "82342": {
+     "name": "Dragoness the Wicked Knight",
+     "number": "126",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/82342/show_dragoness-the-wicked-knight-magic-ruler.jpg"
     },
     "82382": {
      "name": "Upstart Goblin",
@@ -1047,18 +1065,6 @@
    "code": "rds",
    "release": "2004-11-20",
    "blueprints": {
-    "72539": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "021",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/72539/show_thestalos-the-firestorm-monarch-rise-of-destiny.jpg"
-    },
-    "72540": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "021ul",
-     "rarity": "Ultimate Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/72540/show_thestalos-the-firestorm-monarch-rise-of-destiny-72540.jpg"
-    },
     "72575": {
      "name": "Monster Reincarnation",
      "number": "045",
@@ -1481,12 +1487,6 @@
      "number": "029",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66514/show_jar-of-greed-structure-deck-blaze-of-destruction.jpg"
-    },
-    "66515": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "011",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/66515/show_thestalos-the-firestorm-monarch-structure-deck-blaze-of-destruction.jpg"
     },
     "66516": {
      "name": "Heavy Storm",
@@ -2068,24 +2068,17 @@
     }
    }
   },
-  "1110": {
-   "name": "Tournament Pack 8",
-   "code": "tp8",
-   "release": "2006-04-28",
-   "blueprints": {
-    "74158": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "009",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/74158/show_thestalos-the-firestorm-monarch-tournament-pack-8.jpg"
-    }
-   }
-  },
   "1111": {
    "name": "Enemy of Justice",
    "code": "eoj",
    "release": "2006-05-17",
    "blueprints": {
+    "84180": {
+     "name": "Elemental Hero Mariner",
+     "number": "034",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/84180/show_elemental-hero-mariner-enemy-of-justice.jpg"
+    },
     "84186": {
      "name": "E - Emergency Call",
      "number": "039",
@@ -2215,6 +2208,18 @@
    "code": "potd",
    "release": "2006-08-16",
    "blueprints": {
+    "86314": {
+     "name": "Chimeratech Overdragon",
+     "number": "034ul",
+     "rarity": "Ultimate Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86314/show_chimeratech-overdragon-ultimate-rare-power-of-the-duelist.jpg"
+    },
+    "86315": {
+     "name": "Chimeratech Overdragon",
+     "number": "034",
+     "rarity": "Ultra Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86315/show_chimeratech-overdragon-power-of-the-duelist.jpg"
+    },
     "86329": {
      "name": "Future Fusion",
      "number": "044",
@@ -2382,12 +2387,6 @@
      "number": "056",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/63896/show_mind-crush-dark-revelation-3.jpg"
-    },
-    "63921": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "081",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/63921/show_thestalos-the-firestorm-monarch-dark-revelation-3.jpg"
     },
     "63945": {
      "name": "Monster Reincarnation",
@@ -2616,6 +2615,12 @@
      "number": "001",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/74493/show_cyber-dragon-duelist-pack-zane-truesdale.jpg"
+    },
+    "74505": {
+     "name": "Chimeratech Overdragon",
+     "number": "013",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/74505/show_chimeratech-overdragon-duelist-pack-zane-truesdale.jpg"
     },
     "74507": {
      "name": "Mystical Space Typhoon",
@@ -2990,6 +2995,12 @@
      "number": "173",
      "rarity": "Super Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/69251/show_karma-cut-dark-revelation-4.jpg"
+    },
+    "69292": {
+     "name": "Elemental Hero Mariner",
+     "number": "214",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/69292/show_elemental-hero-mariner-dark-revelation-4.jpg"
     },
     "69297": {
      "name": "E - Emergency Call",
@@ -3396,6 +3407,12 @@
      "number": "032",
      "rarity": "Gold Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66179/show_reinforcement-of-the-army-gold-series-1.jpg"
+    },
+    "66181": {
+     "name": "Chimeratech Overdragon",
+     "number": "029",
+     "rarity": "Gold Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66181/show_chimeratech-overdragon-gold-series-1.jpg"
     },
     "66188": {
      "name": "Mirror Force",
@@ -4024,11 +4041,23 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81203/show_stardust-dragon-the-duelist-genesis.jpg"
     },
+    "81204": {
+     "name": "Avenging Knight Parshath",
+     "number": "000sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81204/show_avenging-knight-parshath-the-duelist-genesis.jpg"
+    },
     "81207": {
      "name": "Red Dragon Archfiend",
      "number": "041ul",
      "rarity": "Ultimate Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81207/show_red-dragon-archfiend-ultimate-rare-the-duelist-genesis.jpg"
+    },
+    "81208": {
+     "name": "Avenging Knight Parshath",
+     "number": "001",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81208/show_avenging-knight-parshath-the-duelist-genesis-81208.jpg"
     },
     "81210": {
      "name": "Thought Ruler Archfiend",
@@ -4629,12 +4658,6 @@
      "number": "031",
      "rarity": "Gold Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/79305/show_dark-armed-dragon-gold-series-2.jpg"
-    },
-    "79306": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "008",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/79306/show_thestalos-the-firestorm-monarch-gold-series-2.jpg"
     },
     "79307": {
      "name": "Elemental HERO Neos Alius",
@@ -5484,12 +5507,6 @@
      "number": "021",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66647/show_hidden-armory-structure-deck-warrior-s-strike.jpg"
-    },
-    "66650": {
-     "name": "Supervise",
-     "number": "017",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/66650/show_supervise-structure-deck-warrior-s-strike.jpg"
     },
     "66662": {
      "name": "Mind Control",
@@ -7346,12 +7363,6 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/74134/show_jinzo-blue-duelist-league-12.jpg"
     },
-    "74136": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "007c-u",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/74136/show_thestalos-the-firestorm-monarch-blue-duelist-league-12.jpg"
-    },
     "74139": {
      "name": "Junk Synchron",
      "number": "010c-u",
@@ -7430,12 +7441,6 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201371/show_call-of-the-haunted-red-duelist-league-12.jpg"
     },
-    "201455": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "007c-r",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/201455/show_thestalos-the-firestorm-monarch-red-duelist-league-12.jpg"
-    },
     "201462": {
      "name": "Junk Synchron",
      "number": "010c-g",
@@ -7484,12 +7489,6 @@
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201481/show_jinzo-green-duelist-league-12.jpg"
     },
-    "201483": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "007c-g",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/201483/show_thestalos-the-firestorm-monarch-green-duelist-league-12.jpg"
-    },
     "201486": {
      "name": "Jinzo",
      "number": "005c-p",
@@ -7501,12 +7500,6 @@
      "number": "005c-r",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/201487/show_jinzo-red-duelist-league-12.jpg"
-    },
-    "201488": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "007c-p",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/201488/show_thestalos-the-firestorm-monarch-purple-duelist-league-12.jpg"
     }
    }
   },
@@ -7926,6 +7919,12 @@
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/76217/show_dandylion-legendary-collection-2-mega-pack.jpg"
     },
+    "76229": {
+     "name": "Elemental Hero Mariner",
+     "number": "054",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/76229/show_elemental-hero-mariner-legendary-collection-2-mega-pack.jpg"
+    },
     "76253": {
      "name": "Miracle Fusion",
      "number": "078",
@@ -7955,6 +7954,12 @@
      "number": "176sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/76351/show_cyber-dragon-legendary-collection-2-mega-pack-76351.jpg"
+    },
+    "76358": {
+     "name": "Chimeratech Overdragon",
+     "number": "183sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/76358/show_chimeratech-overdragon-legendary-collection-2-mega-pack.jpg"
     },
     "76361": {
      "name": "Future Fusion",
@@ -8418,6 +8423,12 @@
      "number": "059sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73501/show_cyber-dragon-ra-yellow-mega-pack-73501.jpg"
+    },
+    "73503": {
+     "name": "Chimeratech Overdragon",
+     "number": "061",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73503/show_chimeratech-overdragon-ra-yellow-mega-pack.jpg"
     },
     "73506": {
      "name": "Future Fusion",
@@ -9716,6 +9727,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81384/show_evilswarm-mandragora-duel-terminal-7.jpg"
     },
+    "81388": {
+     "name": "Chimeratech Overdragon",
+     "number": "032",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/81388/show_chimeratech-overdragon-duel-terminal-7.jpg"
+    },
     "81391": {
      "name": "Lavalval Chain",
      "number": "035",
@@ -10302,6 +10319,12 @@
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/86666/show_abyss-sphere-ultra-rare-abyss-rising.png"
     },
+    "86669": {
+     "name": "Memory of an Adversary",
+     "number": "075",
+     "rarity": "Super Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/86669/show_memory-of-an-adversary-abyss-rising.jpg"
+    },
     "86679": {
      "name": "Abyss Dweller",
      "number": "084",
@@ -10589,18 +10612,6 @@
    "code": "sdok",
    "release": "2013-02-08",
    "blueprints": {
-    "74626": {
-     "name": "Fire King High Avatar Garunix",
-     "number": "001",
-     "rarity": "Ultra Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/74626/show_fire-king-high-avatar-garunix-structure-deck-onslaught-of-the-fire-kings.jpg"
-    },
-    "74647": {
-     "name": "Onslaught of the Fire Kings",
-     "number": "022",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/74647/show_onslaught-of-the-fire-kings-structure-deck-onslaught-of-the-fire-kings.jpg"
-    },
     "74652": {
      "name": "Pot of Duality",
      "number": "027",
@@ -11329,6 +11340,18 @@
      "rarity": "Mosaic Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/73048/show_threatening-roar-battle-pack-2-war-of-the-giants-73048.jpg"
     },
+    "73103": {
+     "name": "Memory of an Adversary",
+     "number": "212m",
+     "rarity": "Mosaic Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73103/show_memory-of-an-adversary-battle-pack-2-war-of-the-giants.jpg"
+    },
+    "73104": {
+     "name": "Memory of an Adversary",
+     "number": "212",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/73104/show_memory-of-an-adversary-battle-pack-2-war-of-the-giants-73104.jpg"
+    },
     "73109": {
      "name": "Breakthrough Skill",
      "number": "215",
@@ -11559,12 +11582,6 @@
      "number": "093sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/75713/show_coach-soldier-wolfbark-judgment-of-the-light.jpg"
-    },
-    "75715": {
-     "name": "Fire King Avatar Yaksha",
-     "number": "095",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/75715/show_fire-king-avatar-yaksha-judgment-of-the-light.jpg"
     }
    }
   },
@@ -12677,6 +12694,18 @@
      "number": "029",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/64609/show_temtempo-the-percussion-djinn-star-pack-2014-64609.jpg"
+    },
+    "64636": {
+     "name": "Chimeratech Overdragon",
+     "number": "043st",
+     "rarity": "Starfoil Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/64636/show_chimeratech-overdragon-star-pack-2014.jpg"
+    },
+    "64637": {
+     "name": "Chimeratech Overdragon",
+     "number": "043",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/64637/show_chimeratech-overdragon-star-pack-2014-64637.jpg"
     }
    }
   },
@@ -12690,6 +12719,12 @@
      "number": "014",
      "rarity": "Gold Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/83876/show_dynatherium-premium-gold.jpg"
+    },
+    "83878": {
+     "name": "Beelze of the Diabolic Dragons",
+     "number": "016",
+     "rarity": "Gold Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/83878/show_beelze-of-the-diabolic-dragons-premium-gold.jpg"
     },
     "83887": {
      "name": "Number 82: Heartlandraco",
@@ -12780,6 +12815,12 @@
      "number": "053",
      "rarity": "Gold Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/83915/show_cyber-dragon-premium-gold.jpg"
+    },
+    "83918": {
+     "name": "Chimeratech Overdragon",
+     "number": "056",
+     "rarity": "Gold Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/83918/show_chimeratech-overdragon-premium-gold.jpg"
     },
     "83920": {
      "name": "Reinforcement of the Army",
@@ -14021,12 +14062,6 @@
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/84455/show_coach-soldier-wolfbark-2014-mega-tins-mega-pack.jpg"
     },
-    "84457": {
-     "name": "Fire King Avatar Yaksha",
-     "number": "121",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/84457/show_fire-king-avatar-yaksha-2014-mega-tins-mega-pack.jpg"
-    },
     "84470": {
      "name": "Mythic Tree Dragon",
      "number": "134",
@@ -14450,6 +14485,12 @@
      "number": "227",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/69677/show_maxx-c-legendary-collection-5d-s-mega-pack.jpg"
+    },
+    "69680": {
+     "name": "Avenging Knight Parshath",
+     "number": "230",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/69680/show_avenging-knight-parshath-legendary-collection-5d-s-mega-pack.jpg"
     },
     "69681": {
      "name": "Goyo Guardian",
@@ -15603,12 +15644,6 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66313/show_caius-the-shadow-monarch-structure-deck-emperor-of-darkness.jpg"
     },
-    "66317": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "008",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/66317/show_thestalos-the-firestorm-monarch-structure-deck-emperor-of-darkness.jpg"
-    },
     "66318": {
      "name": "Raiza the Storm Monarch",
      "number": "009",
@@ -16244,12 +16279,6 @@
      "number": "K39",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81891/show_azure-eyes-silver-dragon-legendary-decks-ii.jpg"
-    },
-    "81893": {
-     "name": "Supervise",
-     "number": "J31",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/81893/show_supervise-legendary-decks-ii.jpg"
     },
     "81897": {
      "name": "The White Stone of Legend",
@@ -17254,6 +17283,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/66717/show_reinforcement-of-the-army-legendary-dragon-decks.jpg"
     },
+    "66727": {
+     "name": "Chimeratech Overdragon",
+     "number": "027",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/66727/show_chimeratech-overdragon-legendary-dragon-decks.jpg"
+    },
     "66754": {
      "name": "Cyber Dragon",
      "number": "001",
@@ -17616,6 +17651,12 @@
      "number": "070",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/79451/show_ancient-fairy-dragon-legendary-collection-kaiba-mega-pack.jpg"
+    },
+    "79452": {
+     "name": "Beelze of the Diabolic Dragons",
+     "number": "071sec",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/79452/show_beelze-of-the-diabolic-dragons-legendary-collection-kaiba-mega-pack.jpg"
     },
     "79456": {
      "name": "Dragon Shrine",
@@ -18114,6 +18155,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/64935/show_soul-charge-legendary-hero-decks.jpg"
     },
+    "64936": {
+     "name": "Beelze of the Diabolic Dragons",
+     "number": "036",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/64936/show_beelze-of-the-diabolic-dragons-legendary-hero-decks.jpg"
+    },
     "64940": {
      "name": "Magical Stone Excavation",
      "number": "024",
@@ -18242,12 +18289,6 @@
      "number": "051sec",
      "rarity": "Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/81507/show_gold-sarcophagus-hidden-summoners.jpg"
-    },
-    "81511": {
-     "name": "Onslaught of the Fire Kings",
-     "number": "055",
-     "rarity": "Super Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/81511/show_onslaught-of-the-fire-kings-hidden-summoners.jpg"
     },
     "81515": {
      "name": "Rivalry of Warlords",
@@ -19149,12 +19190,6 @@
      "number": "050",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/133956/show_stardust-dragon-toon-chaos.jpg"
-    },
-    "133961": {
-     "name": "Supervise",
-     "number": "055",
-     "rarity": "Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/133961/show_supervise-toon-chaos.jpg"
     },
     "133966": {
      "name": "Starlight Road",
@@ -20186,6 +20221,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/171093/show_call-of-the-haunted-structure-deck-cyber-strike.png"
     },
+    "171100": {
+     "name": "Chimeratech Overdragon",
+     "number": "042",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/171100/show_chimeratech-overdragon-structure-deck-cyber-strike.jpg"
+    },
     "171510": {
      "name": "Cyber Dragon",
      "number": "003",
@@ -20780,6 +20821,12 @@
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/207302/show_book-of-moon-common-speed-duel-gx-duel-academy-box.jpg"
     },
+    "207318": {
+     "name": "Chimeratech Overdragon",
+     "number": "022",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/207318/show_chimeratech-overdragon-speed-duel-gx-duel-academy-box.jpg"
+    },
     "207375": {
      "name": "Double Cyclone",
      "number": "015",
@@ -20916,6 +20963,12 @@
    "code": "sgx2",
    "release": "2022-10-06",
    "blueprints": {
+    "224126": {
+     "name": "Elemental HERO Mariner",
+     "number": "024",
+     "rarity": "Common",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/224126/show_elemental-hero-mariner-speed-duel-gx-midterm-paradox.jpg"
+    },
     "224213": {
      "name": "Soul Exchange",
      "number": "015",
@@ -21943,6 +21996,12 @@
      "number": "022",
      "rarity": "Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/247590/show_fusionist-2020-legend-of-blue-eyes-white-dragon-25th-anniversary-edition.png"
+    },
+    "247615": {
+     "name": "Dragoness the Wicked Knight",
+     "number": "086",
+     "rarity": "Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/247615/show_dragoness-the-wicked-knight-2020-legend-of-blue-eyes-white-dragon-25th-anniversary-edition.png"
     }
    }
   },
@@ -22505,24 +22564,6 @@
      "number": "038",
      "rarity": "Common",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/269936/show_solemn-judgment-common-structure-deck-fire-kings.jpg"
-    },
-    "269950": {
-     "name": "Onslaught of the Fire Kings",
-     "number": "026",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/269950/show_onslaught-of-the-fire-kings-common-structure-deck-fire-kings.jpg"
-    },
-    "269953": {
-     "name": "Fire King Avatar Yaksha",
-     "number": "006",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/269953/show_fire-king-avatar-yaksha-common-structure-deck-fire-kings.jpg"
-    },
-    "269957": {
-     "name": "Fire King High Avatar Garunix",
-     "number": "046",
-     "rarity": "Common",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/269957/show_fire-king-high-avatar-garunix-common-structure-deck-fire-kings.jpg"
     }
    }
   },
@@ -24985,18 +25026,6 @@
      "rarity": "Quarter Century Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/309691/show_return-from-the-different-dimension-quarter-century-secret-rare-quarter-century-bonanza.jpg"
     },
-    "309696": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "143psec",
-     "rarity": "Platinum Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/309696/show_thestalos-the-firestorm-monarch-platinum-secret-rare-quarter-century-bonanza.jpg"
-    },
-    "309697": {
-     "name": "Thestalos the Firestorm Monarch",
-     "number": "143qsec",
-     "rarity": "Quarter Century Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/309697/show_thestalos-the-firestorm-monarch-quarter-century-secret-rare-quarter-century-bonanza.jpg"
-    },
     "309706": {
      "name": "Lightning Vortex",
      "number": "148psec",
@@ -25128,6 +25157,18 @@
      "number": "165qsec",
      "rarity": "Quarter Century Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/309741/show_icarus-attack-quarter-century-secret-rare-quarter-century-bonanza.jpg"
+    },
+    "309742": {
+     "name": "Chimeratech Overdragon",
+     "number": "166psec",
+     "rarity": "Platinum Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/309742/show_chimeratech-overdragon-platinum-secret-rare-quarter-century-bonanza.jpg"
+    },
+    "309743": {
+     "name": "Chimeratech Overdragon",
+     "number": "166qsec",
+     "rarity": "Quarter Century Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/309743/show_chimeratech-overdragon-quarter-century-secret-rare-quarter-century-bonanza.jpg"
     },
     "309746": {
      "name": "Future Fusion",
@@ -26833,18 +26874,6 @@
      "rarity": "Quarter Century Secret Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/329127/show_starliege-paladynamo-quarter-century-secret-rare-quarter-century-stampede.webp"
     },
-    "329128": {
-     "name": "Fire King High Avatar Garunix",
-     "number": "194psec",
-     "rarity": "Platinum Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/329128/show_fire-king-high-avatar-garunix-platinum-secret-rare-quarter-century-stampede.webp"
-    },
-    "329129": {
-     "name": "Fire King High Avatar Garunix",
-     "number": "194qsec",
-     "rarity": "Quarter Century Secret Rare",
-     "image": "https://www.cardtrader.com/uploads/blueprints/image/329129/show_fire-king-high-avatar-garunix-quarter-century-secret-rare-quarter-century-stampede.jpg"
-    },
     "329136": {
      "name": "Brotherhood of the Fire Fist - Bear",
      "number": "198psec",
@@ -27282,6 +27311,12 @@
      "rarity": "Starlight Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/348580/show_starlight-road-starlight-rare-2025-mega-tin-mega-pack(2).jpg"
     },
+    "348581": {
+     "name": "Beelze of the Diabolic Dragons",
+     "number": "023",
+     "rarity": "Starlight Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/348581/show_beelze-of-the-diabolic-dragons-starlight-rare-2025-mega-tin-mega-pack(2).jpg"
+    },
     "348688": {
      "name": "Dark Hole",
      "number": "130",
@@ -27603,6 +27638,12 @@
      "number": "070",
      "rarity": "Ultra Rare",
      "image": "https://www.cardtrader.com/uploads/blueprints/image/353964/show_ancient-fairy-dragon-secret-rare-2020-legendary-collection-kaiba-2025-reprint.jpg"
+    },
+    "353965": {
+     "name": "Beelze of the Diabolic Dragons",
+     "number": "071",
+     "rarity": "Secret Rare",
+     "image": "https://www.cardtrader.com/uploads/blueprints/image/353965/show_beelze-of-the-diabolic-dragons-secret-rare-2020-legendary-collection-kaiba-2025-reprint.jpg"
     },
     "353969": {
      "name": "Dragon Shrine",
@@ -28381,12 +28422,6 @@
     "382695": {
      "name": "Foolish Burial",
      "number": "J29",
-     "rarity": "Common",
-     "image": "https://cardtrader.com/assets/fallbacks/card_uploader/preview-c23f46b166825ad22b607bd46944e1949e4aff84670f669b05ef23a3fbafc2c3.png"
-    },
-    "382697": {
-     "name": "Supervise",
-     "number": "J31",
      "rarity": "Common",
      "image": "https://cardtrader.com/assets/fallbacks/card_uploader/preview-c23f46b166825ad22b607bd46944e1949e4aff84670f669b05ef23a3fbafc2c3.png"
     },
