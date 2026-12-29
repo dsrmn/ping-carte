@@ -147,6 +147,42 @@ telegram_bot.process_commands(tg, c, bs, sa)
 assert bs["telegram_offset"] == 7 and not bs["paused"] and len(FakeTG.sent) == 1
 print("MONITOR E COMANDI OK")
 
+# --- ricostruzione dell'indice con Cardtrader o YGOPRODeck giù per un set:
+# si tengono le versioni e le date dell'indice precedente invece di perderle
+_cwd = os.getcwd()
+_d = tempfile.mkdtemp()
+os.chdir(_d)
+json.dump({"cards": ["Dark Armed Dragon", "Sangan"]}, open("config.json", "w"))
+json.dump({"version": build_card_index.INDEX_VERSION, "fingerprint": "vecchia", "expansions": {
+    "100": {"name": "Phantom Darkness", "code": "ptdn", "release": "2008-02-15",
+            "blueprints": {"1": {"name": "Dark Armed Dragon"}, "77": {"name": "Carta tolta"}}},
+    "200": {"name": "Legendary Collection 2", "code": "lcgx", "release": "2011-04-11", "blueprints": {}}}},
+    open("cards_index.json", "w"))
+_orig_bp, _orig_dates = FakeCT.get_blueprints_for_expansion, build_card_index.load_set_dates
+def _bp_100_down(self, eid):
+    if eid == 100:
+        raise RuntimeError("503 Service Unavailable")
+    return _orig_bp(self, eid)
+FakeCT.get_blueprints_for_expansion = _bp_100_down
+build_card_index.load_set_dates = lambda: {}   # YGOPRODeck non risponde
+os.environ.setdefault("CARDTRADER_TOKEN", "finto")
+sys.argv = ["build_card_index.py"]
+build_card_index.main()
+_idx = json.load(open("cards_index.json"))
+assert set(_idx["expansions"]["100"]["blueprints"]) == {"1"}, _idx["expansions"]["100"]   # solo carte in lista
+assert _idx["expansions"]["100"]["release"] == "2008-02-15"
+assert _idx["expansions"]["200"]["release"] == "2011-04-11"   # data presa dall'indice precedente
+assert _idx["missing"] == [], _idx["missing"]
+# senza indice precedente il set in errore viene saltato come prima
+os.remove("cards_index.json")
+build_card_index.main()
+_idx = json.load(open("cards_index.json"))
+assert "100" not in _idx["expansions"] and _idx["expansions"]["200"]["release"] is None
+FakeCT.get_blueprints_for_expansion, build_card_index.load_set_dates = _orig_bp, _orig_dates
+os.chdir(_cwd)
+shutil.rmtree(_d, ignore_errors=True)
+print("INDICE CON SET IN ERRORE OK")
+
 # --- Format Library finto -----------------------------------------------
 import update_card_list  # noqa: E402
 
