@@ -607,8 +607,27 @@ f_m = monitor.check_expansion(exp_m, prods_m, s_m, {}, hist_m, {"listings": 0, "
 d_m = f_m.get("Moray of Greed", [])
 assert [x["alert_key"] for x in d_m] == ["75114:1"], f_m
 assert d_m[0]["ref"] > 8 and d_m[0]["discount"] >= 30 and "tutte le condizioni" in d_m[0]["ref_condition"], d_m
-# NM con almeno 3 copie NM: resta la mediana delle NM (nessun cambiamento)
+# NM con almeno 3 copie NM: mediana delle ALTRE NM (8,0 8,2 8,4 -> 8,2)
 prods_m2 = {75114: [prod_ed(i, 75114, p, False, rarity="Common") for i, p in enumerate([8.0, 8.2, 8.4, 6.0], 1)]}
 f_m2 = monitor.check_expansion(exp_m, prods_m2, s_m, {}, {}, {"listings": 0, "ct_zero": 0}, {})
-assert f_m2["Moray of Greed"][0]["ref_condition"] == "NM" and f_m2["Moray of Greed"][0]["ref"] == 8.0, f_m2
+assert f_m2["Moray of Greed"][0]["ref_condition"] == "NM" and f_m2["Moray of Greed"][0]["ref"] == 8.2, f_m2
 print("RIFERIMENTO NM CON POCHE COPIE OK")
+
+# --- confronto con le ALTRE copie: il prezzo dell'inserzione non abbassa il suo riferimento
+# Caso reale 30/12: Cyber Dragon Collector's Tins 2006 Secret Rare Unlimited SP,
+# GameNation (CA) a 16,09 €. Altre SP in inglese: 19,67, 25,45, 40,49 €; storico SP 25,40 €.
+# Con la sua copia nella mediana il riferimento era 19,67 € (−18%, niente avviso);
+# confrontata con le altre è 25,40 € (−37%).
+exp_c = {"name": "Collector's Tins 2006", "code": "ct03", "release": "2006-08-01",
+         "blueprints": {"66155": {"name": "Cyber Dragon", "number": "002", "rarity": "Secret Rare"}}}
+prods_c = {66155: [prod_ed(1, 66155, 16.09, False, cond="Slightly Played", country="CA"),
+                   prod_ed(2, 66155, 19.67, False, cond="Slightly Played"),
+                   prod_ed(3, 66155, 25.45, False, cond="Slightly Played"),
+                   prod_ed(4, 66155, 40.49, False, cond="Slightly Played", country="IT")]}
+hist_c = {"66155:unl:SP": {(monitor.now() - monitor.timedelta(days=i)).date().isoformat(): 2540 for i in range(1, 10)}}
+f_c = monitor.check_expansion(exp_c, prods_c, s_m, {}, hist_c, {"listings": 0, "ct_zero": 0}, {})
+d_c = {x["alert_key"]: x for x in f_c.get("Cyber Dragon", [])}
+assert "66155:1" in d_c and d_c["66155:1"]["ref"] == 25.4 and d_c["66155:1"]["discount"] == 37, f_c
+# 19,67 contro le altre (16,09 25,45 40,49 -> 25,45; storico 25,40): −23%, era un'occasione anche prima
+assert d_c["66155:2"]["discount"] == 23, d_c
+print("CONFRONTO CON LE ALTRE COPIE OK")
