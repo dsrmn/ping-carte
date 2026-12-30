@@ -193,6 +193,7 @@ def language_test(index, client, n=150):
     names = {b: (bp["name"], e["name"]) for e in index["expansions"].values() for b, bp in e["blueprints"].items()}
     busy = [b for b, _ in sorted(scan.get("count", {}).items(), key=lambda kv: -kv[1]) if b in names][:n]
     only_f = only_u = same = tot_f = tot_u = 0
+    newer_u, newer_f = [0], [0]   # di quelle "solo in una", quante più recenti di tutte le comuni
     examples = []
     for b in busy:
         try:
@@ -207,6 +208,10 @@ def language_test(index, client, n=150):
         a, u = set(filt) - set(unf), set(unf) - set(filt)
         only_f += len(a)
         only_u += len(u)
+        common = set(filt) & set(unf)
+        top = max(common) if common else 0
+        newer_u[0] += sum(1 for i in u if i > top)
+        newer_f[0] += sum(1 for i in a if i > top)
         if not a and not u:
             same += 1
         for pid in list(u)[:2]:
@@ -220,7 +225,8 @@ def language_test(index, client, n=150):
                             f"{(p.get('user') or {}).get('username')} -> solo con filtro inglese")
     print(f"Versioni confrontate: {len(busy)} · identiche: {same}")
     print(f"Inserzioni inglesi: {tot_f} con filtro language=en, {tot_u} senza filtro (tenute le inglesi)")
-    print(f"Presenti solo SENZA filtro: {only_u} · presenti solo CON filtro: {only_f}")
+    print(f"Presenti solo SENZA filtro: {only_u} (di cui caricate dopo tutte le comuni: {newer_u[0]}) · "
+          f"presenti solo CON filtro: {only_f} (di cui caricate dopo tutte le comuni: {newer_f[0]})")
     for x in examples[:40]:
         print("  " + x)
 
