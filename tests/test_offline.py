@@ -383,7 +383,13 @@ class _S:
         mk = lambda i, lang: {"id": i, "blueprint_id": 9, "properties_hash": ({"yugioh_language": lang} if lang else {})}
         return _R({"9": [mk(1, "en"), mk(2, "it"), mk(3, "EN"), mk(4, None)]})
     def mount(self, *a): pass
-cl = cardtrader_api.CardTraderClient("t", request_delay=0)
+# (una prova precedente sostituisce requests.Session: qui serve quella vera)
+_sess = cardtrader_api.requests.Session
+cardtrader_api.requests.Session = cardtrader_api.requests.sessions.Session
+try:
+    cl = cardtrader_api.CardTraderClient("t", request_delay=0)
+finally:
+    cardtrader_api.requests.Session = _sess
 cl.session = _S()
 got = cl.get_marketplace_products(9, language="en")
 assert "language" not in cl.session.params and [p["id"] for p in got] == [1, 3], (cl.session.params, got)
