@@ -29,7 +29,9 @@ Gira su GitHub Actions, avviato da cron-job.org ogni 15 minuti.
 
 **Prezzo di riferimento**: mediana delle inserzioni attuali (tolti gli
 estremi, `trim_pct`) di tutti i venditori che rispettano i filtri, calcolata
-separatamente per:
+senza l'inserzione che si sta valutando (ognuna si confronta con le altre:
+con poche copie il suo prezzo abbasserebbe la mediana proprio quando è
+conveniente) e separatamente per:
 - **edizione** (1ª edizione / Unlimited);
 - **condizione** (Near Mint, Slightly Played, Moderately Played): una MP si
   confronta con le MP. Se di una condizione ci sono meno di
