@@ -185,6 +185,46 @@ def cache_test(index, client):
             time.sleep(120)
 
 
+def language_test(index, client, n=150):
+    """Confronta, per le n versioni con più inserzioni, la risposta filtrata
+    "solo inglese" (language=en, quella che usa il bot) con quella senza
+    filtro, tenendo poi solo le inglesi: quali inserzioni mancano in una delle due?"""
+    scan = load_json(os.path.join(os.environ.get("STATE_DIR", "."), "scan_state.json"), {})
+    names = {b: (bp["name"], e["name"]) for e in index["expansions"].values() for b, bp in e["blueprints"].items()}
+    busy = [b for b, _ in sorted(scan.get("count", {}).items(), key=lambda kv: -kv[1]) if b in names][:n]
+    only_f = only_u = same = tot_f = tot_u = 0
+    examples = []
+    for b in busy:
+        try:
+            filt = {p.get("id"): p for p in client.get_marketplace_products(int(b), language="en")}
+            allp = client.get_marketplace_products(int(b), language=None)
+        except Exception as e:
+            print(f"  errore {b}: {e}")
+            continue
+        unf = {p.get("id"): p for p in allp if str(find_lang(p)).lower() == "en"}
+        tot_f += len(filt)
+        tot_u += len(unf)
+        a, u = set(filt) - set(unf), set(unf) - set(filt)
+        only_f += len(a)
+        only_u += len(u)
+        if not a and not u:
+            same += 1
+        for pid in list(u)[:2]:
+            p = unf[pid]
+            examples.append(f"{names[b][0]} ({names[b][1]}): {p['price']['cents'] / 100} € "
+                            f"{(p.get('user') or {}).get('username')} {(p.get('user') or {}).get('country_code')} "
+                            f"-> solo senza filtro")
+        for pid in list(a)[:2]:
+            p = filt[pid]
+            examples.append(f"{names[b][0]} ({names[b][1]}): {p['price']['cents'] / 100} € "
+                            f"{(p.get('user') or {}).get('username')} -> solo con filtro inglese")
+    print(f"Versioni confrontate: {len(busy)} · identiche: {same}")
+    print(f"Inserzioni inglesi: {tot_f} con filtro language=en, {tot_u} senza filtro (tenute le inglesi)")
+    print(f"Presenti solo SENZA filtro: {only_u} · presenti solo CON filtro: {only_f}")
+    for x in examples[:40]:
+        print("  " + x)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--card", default="")
@@ -212,6 +252,9 @@ def main():
     if card.endswith("|tutte"):  # "Nome carta|tutte" = inserzioni in tutte le lingue
         card, language = card[:-len("|tutte")].strip(), None
     client = CardTraderClient(os.environ["CARDTRADER_TOKEN"])
+    if card == "lingua":
+        language_test(index, client)
+        return
     if card == "aggira":
         import time
         exps = sorted(index["expansions"].items(), key=lambda kv: -len(kv[1]["blueprints"]))[:40]
