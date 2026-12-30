@@ -631,3 +631,25 @@ assert "66155:1" in d_c and d_c["66155:1"]["ref"] == 25.4 and d_c["66155:1"]["di
 # 19,67 contro le altre (16,09 25,45 40,49 -> 25,45; storico 25,40): −23%, era un'occasione anche prima
 assert d_c["66155:2"]["discount"] == 23, d_c
 print("CONFRONTO CON LE ALTRE COPIE OK")
+
+# --- lingua filtrata dal bot, non da Cardtrader (la risposta filtrata è più vecchia)
+import cardtrader_api
+class _R:
+    status_code = 200
+    headers = {}
+    def __init__(self, data): self._d = data
+    def raise_for_status(self): pass
+    def json(self): return self._d
+class _S:
+    def __init__(self): self.params = None
+    def get(self, url, params=None, timeout=None):
+        self.params = params
+        mk = lambda i, lang: {"id": i, "blueprint_id": 9, "properties_hash": ({"yugioh_language": lang} if lang else {})}
+        return _R({"9": [mk(1, "en"), mk(2, "it"), mk(3, "EN"), mk(4, None)]})
+    def mount(self, *a): pass
+cl = cardtrader_api.CardTraderClient("t", request_delay=0)
+cl.session = _S()
+got = cl.get_marketplace_products(9, language="en")
+assert "language" not in cl.session.params and [p["id"] for p in got] == [1, 3], (cl.session.params, got)
+assert len(cl.get_marketplace_products(9, language=None)) == 4
+print("LINGUA FILTRATA DAL BOT OK")

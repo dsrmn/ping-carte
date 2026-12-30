@@ -31,6 +31,14 @@ def retry_after_seconds(value, default=10, cap=60):
     return min(max(wait, 1.0), cap)
 
 
+def product_language(product) -> str | None:
+    """Lingua dell'inserzione (proprietà "yugioh_language" o simili), minuscola."""
+    for k, v in (product.get("properties_hash") or {}).items():
+        if "language" in k.lower() and isinstance(v, str):
+            return v.lower()
+    return None
+
+
 class CardTraderClient:
     def __init__(self, token: str, request_delay: float = 1.05):
         self.session = requests.Session()
@@ -134,15 +142,24 @@ class CardTraderClient:
                     grouped.setdefault(p.get("blueprint_id"), []).append(p)
         return grouped
 
+    # La lingua si filtra qui e non con il parametro "language" di Cardtrader:
+    # la risposta filtrata ha una sua cache, più vecchia di quella completa.
+    # Misura del 30/12 su 150 versioni: la completa aveva 37 inserzioni inglesi
+    # appena caricate che la filtrata non aveva ancora (al contrario solo 5).
+    client_side_language = True
+
     def get_marketplace_products(self, blueprint_id: int, language: str | None = "en", foil: bool | None = None):
         """Inserzioni attive per UNA blueprint (lista)."""
         params = {"blueprint_id": blueprint_id}
-        if language:
+        if language and not self.client_side_language:
             params["language"] = language
         if foil is not None:
             params["foil"] = "true" if foil else "false"
         grouped = self._flatten_products(self._get("/marketplace/products", params=params))
-        return [p for lst in grouped.values() for p in lst]
+        products = [p for lst in grouped.values() for p in lst]
+        if language and self.client_side_language:
+            products = [p for p in products if product_language(p) == language.lower()]
+        return products
 
     def get_marketplace_products_by_expansion(self, expansion_id: int, language: str | None = "en"):
         """Inserzioni attive di TUTTE le carte di un'espansione, con una sola
