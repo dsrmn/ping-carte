@@ -153,6 +153,42 @@ telegram_bot.process_commands(tg, c, bs, sa)
 assert bs["telegram_offset"] == 7 and not bs["paused"] and len(FakeTG.sent) == 1
 print("MONITOR E COMANDI OK")
 
+# --- ricostruzione dell'indice con Cardtrader o YGOPRODeck giù per un set:
+# si tengono le versioni e le date dell'indice precedente invece di perderle
+_cwd = os.getcwd()
+_d = tempfile.mkdtemp()
+os.chdir(_d)
+json.dump({"cards": ["Dark Armed Dragon", "Sangan"]}, open("config.json", "w"))
+json.dump({"version": build_card_index.INDEX_VERSION, "fingerprint": "vecchia", "expansions": {
+    "100": {"name": "Phantom Darkness", "code": "ptdn", "release": "2008-02-15",
+            "blueprints": {"1": {"name": "Dark Armed Dragon"}, "77": {"name": "Carta tolta"}}},
+    "200": {"name": "Legendary Collection 2", "code": "lcgx", "release": "2011-04-11", "blueprints": {}}}},
+    open("cards_index.json", "w"))
+_orig_bp, _orig_dates = FakeCT.get_blueprints_for_expansion, build_card_index.load_set_dates
+def _bp_100_down(self, eid):
+    if eid == 100:
+        raise RuntimeError("503 Service Unavailable")
+    return _orig_bp(self, eid)
+FakeCT.get_blueprints_for_expansion = _bp_100_down
+build_card_index.load_set_dates = lambda: {}   # YGOPRODeck non risponde
+os.environ.setdefault("CARDTRADER_TOKEN", "finto")
+sys.argv = ["build_card_index.py"]
+build_card_index.main()
+_idx = json.load(open("cards_index.json"))
+assert set(_idx["expansions"]["100"]["blueprints"]) == {"1"}, _idx["expansions"]["100"]   # solo carte in lista
+assert _idx["expansions"]["100"]["release"] == "2008-02-15"
+assert _idx["expansions"]["200"]["release"] == "2011-04-11"   # data presa dall'indice precedente
+assert _idx["missing"] == [], _idx["missing"]
+# senza indice precedente il set in errore viene saltato come prima
+os.remove("cards_index.json")
+build_card_index.main()
+_idx = json.load(open("cards_index.json"))
+assert "100" not in _idx["expansions"] and _idx["expansions"]["200"]["release"] is None
+FakeCT.get_blueprints_for_expansion, build_card_index.load_set_dates = _orig_bp, _orig_dates
+os.chdir(_cwd)
+shutil.rmtree(_d, ignore_errors=True)
+print("INDICE CON SET IN ERRORE OK")
+
 # --- Format Library finto -----------------------------------------------
 import update_card_list  # noqa: E402
 
@@ -224,6 +260,18 @@ print(monitor.format_wish_message("Dark Armed Dragon", wish).splitlines()[:2])
 summary = monitor.build_daily_summary({"expansions": {}}, {}, {}, {"min_reference_eur": 2, "move_pct": 25, "max_lines": 10},
                                       stats["near"], settings)
 assert "Quasi occasioni" in summary and "15,50 €" in summary, summary
+# riepilogo pieno (10 salite, 10 discese, 10 quasi occasioni con nomi lunghi): sta nel limite di Telegram
+_lname = "Gladiator Beast Heraklinos dal nome molto lungo"
+_idx = {"expansions": {"1": {"name": "Legendary Duelists: espansione dal nome lungo", "blueprints": {
+    str(i): {"name": f"{_lname} {i}", "rarity": "Ultimate Rare"} for i in range(20)}}}}
+_d0, _d7 = state.today(), (state.now() - timedelta(days=7)).date().isoformat()
+_hist = {f"{i}:1st": {_d7: 1000, _d0: (2000 if i < 10 else 500)} for i in range(20)}
+_near = [dict(stats["near"][0], name=f"{_lname} {i}", expansion="Legendary Duelists: espansione dal nome lungo",
+              url=f"https://www.cardtrader.com/en/cards/{900000 + i}") for i in range(10)]
+_scfg = {"min_reference_eur": 2, "move_pct": 25, "max_lines": 10}
+_full = monitor._summary_text(_idx, _hist, {}, _scfg, _near, settings)
+_fit = monitor.build_daily_summary(_idx, _hist, {}, _scfg, _near, settings)
+assert len(_full) > 4096 and len(_fit) <= monitor.SUMMARY_MAX_CHARS and "Quasi occasioni" in _fit, (len(_full), len(_fit))
 
 # --- comandi lista desideri / scadenza ---------------------------------------
 c = json.load(open("config.json")); bs = state.load_bot_state(); wl2 = {}
@@ -443,6 +491,22 @@ r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), sta
 assert "Versioni controllate nell'ultima ora" in r, r
 print("🆕 E /stato OK")
 
+# --- desideri e copie nuove (sconto 0) non contano come occasioni del giorno
+_d = state.today()
+_sa = {"1:10": {"p": 500, "d": _d, "n": "Jinzo", "s": 40},
+       "w:2:20": {"p": 300, "d": _d, "n": "Sangan", "s": 0},
+       "n:3:30": {"p": 900, "d": _d, "n": "Goyo Guardian", "s": 0},
+       "4:40": {"p": None, "d": _d}}  # vecchio formato: non conta
+_deals, _others = state.alerts_of_day(_sa, _d)
+assert len(_deals) == 1 and len(_others) == 2
+r, _ = telegram_bot.handle_command("/oggi", json.load(open("config.json")), state.load_bot_state(), _sa, {})
+assert "(1 in totale)" in r and "Sangan" not in r and "Goyo" not in r, r
+r, _ = telegram_bot.handle_command("/stato", json.load(open("config.json")), state.load_bot_state(), _sa, {})
+assert "Occasioni notificate oggi: 1 (più 2 desideri e copie nuove)" in r, r
+_sum = monitor.build_daily_summary({"expansions": {}}, {}, _sa, json.load(open("config.json"))["daily_summary"])
+assert "Occasioni notificate oggi: 1 (dettagli con /oggi) · desideri e copie nuove: 2" in _sum, _sum
+print("OCCASIONI DEL GIORNO SENZA DESIDERI E COPIE NUOVE OK")
+
 # --- riepilogo economiche, attesa tra messaggi della stessa carta, silenziate --
 def deal(key, price, ref, card="X", **kw):
     return dict({"alert_key": key, "price": price, "ref": ref, "discount": round((1 - price / ref) * 100),
@@ -496,6 +560,34 @@ tg_ok = TgFinto()
 monitor.Notifier(tg_ok, cfg_l, bs_f, sa_f, pend_f, {}, True).flush({}, {}, {})
 assert len(tg_ok.sent) == 1 and "9:3" in sa_f, (tg_ok.sent, pend_f)
 print("OCCASIONI NON MANDATE: RESTANO IN ATTESA OK")
+# più di 5 occasioni sulla stessa carta: si segnano come mandate solo le 5
+# mostrate nel messaggio, le altre ("…e altre N") restano da mandare
+cfg_7 = {"notifications": {"max_messages_per_run": 5, "card_cooldown_min": 180, "cheap_below_eur": 1.5},
+         "deal_criteria": {"big_saving_eur": 100}}
+sa_7, tg_7 = {}, TgFinto()
+seven = [dl(f"7:{i}", 5.0 + i * 0.1, 10.0) for i in range(7)]
+monitor.Notifier(tg_7, cfg_7, {"paused": False}, sa_7, {"cheap": {}, "held": {}}, {}, True).flush(
+    {"Jinzo": seven}, {}, {})
+assert len(tg_7.sent) == 1 and "altre 2 inserzioni" in tg_7.sent[0], tg_7.sent
+assert sorted(sa_7) == [f"7:{i}" for i in range(5)], sorted(sa_7)
+print("OLTRE LE 5 MOSTRATE: NON SEGNATE OK")
+# --- riepilogo economiche: niente carte silenziate e rispetto del limite di messaggi
+cfg_d = {"notifications": {"max_messages_per_run": 1, "cheap_digest_every_min": 0},
+         "deal_criteria": {"big_saving_eur": 10}}
+pend_d = {"cheap": {"6:1": dl("6:1", 0.5, 1.0) | {"card": "Rescue Cat"},
+                    "6:2": dl("6:2", 0.6, 1.2) | {"card": "Sangan"}}, "held": {}}
+sa_d, tg_d = {}, TgFinto()
+nd = monitor.Notifier(tg_d, cfg_d, {"paused": False, "silenced": {"rescue cat": "2999-01-01"}},
+                      sa_d, pend_d, {}, True)
+nd.digest()
+assert len(tg_d.sent) == 1 and "Sangan" in tg_d.sent[0] and "Rescue Cat" not in tg_d.sent[0], tg_d.sent
+assert "6:2" in sa_d and "6:1" not in sa_d and pend_d["cheap"] == {}, (sa_d, pend_d)
+# limite di messaggi già raggiunto: il riepilogo aspetta il giro dopo
+pend_d["cheap"]["6:3"] = dl("6:3", 0.6, 1.2) | {"card": "Sangan"}
+nd.digest()
+assert len(tg_d.sent) == 1 and "6:3" in pend_d["cheap"], pend_d
+print("RIEPILOGO ECONOMICHE: SILENZIATE E LIMITE OK")
+
 # limite raggiunto dai desideri: restano in attesa le occasioni normali, i desideri e le copie nuove
 wish = dl("w:7:1", 5.0, 6.0) | {"target": 6.0}
 wish2 = dl("w:7:9", 5.0, 6.0) | {"target": 6.0}
@@ -553,6 +645,19 @@ FakeTG.docs = []
 telegram_bot.process_commands(tg_b, json.load(open("config.json")), {"telegram_offset": 0, "overrides": {}, "paused": False},
                               sa_b, {}, purch2)
 assert len(purch2) == 1 and FakeTG.docs and FakeTG.docs[0][0].endswith(".csv"), (purch2, FakeTG.docs)
+# file degli acquisti non partito: arriva comunque una risposta
+_orig_doc = FakeTG.send_document
+FakeTG.send_document = lambda self, filename, data, caption="": False
+tg_b.updates = [{"update_id": 52, "message": {"chat": {"id": 42}, "text": "/acquisti"}}]
+FakeTG.sent = []
+telegram_bot.process_commands(tg_b, json.load(open("config.json")), {"telegram_offset": 52, "overrides": {}, "paused": False},
+                              sa_b, {}, purch2)
+FakeTG.send_document = _orig_doc
+assert any("Non sono riuscito a mandare il file" in m for m in FakeTG.sent), FakeTG.sent
+# /voglio con prezzo 0: rifiutato (l'avviso non arriverebbe mai)
+_wl0 = {}
+r, ch = telegram_bot.handle_command("/voglio Dark Armed Dragon 0", {"cards": [], "format_library": {}}, {}, {}, _wl0)
+assert not _wl0 and not ch and "più di 0" in r, (r, _wl0)
 r, _ = telegram_bot.handle_command("/silenziate", {"cards": [], "format_library": {}}, bs_b, {}, {})
 assert "dark armed dragon" in r
 r, _ = telegram_bot.handle_command("/riattiva Dark Armed Dragon", {"cards": [], "format_library": {}}, bs_b, {}, {})
@@ -661,6 +766,16 @@ except SystemExit as e:
     assert "errori di fila" in str(e), e
 FakeCT.get_marketplace_products = orig_get
 print("CARDTRADER IN ERRORE: GIRO FALLITO OK")
+
+# --- inserzioni a 0 € o senza prezzo: scartate, il giro continua
+def all_zero(self, bp, language="en"):
+    bad = prod(9011, bp, 5); bad["price"]["cents"] = None
+    return [prod(9000 + i, bp, 0) for i in range(4)] + [prod(9010, bp, 5), bad]
+FakeCT.get_marketplace_products = all_zero
+ss = json.load(open("scan_state.json")); ss["last"] = {}; json.dump(ss, open("scan_state.json", "w"))
+monitor.main()
+FakeCT.get_marketplace_products = orig_get
+print("PREZZO ZERO OK")
 
 # --- Retry-After di Cardtrader: numeri decimali o date non fanno fallire la richiesta
 import cardtrader_api  # noqa: E402

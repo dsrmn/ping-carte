@@ -99,11 +99,14 @@ jobs:
           done
           if ! git diff --staged --quiet; then
             git commit -m "Aggiorna lista carte / indice"
+            pushed=0
             for i in 1 2 3 4 5; do
-              git pull --rebase && git push && break
+              if git pull --rebase && git push; then pushed=1; break; fi
+              git rebase --abort 2>/dev/null || true
               echo "Push fallito (tentativo $i), riprovo tra 5 secondi..."
               sleep 5
             done
+            if [ "$pushed" != 1 ]; then echo "::error::Push fallito 5 volte: modifiche non salvate"; exit 1; fi
           fi
 
       - name: Pagina web nel ramo degli stati

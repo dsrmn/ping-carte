@@ -110,6 +110,39 @@ def index_is_current(config) -> bool:
             and idx.get("fingerprint") == cards_fingerprint(config))
 
 
+def load_previous_index():
+    """Espansioni dell'indice attuale ({id: dati}), per riusarle se Cardtrader
+    o YGOPRODeck non rispondono durante la ricostruzione. {} se non c'è."""
+    try:
+        with open(INDEX_FILE, encoding="utf-8") as f:
+            idx = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return {}
+    exps = idx.get("expansions") if isinstance(idx, dict) else None
+    return exps if isinstance(exps, dict) else {}
+
+
+def reuse_previous(prev_exp, wanted_names):
+    """Le versioni di un'espansione prese dall'indice precedente, solo per le
+    carte ancora nella lista. None se non ne resta nessuna."""
+    if not isinstance(prev_exp, dict) or not isinstance(prev_exp.get("blueprints"), dict):
+        return None
+    kept = {bp_id: bp for bp_id, bp in prev_exp["blueprints"].items()
+            if isinstance(bp, dict) and normalize(bp.get("name", "")) in wanted_names}
+    return (prev_exp | {"blueprints": kept}) if kept else None
+
+
+def release_date(exp, exp_name, set_dates, prev_exp):
+    """Data di uscita da YGOPRODeck; se lì non c'è (sito giù o set non
+    trovato) quella già salvata nell'indice precedente."""
+    code = (exp.get("code") or "").lower()
+    found = (set_dates.get("by_code", {}).get(code)
+             or set_dates.get("by_name", {}).get(exp_name.strip().lower()))
+    if not found and isinstance(prev_exp, dict):
+        found = prev_exp.get("release")
+    return found
+
+
 def main():
     with open(CONFIG_FILE, encoding="utf-8") as f:
         config = json.load(f)
@@ -135,17 +168,32 @@ def main():
     print(f"  -> {len(expansions)} espansioni trovate")
 
     set_dates = load_set_dates()
+    previous = load_previous_index()
     out = {}
     total = 0
+    failed = reused = 0
     for i, exp in enumerate(expansions, 1):
         exp_id = exp["id"]
         exp_name = exp.get("name", str(exp_id))
         if i % 50 == 0 or i == len(expansions):
             print(f"[{i}/{len(expansions)}] ...")
+        prev_exp = previous.get(str(exp_id))
         try:
             blueprints = client.get_blueprints_for_expansion(exp_id)
         except Exception as e:
-            print(f"  ! Errore sul set '{exp_name}', salto: {e}")
+            failed += 1
+            old = reuse_previous(prev_exp, wanted_names)
+            if old is None:
+                print(f"  ! Errore sul set '{exp_name}', salto: {e}")
+                continue
+            # Cardtrader non risponde per questo set: teniamo le versioni
+            # dell'indice precedente invece di perderle fino al prossimo lunedì
+            print(f"  ! Errore sul set '{exp_name}', tengo le {len(old['blueprints'])} versioni "
+                  f"dell'indice precedente: {e}")
+            reused += 1
+            out[str(exp_id)] = old
+            total += len(old["blueprints"])
+            found_names.update(normalize(bp.get("name", "")) for bp in old["blueprints"].values())
             continue
 
         kept = {}
@@ -166,8 +214,7 @@ def main():
             out[str(exp_id)] = {
                 "name": exp_name,
                 "code": (exp.get("code") or "").lower(),
-                "release": (set_dates.get("by_code", {}).get((exp.get("code") or "").lower())
-                            or set_dates.get("by_name", {}).get(exp_name.strip().lower())),
+                "release": release_date(exp, exp_name, set_dates, prev_exp),
                 "blueprints": kept,
             }
             total += len(kept)
@@ -176,6 +223,8 @@ def main():
     print("\n=== RISULTATO ===")
     print(f"Carte trovate: {len(wanted_names) - len(missing)}/{len(wanted_names)}")
     print(f"Versioni (blueprint): {total} in {len(out)} espansioni")
+    if failed:
+        print(f"Espansioni con errore Cardtrader: {failed} (riprese dall'indice precedente: {reused})")
     print(f"Espansioni con data di uscita: {sum(1 for e in out.values() if e.get('release'))}/{len(out)}")
     with_img = sum(1 for e in out.values() for b in e["blueprints"].values() if b.get("image"))
     print(f"Versioni con immagine: {with_img}/{total}")

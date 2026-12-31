@@ -39,7 +39,7 @@ from datetime import timedelta
 
 from state import (CONFIG_FILE, BOT_STATE_FILE, WISHLIST_FILE, PURCHASES_FILE,
                    load_json, save_json, load_bot_state, load_sent_alerts, load_wishlist,
-                   effective_discount, silenced_cards, today, now)
+                   effective_discount, silenced_cards, today, now, alerts_of_day)
 
 INDEX_FILE = "cards_index.json"
 SILENCE_DAYS = 7
@@ -139,14 +139,30 @@ class Telegram:
         if self.dry_run:
             print(f"----- [dry-run] file {filename} ({len(data)} byte) -----")
             return True
-        try:
-            resp = requests.post(API.format(token=self.token, method="sendDocument"),
-                                 data={"chat_id": self.chat_id, "caption": caption},
-                                 files={"document": (filename, data)}, timeout=60)
-        except requests.RequestException as e:
-            print(f"  ! Errore invio file Telegram: {e}")
-            return False
-        return resp.status_code == 200
+        url = API.format(token=self.token, method="sendDocument")
+        for attempt in (1, 2):
+            try:
+                resp = requests.post(url, data={"chat_id": self.chat_id, "caption": caption},
+                                     files={"document": (filename, data)}, timeout=60)
+            except requests.RequestException as e:
+                # connessione caduta o lenta: un secondo tentativo
+                print(f"  ! Errore invio file Telegram: {e}")
+                if attempt == 1:
+                    time.sleep(2)
+                    continue
+                return False
+            if resp.status_code == 429 and attempt == 1:
+                # troppi messaggi: aspetta quanto chiede Telegram (al massimo 60 s) e riprova
+                try:
+                    wait = float(resp.json()["parameters"]["retry_after"])
+                except (ValueError, KeyError, TypeError):
+                    wait = 5
+                time.sleep(min(max(wait, 1), 60))
+                continue
+            if resp.status_code != 200:
+                print(f"  ! Errore invio file Telegram: {resp.status_code} {resp.text[:200]}")
+            return resp.status_code == 200
+        return False
 
 
 # ---------------------------------------------------------------------------
@@ -229,6 +245,9 @@ def handle_command(text, config, bot_state, sent_alerts, wishlist=None):
         if not m:
             return "Scrivi nome inglese e prezzo massimo, es. /voglio Dark Armed Dragon 15", False
         name, price = m.group(1).strip(), float(m.group(2).replace(",", "."))
+        if price <= 0:
+            # con 0 € l'avviso non arriverebbe mai
+            return "Il prezzo massimo deve essere più di 0 €, es. /voglio Dark Armed Dragon 15", False
         name = _find_card(name, config["cards"]) or name
         added = _add_card(name, config)
         wishlist[name.lower()] = {"name": name, "max": price, "since": today()}
@@ -278,21 +297,22 @@ def handle_command(text, config, bot_state, sent_alerts, wishlist=None):
 
     if cmd == "/stato":
         d = today()
-        n_today = sum(1 for v in sent_alerts.values() if v.get("d") == d and v.get("n"))
+        deals_today, others_today = alerts_of_day(sent_alerts, d)
         state = "⏸ in pausa" if bot_state["paused"] else "▶️ attivo"
         return (f"<b>Stato bot Yu-Gi-Oh!</b>\n"
                 f"Notifiche: {state}\n"
                 f"Carte monitorate: {len(config['cards'])}\n"
                 f"Sconto minimo: {effective_discount(config, bot_state)}%\n"
                 f"Solo CT Zero: {'sì' if config.get('ct_zero_only', True) else 'no'}\n"
-                f"Occasioni notificate oggi: {n_today}\n"
+                f"Occasioni notificate oggi: {len(deals_today)}"
+                + (f" (più {len(others_today)} desideri e copie nuove)" if others_today else "") + "\n"
                 f"Lista desideri: {len(wishlist)} carte\n"
                 f"{_coverage()}"
                 f"Scadenza token cron-job.org: {bot_state.get('cron_token_expires') or 'non impostata (/scadenza)'}"), False
 
     if cmd == "/oggi":
         d = today()
-        rows = [v for v in sent_alerts.values() if v.get("d") == d and v.get("n")]
+        rows, _ = alerts_of_day(sent_alerts, d)
         if not rows:
             return "Oggi nessuna occasione notificata, per ora.", False
         rows.sort(key=lambda v: -(v.get("s") or 0))
@@ -417,9 +437,12 @@ def process_commands(tg, config, bot_state, sent_alerts, wishlist=None, purchase
                 tg.send("Nessun acquisto registrato. Usa il pulsante ✅ Comprata sotto le occasioni.")
             else:
                 spent = sum(p.get("price_cents") or 0 for p in purchases) / 100
-                tg.send_document(f"acquisti_ping-carte_{today()}.csv", purchases_csv(purchases),
-                                 caption=f"{len(purchases)} acquisti, {spent:.2f} € in tutto. "
-                                         "Formato export Cardtrader: importalo nell'archivio carte.")
+                if not tg.send_document(f"acquisti_ping-carte_{today()}.csv", purchases_csv(purchases),
+                                        caption=f"{len(purchases)} acquisti, {spent:.2f} € in tutto. "
+                                                "Formato export Cardtrader: importalo nell'archivio carte."):
+                    # prima, se il file non partiva, non arrivava nessuna risposta
+                    tg.send("⚠️ Non sono riuscito a mandare il file degli acquisti. "
+                            "Riprova con /acquisti tra qualche minuto.")
             continue
         reply, cfg_changed = handle_command(text, config, bot_state, sent_alerts, wishlist)
         changed = changed or cfg_changed
