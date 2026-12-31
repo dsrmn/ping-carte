@@ -171,8 +171,12 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
             series[d] = int(round(current * 100))
         hist_ref = history_reference(series, settings["min_history_days"])
         ref = min(current, hist_ref) if hist_ref else current
-        return ref, bool(hist_ref) and hist_ref < current
+        return ref, bool(hist_ref) and hist_ref < current, hist_ref
 
+    # Per confrontare un'inserzione con le ALTRE (senza il suo prezzo, che con
+    # poche copie abbassa la mediana proprio quando è conveniente):
+    # classe -> (valori della base di calcolo, fattore di condizione, storico)
+    pools = {}
     overall = reference(eligible, base) if len(eligible) >= settings["min_listings"] else None
     by_class = {}
     for item in eligible:
@@ -181,10 +185,13 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
     refs = {}
     for cls, items in by_class.items():
         if len(items) >= settings["min_listings"]:
-            ref, from_hist = reference(items, f"{base}:{cls}")
+            ref, from_hist, hist_ref = reference(items, f"{base}:{cls}")
             refs[cls] = (ref, from_hist, len(items), cls)
-        elif cls == "NM" and overall:
-            refs[cls] = (overall[0], overall[1], len(eligible), None)
+            pools[cls] = ([x for x, _, _ in items], 1.0, hist_ref)
+    # NM con troppe poche copie: NON la mediana grezza di tutte le condizioni
+    # (fatta quasi solo di SP/MP, quindi troppo bassa per una NM: una Moray of
+    # Greed NM a 5,75 € contro SP a 7,11 € risultava solo −19%), ma il
+    # riferimento "equivalente NM" qui sotto, che riporta ogni condizione a NM.
     # SP/MP con troppe poche copie: riferimento stimato dalle Near Mint, ridotto
     # di una percentuale fissa (config: condition_fallback_factors)
     factors = settings.get("fallback_factors", {})
@@ -209,6 +216,7 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                 f = all_f[cls]
                 note = "stimata da tutte le condizioni" + (f" (−{round((1 - f) * 100)}%)" if f < 1 else "")
                 refs[cls] = (nm_equiv * f, False, len(norm), note)
+                pools[cls] = (norm, f, None)
         elif edition == "1st" and unlimited_pool:
             # 1ª edizione con troppe poche copie: si confronta con le Unlimited
             # della stessa versione (di solito la 1ª edizione vale almeno quanto
@@ -223,6 +231,11 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                     note = "stimata dalle Unlimited" + (f" (−{round((1 - f) * 100)}%)" if f < 1 else "")
                     refs[cls] = (nm_equiv * f, False, len(norm_u), note)
 
+    if "NM" in by_class and "NM" not in refs and overall:
+        # ultima risorsa (es. condizioni non riconosciute): la mediana grezza
+        refs["NM"] = (overall[0], overall[1], len(eligible), None)
+        pools["NM"] = ([x for x, _, _ in eligible], 1.0, overall[2])
+
     for price, p, hub in eligible:
         cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
         if cls not in refs:
@@ -235,6 +248,16 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                     scarce.append(item)
             continue
         ref, from_hist, n_ref, ref_cls = refs[cls]
+        if cls in pools:
+            vals, f, hist_ref = pools[cls]
+            rest = list(vals)
+            own = price / f if f != 1.0 else price
+            if own in rest:
+                rest.remove(own)
+                if len(rest) >= 2:
+                    current = trimmed_median(rest, settings["trim_pct"]) * f
+                    ref = min(current, hist_ref) if hist_ref else current
+                    from_hist = bool(hist_ref) and hist_ref < current
         if settings["ct_zero_only"] and not hub:
             continue
         if settings["deal_countries"] and (p.get("user") or {}).get("country_code") not in settings["deal_countries"]:

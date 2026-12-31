@@ -29,14 +29,20 @@ Gira su GitHub Actions, avviato da cron-job.org ogni 15 minuti.
 
 **Prezzo di riferimento**: mediana delle inserzioni attuali (tolti gli
 estremi, `trim_pct`) di tutti i venditori che rispettano i filtri, calcolata
-separatamente per:
+senza l'inserzione che si sta valutando (ognuna si confronta con le altre:
+con poche copie il suo prezzo abbasserebbe la mediana proprio quando è
+conveniente) e separatamente per:
 - **edizione** (1ª edizione / Unlimited);
 - **condizione** (Near Mint, Slightly Played, Moderately Played): una MP si
   confronta con le MP. Se di una condizione ci sono meno di
-  `min_listings_for_average` inserzioni, le Near Mint usano la mediana di
-  tutte le condizioni; per SP e MP il riferimento è stimato dalle Near Mint
-  ridotte di una percentuale fissa (`condition_fallback_factors`: SP −15%,
-  MP −30%).
+  `min_listings_for_average` inserzioni, le Near Mint usano un prezzo
+  "equivalente NM": ogni copia di quell'edizione viene riportata a Near Mint
+  dividendo per il fattore della sua condizione (SP 0,85, MP 0,70, Played
+  0,55, Poor 0,40) e si prende la mediana. Prima si usava la mediana grezza
+  di tutte le condizioni, che con poche NM è fatta quasi solo di SP/MP ed è
+  troppo bassa (una NM a 5,75 € contro SP a 7,11 € risultava solo −19%). Per
+  SP e MP con poche copie il riferimento è quello delle Near Mint ridotto di
+  una percentuale fissa (`condition_fallback_factors`: SP −15%, MP −30%).
 
 Dopo `price_history.min_days_for_reference` giorni di storico si usa il più
 basso tra la mediana di oggi e quella delle ultime settimane.

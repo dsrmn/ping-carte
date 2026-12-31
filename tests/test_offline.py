@@ -374,6 +374,76 @@ assert d5 and d5[0]["ref_condition"].startswith("stimata dalle Unlimited"), f5
 print(monitor.format_message("Evil HERO Malicious Edge", d5, None).splitlines()[3])
 print("MALICIOUS EDGE OK")
 
+# --- NM con poche copie: riferimento "equivalente NM", non la mediana grezza --
+# Caso reale 28/12: Moray of Greed SOVR Unlimited, Anonymous Bards (US, CT Zero)
+# NM a 5,75 €; le altre copie in inglese sono SP (7,11, 7,11, 10,05). Prima il
+# riferimento della NM era la mediana grezza 7,11 € (quasi tutta SP): −19%,
+# sotto la soglia del 20%, nessun avviso.
+exp_m = {"name": "Stardust Overdrive", "code": "sovr", "release": "2009-11-01",
+         "blueprints": {"75114": {"name": "Moray of Greed", "number": "058", "rarity": "Common"}}}
+prods_m = {75114: [prod_ed(1, 75114, 5.75, False, rarity="Common"),
+                   prod_ed(2, 75114, 7.11, False, cond="Slightly Played", country="DE", rarity="Common"),
+                   prod_ed(3, 75114, 7.11, False, cond="Slightly Played", country="DE", rarity="Common"),
+                   prod_ed(4, 75114, 10.05, False, cond="Slightly Played", country="IT", rarity="Common")]}
+s_m = dict(s4, discount=20, min_saving=0.10)
+hist_m = {"75114:unl": {(monitor.now() - monitor.timedelta(days=i)).date().isoformat(): 711 for i in range(1, 10)}}
+f_m = monitor.check_expansion(exp_m, prods_m, s_m, {}, hist_m, {"listings": 0, "ct_zero": 0}, {})
+d_m = f_m.get("Moray of Greed", [])
+assert [x["alert_key"] for x in d_m] == ["75114:1"], f_m
+assert d_m[0]["ref"] > 8 and d_m[0]["discount"] >= 30 and "tutte le condizioni" in d_m[0]["ref_condition"], d_m
+# NM con almeno 3 copie NM: mediana delle ALTRE NM (8,0 8,2 8,4 -> 8,2)
+prods_m2 = {75114: [prod_ed(i, 75114, p, False, rarity="Common") for i, p in enumerate([8.0, 8.2, 8.4, 6.0], 1)]}
+f_m2 = monitor.check_expansion(exp_m, prods_m2, s_m, {}, {}, {"listings": 0, "ct_zero": 0}, {})
+assert f_m2["Moray of Greed"][0]["ref_condition"] == "NM" and f_m2["Moray of Greed"][0]["ref"] == 8.2, f_m2
+print("RIFERIMENTO NM CON POCHE COPIE OK")
+
+# --- confronto con le ALTRE copie: il prezzo dell'inserzione non abbassa il suo riferimento
+# Caso reale 30/12: Cyber Dragon Collector's Tins 2006 Secret Rare Unlimited SP,
+# GameNation (CA) a 16,09 €. Altre SP in inglese: 19,67, 25,45, 40,49 €; storico SP 25,40 €.
+# Con la sua copia nella mediana il riferimento era 19,67 € (−18%, niente avviso);
+# confrontata con le altre è 25,40 € (−37%).
+exp_c = {"name": "Collector's Tins 2006", "code": "ct03", "release": "2006-08-01",
+         "blueprints": {"66155": {"name": "Cyber Dragon", "number": "002", "rarity": "Secret Rare"}}}
+prods_c = {66155: [prod_ed(1, 66155, 16.09, False, cond="Slightly Played", country="CA"),
+                   prod_ed(2, 66155, 19.67, False, cond="Slightly Played"),
+                   prod_ed(3, 66155, 25.45, False, cond="Slightly Played"),
+                   prod_ed(4, 66155, 40.49, False, cond="Slightly Played", country="IT")]}
+hist_c = {"66155:unl:SP": {(monitor.now() - monitor.timedelta(days=i)).date().isoformat(): 2540 for i in range(1, 10)}}
+f_c = monitor.check_expansion(exp_c, prods_c, s_m, {}, hist_c, {"listings": 0, "ct_zero": 0}, {})
+d_c = {x["alert_key"]: x for x in f_c.get("Cyber Dragon", [])}
+assert "66155:1" in d_c and d_c["66155:1"]["ref"] == 25.4 and d_c["66155:1"]["discount"] == 37, f_c
+# 19,67 contro le altre (16,09 25,45 40,49 -> 25,45; storico 25,40): −23%, era un'occasione anche prima
+assert d_c["66155:2"]["discount"] == 23, d_c
+print("CONFRONTO CON LE ALTRE COPIE OK")
+
+# --- lingua filtrata dal bot, non da Cardtrader (la risposta filtrata è più vecchia)
+import cardtrader_api
+class _R:
+    status_code = 200
+    headers = {}
+    def __init__(self, data): self._d = data
+    def raise_for_status(self): pass
+    def json(self): return self._d
+class _S:
+    def __init__(self): self.params = None
+    def get(self, url, params=None, timeout=None):
+        self.params = params
+        mk = lambda i, lang: {"id": i, "blueprint_id": 9, "properties_hash": ({"yugioh_language": lang} if lang else {})}
+        return _R({"9": [mk(1, "en"), mk(2, "it"), mk(3, "EN"), mk(4, None)]})
+    def mount(self, *a): pass
+# (una prova precedente sostituisce requests.Session: qui serve quella vera)
+_sess = cardtrader_api.requests.Session
+cardtrader_api.requests.Session = cardtrader_api.requests.sessions.Session
+try:
+    cl = cardtrader_api.CardTraderClient("t", request_delay=0)
+finally:
+    cardtrader_api.requests.Session = _sess
+cl.session = _S()
+got = cl.get_marketplace_products(9, language="en")
+assert "language" not in cl.session.params and [p["id"] for p in got] == [1, 3], (cl.session.params, got)
+assert len(cl.get_marketplace_products(9, language=None)) == 4
+print("LINGUA FILTRATA DAL BOT OK")
+
 # --- ordine dei controlli carta per carta -----------------------------------
 import time as _t
 idx_q = {"expansions": {"1": {"name": "A", "blueprints": {

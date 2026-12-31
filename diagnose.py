@@ -88,11 +88,11 @@ def evaluate(bp, exp, products, s):
         for it in items:
             by_cls[CONDITION_CLASS.get((it[1].get("properties_hash") or {}).get("condition"), "?")].append(it)
         refs = {}
+        pools = {}   # come nel bot: ogni inserzione si confronta con le ALTRE
         for cls, its in by_cls.items():
             if len(its) >= s["min_listings"]:
                 refs[cls] = trimmed_median([x for x, _, _ in its], s["trim"])
-            elif cls == "NM" and overall:
-                refs[cls] = overall
+                pools[cls] = ([x for x, _, _ in its], 1.0)
         if "NM" in refs:
             for cls, factor in s["fallback"].items():
                 if cls in by_cls and cls not in refs:
@@ -109,6 +109,7 @@ def evaluate(bp, exp, products, s):
                 eq = trimmed_median(norm, s["trim"])
                 for cls in missing:
                     refs[cls] = eq * all_f[cls]
+                    pools[cls] = (norm, all_f[cls])
             elif ed == "1st":
                 pool = list(by_ed.get("unl", [])) + [r for r in ref_only if edition_key(r[1]) == "unl"]
                 norm_u = [x / all_f[CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")]
@@ -118,9 +119,20 @@ def evaluate(bp, exp, products, s):
                     eq = trimmed_median(norm_u, s["trim"])
                     for cls in missing:
                         refs[cls] = eq * all_f[cls]
+        if "NM" in by_cls and "NM" not in refs and overall:
+            refs["NM"] = overall   # ultima risorsa, come nel bot
+            pools["NM"] = ([x for x, _, _ in items], 1.0)
         for price, p, hub in items:
             cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
             ref = refs.get(cls)
+            if cls in pools:
+                vals, f = pools[cls]
+                rest = list(vals)
+                own = price / f if f != 1.0 else price
+                if own in rest:
+                    rest.remove(own)
+                    if len(rest) >= 2:
+                        ref = trimmed_median(rest, s["trim"]) * f
             if ref is None:
                 out.append((price, p, "no_ref_condizione", None))
             elif s["ct_zero_only"] and not hub:

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T11:10:55+00:00",
+ "updated_at": "2026-12-28T12:12:30+00:00",
  "formats": {
   "Edison": {
    "decks_read": 399,
@@ -12,12 +12,12 @@
     {
      "name": "Stardust Dragon",
      "decks": 398,
-     "copies": 438
+     "copies": 436
     },
     {
      "name": "Brionac, Dragon of the Ice Barrier",
-     "decks": 389,
-     "copies": 389
+     "decks": 388,
+     "copies": 388
     },
     {
      "name": "Black Rose Dragon",
@@ -26,8 +26,8 @@
     },
     {
      "name": "Goyo Guardian",
-     "decks": 385,
-     "copies": 385
+     "decks": 383,
+     "copies": 383
     },
     {
      "name": "Ally of Justice Catastor",
@@ -41,8 +41,8 @@
     },
     {
      "name": "Mystical Space Typhoon",
-     "decks": 371,
-     "copies": 371
+     "decks": 370,
+     "copies": 370
     },
     {
      "name": "Torrential Tribute",
@@ -51,8 +51,8 @@
     },
     {
      "name": "D.D. Crow",
-     "decks": 343,
-     "copies": 641
+     "decks": 340,
+     "copies": 634
     },
     {
      "name": "Trap Dustshoot",
@@ -60,19 +60,19 @@
      "copies": 339
     },
     {
-     "name": "Colossal Fighter",
-     "decks": 334,
-     "copies": 357
-    },
-    {
      "name": "Brain Control",
      "decks": 334,
      "copies": 334
     },
     {
+     "name": "Colossal Fighter",
+     "decks": 332,
+     "copies": 355
+    },
+    {
      "name": "Gorz the Emissary of Darkness",
-     "decks": 324,
-     "copies": 324
+     "decks": 327,
+     "copies": 327
     },
     {
      "name": "Thought Ruler Archfiend",
@@ -82,47 +82,47 @@
     {
      "name": "Dimensional Prison",
      "decks": 310,
-     "copies": 630
+     "copies": 633
     },
     {
      "name": "Chimeratech Fortress Dragon",
      "decks": 299,
-     "copies": 431
+     "copies": 430
     },
     {
      "name": "Cyber Dragon",
      "decks": 291,
-     "copies": 536
+     "copies": 538
     },
     {
      "name": "Bottomless Trap Hole",
-     "decks": 286,
-     "copies": 557
+     "decks": 284,
+     "copies": 552
     },
     {
      "name": "Solemn Judgment",
-     "decks": 277,
-     "copies": 277
+     "decks": 278,
+     "copies": 278
     },
     {
      "name": "Dust Tornado",
-     "decks": 266,
-     "copies": 582
+     "decks": 262,
+     "copies": 571
     },
     {
      "name": "Dark End Dragon",
-     "decks": 243,
-     "copies": 243
+     "decks": 242,
+     "copies": 242
     },
     {
      "name": "Armory Arm",
-     "decks": 227,
-     "copies": 258
+     "decks": 226,
+     "copies": 257
     },
     {
      "name": "Royal Oppression",
-     "decks": 226,
-     "copies": 431
+     "decks": 225,
+     "copies": 429
     },
     {
      "name": "Dark Armed Dragon",
@@ -131,8 +131,8 @@
     },
     {
      "name": "Magical Android",
-     "decks": 218,
-     "copies": 219
+     "decks": 216,
+     "copies": 217
     },
     {
      "name": "Allure of Darkness",
@@ -141,93 +141,93 @@
     },
     {
      "name": "Caius the Shadow Monarch",
-     "decks": 195,
-     "copies": 436
+     "decks": 197,
+     "copies": 440
     },
     {
-     "name": "Blackwing - Gale the Whirlwind",
+     "name": "Reinforcement of the Army",
      "decks": 190,
      "copies": 190
     },
     {
-     "name": "Blackwing Armor Master",
-     "decks": 186,
-     "copies": 315
+     "name": "Blackwing - Gale the Whirlwind",
+     "decks": 188,
+     "copies": 188
     },
     {
-     "name": "Reinforcement of the Army",
-     "decks": 186,
-     "copies": 186
+     "name": "Blackwing Armor Master",
+     "decks": 185,
+     "copies": 315
     },
     {
      "name": "Blackwing - Sirocco the Dawn",
      "decks": 181,
-     "copies": 532
+     "copies": 529
     },
     {
      "name": "Blackwing - Vayu the Emblem of Honor",
-     "decks": 173,
+     "decks": 171,
      "copies": 406
     },
     {
      "name": "Blackwing Armed Wing",
-     "decks": 173,
-     "copies": 359
+     "decks": 171,
+     "copies": 356
     },
     {
      "name": "Blackwing - Silverwind the Ascendant",
-     "decks": 173,
-     "copies": 185
+     "decks": 171,
+     "copies": 184
     },
     {
      "name": "Pulling the Rug",
-     "decks": 169,
+     "decks": 168,
      "copies": 337
     },
     {
      "name": "Deck Devastation Virus",
-     "decks": 169,
-     "copies": 284
-    },
-    {
-     "name": "Mist Wurm",
-     "decks": 161,
-     "copies": 161
+     "decks": 167,
+     "copies": 282
     },
     {
      "name": "Fossil Dyna Pachycephalo",
-     "decks": 160,
+     "decks": 159,
      "copies": 240
     },
     {
-     "name": "Plaguespreader Zombie",
-     "decks": 154,
-     "copies": 154
+     "name": "Mist Wurm",
+     "decks": 159,
+     "copies": 159
     },
     {
-     "name": "Card Trooper",
-     "decks": 150,
-     "copies": 150
+     "name": "Plaguespreader Zombie",
+     "decks": 157,
+     "copies": 157
     },
     {
      "name": "Book of Moon",
-     "decks": 149,
-     "copies": 295
+     "decks": 153,
+     "copies": 302
+    },
+    {
+     "name": "Card Trooper",
+     "decks": 153,
+     "copies": 153
+    },
+    {
+     "name": "Necro Gardna",
+     "decks": 151,
+     "copies": 151
     },
     {
      "name": "Ryko, Lightsworn Hunter",
      "decks": 148,
-     "copies": 372
-    },
-    {
-     "name": "Necro Gardna",
-     "decks": 147,
-     "copies": 147
+     "copies": 374
     },
     {
      "name": "Lightning Vortex",
-     "decks": 134,
-     "copies": 142
+     "decks": 137,
+     "copies": 147
     },
     {
      "name": "Kycoo the Ghost Destroyer",
@@ -235,34 +235,29 @@
      "copies": 156
     },
     {
-     "name": "Mind Control",
-     "decks": 122,
-     "copies": 122
-    },
-    {
      "name": "Armageddon Knight",
-     "decks": 120,
-     "copies": 239
+     "decks": 123,
+     "copies": 246
     },
     {
-     "name": "Return from the Different Dimension",
-     "decks": 118,
-     "copies": 118
+     "name": "Mind Control",
+     "decks": 121,
+     "copies": 121
     },
     {
      "name": "Dark Grepher",
-     "decks": 117,
-     "copies": 283
+     "decks": 119,
+     "copies": 287
+    },
+    {
+     "name": "Return from the Different Dimension",
+     "decks": 119,
+     "copies": 119
     },
     {
      "name": "Starlight Road",
      "decks": 117,
-     "copies": 122
-    },
-    {
-     "name": "Icarus Attack",
-     "decks": 109,
-     "copies": 275
+     "copies": 121
     },
     {
      "name": "Flamvell Uruquizas",
@@ -270,124 +265,129 @@
      "copies": 108
     },
     {
+     "name": "Icarus Attack",
+     "decks": 107,
+     "copies": 270
+    },
+    {
      "name": "Burial from a Different Dimension",
-     "decks": 106,
-     "copies": 106
+     "decks": 107,
+     "copies": 107
     },
     {
      "name": "Trap Stun",
-     "decks": 100,
-     "copies": 224
+     "decks": 101,
+     "copies": 223
     },
     {
      "name": "Charge of the Light Brigade",
-     "decks": 98,
-     "copies": 98
+     "decks": 99,
+     "copies": 99
     },
     {
      "name": "Compulsory Evacuation Device",
-     "decks": 96,
-     "copies": 195
+     "decks": 95,
+     "copies": 196
     },
     {
      "name": "Foolish Burial",
-     "decks": 92,
-     "copies": 92
-    },
-    {
-     "name": "Legacy of Yata-Garasu",
-     "decks": 89,
-     "copies": 178
+     "decks": 94,
+     "copies": 94
     },
     {
      "name": "Super-Nimble Mega Hamster",
+     "decks": 89,
+     "copies": 138
+    },
+    {
+     "name": "Legacy of Yata-Garasu",
      "decks": 88,
-     "copies": 135
-    },
-    {
-     "name": "Blackwing - Shura the Blue Flame",
-     "decks": 84,
-     "copies": 243
-    },
-    {
-     "name": "Breaker the Magical Warrior",
-     "decks": 83,
-     "copies": 123
+     "copies": 180
     },
     {
      "name": "Elemental HERO Stratos",
-     "decks": 81,
-     "copies": 81
-    },
-    {
-     "name": "Blackwing - Kalut the Moon Shadow",
-     "decks": 79,
-     "copies": 229
+     "decks": 83,
+     "copies": 83
     },
     {
      "name": "Pot of Avarice",
-     "decks": 79,
-     "copies": 156
+     "decks": 82,
+     "copies": 160
     },
     {
-     "name": "Blackwing - Blizzard the Far North",
-     "decks": 78,
-     "copies": 217
+     "name": "Blackwing - Shura the Blue Flame",
+     "decks": 81,
+     "copies": 234
     },
     {
-     "name": "Blackwing - Bora the Spear",
-     "decks": 78,
-     "copies": 213
+     "name": "Breaker the Magical Warrior",
+     "decks": 81,
+     "copies": 120
     },
     {
-     "name": "Black Whirlwind",
-     "decks": 78,
-     "copies": 155
-    },
-    {
-     "name": "Vanity's Fiend",
-     "decks": 77,
-     "copies": 158
+     "name": "Blackwing - Kalut the Moon Shadow",
+     "decks": 76,
+     "copies": 220
     },
     {
      "name": "Smashing Ground",
      "decks": 76,
-     "copies": 132
+     "copies": 133
     },
     {
-     "name": "Substitoad",
+     "name": "Blackwing - Blizzard the Far North",
      "decks": 75,
-     "copies": 225
+     "copies": 208
     },
     {
-     "name": "Swap Frog",
+     "name": "Blackwing - Bora the Spear",
      "decks": 75,
-     "copies": 221
+     "copies": 204
     },
     {
-     "name": "Treeborn Frog",
+     "name": "Vanity's Fiend",
      "decks": 75,
-     "copies": 148
+     "copies": 154
     },
     {
-     "name": "Dupe Frog",
-     "decks": 74,
-     "copies": 186
+     "name": "Black Whirlwind",
+     "decks": 75,
+     "copies": 149
     },
     {
      "name": "Red Dragon Archfiend",
+     "decks": 75,
+     "copies": 75
+    },
+    {
+     "name": "Substitoad",
      "decks": 74,
-     "copies": 74
+     "copies": 222
+    },
+    {
+     "name": "Swap Frog",
+     "decks": 74,
+     "copies": 218
+    },
+    {
+     "name": "Treeborn Frog",
+     "decks": 74,
+     "copies": 146
+    },
+    {
+     "name": "Dupe Frog",
+     "decks": 73,
+     "copies": 183
     },
     {
      "name": "Raigeki Break",
-     "decks": 71,
-     "copies": 179
+     "decks": 70,
+     "copies": 177
     },
     {
      "name": "Consecrated Light",
      "decks": 68,
-     "copies": 134
+     "copies": 133
     },
     {
      "name": "Call of the Haunted",
@@ -401,28 +401,33 @@
     },
     {
      "name": "Unifrog",
-     "decks": 67,
-     "copies": 67
-    },
-    {
-     "name": "Soul Exchange",
-     "decks": 64,
-     "copies": 122
+     "decks": 66,
+     "copies": 66
     },
     {
      "name": "Chaos Sorcerer",
+     "decks": 64,
+     "copies": 64
+    },
+    {
+     "name": "Soul Exchange",
+     "decks": 63,
+     "copies": 119
+    },
+    {
+     "name": "Giant Trunade",
      "decks": 62,
      "copies": 62
     },
     {
-     "name": "Giant Trunade",
-     "decks": 61,
-     "copies": 61
+     "name": "Mask of Restrict",
+     "decks": 57,
+     "copies": 109
     },
     {
-     "name": "Mask of Restrict",
-     "decks": 56,
-     "copies": 106
+     "name": "Cold Wave",
+     "decks": 53,
+     "copies": 53
     },
     {
      "name": "Gladiator Beast Gyzarus",
@@ -430,14 +435,9 @@
      "copies": 146
     },
     {
-     "name": "Nobleman of Crossout",
+     "name": "Lyla, Lightsworn Sorceress",
      "decks": 52,
-     "copies": 69
-    },
-    {
-     "name": "Cold Wave",
-     "decks": 52,
-     "copies": 52
+     "copies": 103
     },
     {
      "name": "Gladiator Beast Bestiari",
@@ -445,24 +445,14 @@
      "copies": 51
     },
     {
-     "name": "Lyla, Lightsworn Sorceress",
+     "name": "Nobleman of Crossout",
      "decks": 50,
-     "copies": 100
-    },
-    {
-     "name": "Fissure",
-     "decks": 50,
-     "copies": 72
+     "copies": 67
     },
     {
      "name": "Rescue Cat",
      "decks": 50,
      "copies": 50
-    },
-    {
-     "name": "Spiritual Water Art - Aoi",
-     "decks": 49,
-     "copies": 111
     },
     {
      "name": "Gladiator Beast Laquari",
@@ -475,6 +465,16 @@
      "copies": 133
     },
     {
+     "name": "Spiritual Water Art - Aoi",
+     "decks": 48,
+     "copies": 108
+    },
+    {
+     "name": "Fissure",
+     "decks": 48,
+     "copies": 69
+    },
+    {
      "name": "Test Tiger",
      "decks": 47,
      "copies": 141
@@ -482,12 +482,7 @@
     {
      "name": "Gladiator Beast War Chariot",
      "decks": 47,
-     "copies": 131
-    },
-    {
-     "name": "Raiza the Storm Monarch",
-     "decks": 47,
-     "copies": 93
+     "copies": 132
     },
     {
      "name": "Elemental HERO Prisma",
@@ -512,12 +507,12 @@
     {
      "name": "Gladiator Beast Darius",
      "decks": 47,
-     "copies": 61
+     "copies": 60
     },
     {
      "name": "My Body as a Shield",
      "decks": 47,
-     "copies": 50
+     "copies": 51
     },
     {
      "name": "Gladiator Beast Murmillo",
@@ -530,39 +525,49 @@
      "copies": 47
     },
     {
+     "name": "Raiza the Storm Monarch",
+     "decks": 46,
+     "copies": 90
+    },
+    {
      "name": "Dandylion",
      "decks": 46,
      "copies": 75
     },
     {
-     "name": "Salvage",
-     "decks": 45,
-     "copies": 118
-    },
-    {
      "name": "Reckless Greed",
-     "decks": 44,
-     "copies": 132
+     "decks": 45,
+     "copies": 135
     },
     {
-     "name": "Elemental HERO Absolute Zero",
+     "name": "Salvage",
      "decks": 44,
      "copies": 116
     },
     {
-     "name": "X-Saber Urbellum",
-     "decks": 42,
-     "copies": 44
+     "name": "Elemental HERO Absolute Zero",
+     "decks": 43,
+     "copies": 115
     },
     {
-     "name": "Flip Flop Frog",
+     "name": "Seven Tools of the Bandit",
+     "decks": 42,
+     "copies": 48
+    },
+    {
+     "name": "Future Fusion",
      "decks": 42,
      "copies": 42
     },
     {
-     "name": "Seven Tools of the Bandit",
+     "name": "X-Saber Urbellum",
      "decks": 41,
-     "copies": 47
+     "copies": 43
+    },
+    {
+     "name": "Flip Flop Frog",
+     "decks": 41,
+     "copies": 41
     },
     {
      "name": "Soul Release",
@@ -570,44 +575,39 @@
      "copies": 47
     },
     {
+     "name": "Trap Hole",
+     "decks": 39,
+     "copies": 77
+    },
+    {
      "name": "E - Emergency Call",
      "decks": 39,
      "copies": 44
     },
     {
-     "name": "Future Fusion",
+     "name": "Elemental HERO Gaia",
+     "decks": 39,
+     "copies": 42
+    },
+    {
+     "name": "Tragoedia",
      "decks": 39,
      "copies": 39
     },
     {
-     "name": "Trap Hole",
+     "name": "Battle Fader",
      "decks": 38,
-     "copies": 75
+     "copies": 49
     },
     {
-     "name": "Phoenix Wing Wind Blast",
-     "decks": 38,
-     "copies": 68
-    },
-    {
-     "name": "Elemental HERO Gaia",
-     "decks": 38,
-     "copies": 41
-    },
-    {
-     "name": "Tragoedia",
+     "name": "XX-Saber Gottoms",
      "decks": 38,
      "copies": 38
     },
     {
-     "name": "Light-Imprisoning Mirror",
+     "name": "Phoenix Wing Wind Blast",
      "decks": 37,
-     "copies": 59
-    },
-    {
-     "name": "XX-Saber Gottoms",
-     "decks": 37,
-     "copies": 37
+     "copies": 65
     },
     {
      "name": "Miracle Fusion",
@@ -615,14 +615,14 @@
      "copies": 105
     },
     {
-     "name": "Upstart Goblin",
-     "decks": 36,
-     "copies": 101
-    },
-    {
      "name": "Des Frog",
      "decks": 36,
      "copies": 80
+    },
+    {
+     "name": "Light-Imprisoning Mirror",
+     "decks": 36,
+     "copies": 58
     },
     {
      "name": "Junk Synchron",
@@ -630,24 +630,39 @@
      "copies": 50
     },
     {
-     "name": "Battle Fader",
+     "name": "Ancient Fairy Dragon",
      "decks": 36,
-     "copies": 47
+     "copies": 38
     },
     {
      "name": "Tempest Magician",
-     "decks": 35,
-     "copies": 35
-    },
-    {
-     "name": "Ancient Fairy Dragon",
-     "decks": 34,
+     "decks": 36,
      "copies": 36
     },
     {
+     "name": "Upstart Goblin",
+     "decks": 34,
+     "copies": 96
+    },
+    {
      "name": "Royal Decree",
+     "decks": 34,
+     "copies": 64
+    },
+    {
+     "name": "Jain, Lightsworn Paladin",
      "decks": 33,
-     "copies": 62
+     "copies": 41
+    },
+    {
+     "name": "Elemental HERO Neos Alius",
+     "decks": 33,
+     "copies": 38
+    },
+    {
+     "name": "Evil HERO Infernal Prodigy",
+     "decks": 33,
+     "copies": 36
     },
     {
      "name": "Gaia Knight, the Force of Earth",
@@ -675,17 +690,7 @@
      "copies": 60
     },
     {
-     "name": "Elemental HERO Neos Alius",
-     "decks": 32,
-     "copies": 37
-    },
-    {
      "name": "Elemental HERO Ocean",
-     "decks": 32,
-     "copies": 35
-    },
-    {
-     "name": "Evil HERO Infernal Prodigy",
      "decks": 32,
      "copies": 35
     },
@@ -695,34 +700,29 @@
      "copies": 35
     },
     {
-     "name": "Jain, Lightsworn Paladin",
-     "decks": 31,
-     "copies": 39
-    },
-    {
      "name": "Solar Recharge",
-     "decks": 30,
-     "copies": 90
+     "decks": 31,
+     "copies": 93
     },
     {
      "name": "Gold Sarcophagus",
+     "decks": 31,
+     "copies": 57
+    },
+    {
+     "name": "Wulf, Lightsworn Beast",
      "decks": 30,
-     "copies": 56
+     "copies": 77
     },
     {
      "name": "Enemy Controller",
      "decks": 30,
-     "copies": 44
-    },
-    {
-     "name": "Wulf, Lightsworn Beast",
-     "decks": 29,
-     "copies": 74
+     "copies": 46
     },
     {
      "name": "Ehren, Lightsworn Monk",
-     "decks": 29,
-     "copies": 29
+     "decks": 30,
+     "copies": 30
     },
     {
      "name": "Sangan",
@@ -755,14 +755,24 @@
      "copies": 27
     },
     {
-     "name": "Skill Drain",
-     "decks": 24,
-     "copies": 34
-    },
-    {
      "name": "Dark Dust Spirit",
      "decks": 24,
      "copies": 28
+    },
+    {
+     "name": "Machina Gearframe",
+     "decks": 23,
+     "copies": 69
+    },
+    {
+     "name": "Machina Fortress",
+     "decks": 23,
+     "copies": 66
+    },
+    {
+     "name": "Machina Force",
+     "decks": 23,
+     "copies": 35
     },
     {
      "name": "Evil HERO Malicious Edge",
@@ -770,24 +780,19 @@
      "copies": 23
     },
     {
-     "name": "Machina Gearframe",
-     "decks": 22,
-     "copies": 66
-    },
-    {
-     "name": "Machina Fortress",
-     "decks": 22,
-     "copies": 64
-    },
-    {
-     "name": "Machina Force",
-     "decks": 22,
-     "copies": 34
-    },
-    {
      "name": "Iron Chain Dragon",
+     "decks": 23,
+     "copies": 23
+    },
+    {
+     "name": "Skill Drain",
+     "decks": 22,
+     "copies": 31
+    },
+    {
+     "name": "Jar of Greed",
      "decks": 21,
-     "copies": 21
+     "copies": 34
     },
     {
      "name": "Moray of Greed",
@@ -795,17 +800,22 @@
      "copies": 60
     },
     {
-     "name": "Jar of Greed",
-     "decks": 20,
-     "copies": 31
-    },
-    {
      "name": "Instant Fusion",
-     "decks": 19,
-     "copies": 33
+     "decks": 20,
+     "copies": 35
     },
     {
      "name": "Limiter Removal",
+     "decks": 20,
+     "copies": 20
+    },
+    {
+     "name": "Debris Dragon",
+     "decks": 19,
+     "copies": 57
+    },
+    {
+     "name": "Card Destruction",
      "decks": 19,
      "copies": 19
     },
@@ -815,64 +825,84 @@
      "copies": 19
     },
     {
-     "name": "Power Tool Dragon",
-     "decks": 18,
-     "copies": 30
-    },
-    {
-     "name": "Card Destruction",
+     "name": "Trident Dragion",
      "decks": 18,
      "copies": 18
     },
     {
-     "name": "Debris Dragon",
+     "name": "Red-Eyes Darkness Metal Dragon",
      "decks": 17,
      "copies": 51
     },
     {
-     "name": "Red-Eyes Darkness Metal Dragon",
-     "decks": 16,
-     "copies": 48
-    },
-    {
      "name": "Jinzo",
-     "decks": 16,
-     "copies": 38
+     "decks": 17,
+     "copies": 41
     },
     {
      "name": "Legendary Jujitsu Master",
-     "decks": 16,
-     "copies": 33
+     "decks": 17,
+     "copies": 34
     },
     {
      "name": "Darkfire Dragon",
-     "decks": 16,
-     "copies": 27
+     "decks": 17,
+     "copies": 29
+    },
+    {
+     "name": "Power Tool Dragon",
+     "decks": 17,
+     "copies": 28
     },
     {
      "name": "Koa'ki Meiru Drago",
-     "decks": 16,
-     "copies": 25
+     "decks": 17,
+     "copies": 27
     },
     {
      "name": "Blackwing - Elphin the Raven",
-     "decks": 16,
-     "copies": 16
+     "decks": 17,
+     "copies": 17
     },
     {
      "name": "Five-Headed Dragon",
-     "decks": 16,
-     "copies": 16
+     "decks": 17,
+     "copies": 17
     },
     {
      "name": "Prime Material Dragon",
-     "decks": 16,
-     "copies": 16
+     "decks": 17,
+     "copies": 17
     },
     {
-     "name": "Trident Dragion",
+     "name": "Karma Cut",
      "decks": 16,
-     "copies": 16
+     "copies": 21
+    },
+    {
+     "name": "Blue-Eyes White Dragon",
+     "decks": 15,
+     "copies": 45
+    },
+    {
+     "name": "Cards of Consonance",
+     "decks": 15,
+     "copies": 45
+    },
+    {
+     "name": "The White Stone of Legend",
+     "decks": 15,
+     "copies": 45
+    },
+    {
+     "name": "Trade-In",
+     "decks": 15,
+     "copies": 45
+    },
+    {
+     "name": "Vortex Trooper",
+     "decks": 15,
+     "copies": 34
     },
     {
      "name": "Monster Reincarnation",
@@ -880,22 +910,7 @@
      "copies": 30
     },
     {
-     "name": "Blue-Eyes White Dragon",
-     "decks": 14,
-     "copies": 42
-    },
-    {
-     "name": "Cards of Consonance",
-     "decks": 14,
-     "copies": 42
-    },
-    {
-     "name": "The White Stone of Legend",
-     "decks": 14,
-     "copies": 42
-    },
-    {
-     "name": "Trade-In",
+     "name": "Super Rejuvenation",
      "decks": 14,
      "copies": 42
     },
@@ -905,29 +920,24 @@
      "copies": 40
     },
     {
-     "name": "Vortex Trooper",
+     "name": "Lonefire Blossom",
      "decks": 14,
-     "copies": 32
+     "copies": 28
     },
     {
-     "name": "Lonefire Blossom",
+     "name": "Magical Stone Excavation",
      "decks": 14,
      "copies": 28
     },
     {
      "name": "D.D.R. - Different Dimension Reincarnation",
      "decks": 14,
-     "copies": 23
+     "copies": 22
     },
     {
-     "name": "Karma Cut",
+     "name": "Scapegoat",
      "decks": 14,
-     "copies": 19
-    },
-    {
-     "name": "Waboku",
-     "decks": 14,
-     "copies": 18
+     "copies": 14
     },
     {
      "name": "Tytannial, Princess of Camellias",
@@ -935,59 +945,34 @@
      "copies": 14
     },
     {
-     "name": "Super Rejuvenation",
-     "decks": 13,
-     "copies": 39
-    },
-    {
-     "name": "Hidden Armory",
-     "decks": 13,
-     "copies": 37
-    },
-    {
-     "name": "Magical Stone Excavation",
-     "decks": 13,
-     "copies": 26
-    },
-    {
-     "name": "Black Brutdrago",
-     "decks": 13,
-     "copies": 18
-    },
-    {
      "name": "Possessed Dark Soul",
      "decks": 13,
      "copies": 18
     },
     {
-     "name": "Dark Illusion",
+     "name": "Waboku",
      "decks": 13,
-     "copies": 14
+     "copies": 16
     },
     {
-     "name": "Scapegoat",
+     "name": "Dragoness the Wicked Knight",
      "decks": 13,
      "copies": 13
     },
     {
-     "name": "Supervise",
-     "decks": 12,
-     "copies": 36
+     "name": "Elemental HERO Mariner",
+     "decks": 13,
+     "copies": 13
     },
     {
-     "name": "Super Solar Nutrient",
+     "name": "Hidden Armory",
      "decks": 12,
-     "copies": 35
+     "copies": 34
     },
     {
      "name": "Herald of Orange Light",
      "decks": 12,
      "copies": 32
-    },
-    {
-     "name": "Miracle Fertilizer",
-     "decks": 12,
-     "copies": 31
     },
     {
      "name": "Krebons",
@@ -1000,37 +985,22 @@
      "copies": 27
     },
     {
-     "name": "Thestalos the Firestorm Monarch",
+     "name": "Black Brutdrago",
      "decks": 12,
-     "copies": 26
+     "copies": 16
     },
     {
-     "name": "Gigaplant",
+     "name": "Chimeratech Overdragon",
      "decks": 12,
-     "copies": 24
+     "copies": 13
     },
     {
-     "name": "Mark of the Rose",
+     "name": "Dark Illusion",
      "decks": 12,
-     "copies": 23
-    },
-    {
-     "name": "Copy Plant",
-     "decks": 12,
-     "copies": 14
+     "copies": 13
     },
     {
      "name": "Avenging Knight Parshath",
-     "decks": 12,
-     "copies": 12
-    },
-    {
-     "name": "Dragoness the Wicked Knight",
-     "decks": 12,
-     "copies": 12
-    },
-    {
-     "name": "Elemental HERO Mariner",
      "decks": 12,
      "copies": 12
     },
@@ -1040,9 +1010,24 @@
      "copies": 12
     },
     {
-     "name": "Nettles",
-     "decks": 12,
-     "copies": 12
+     "name": "Jinzo - Returner",
+     "decks": 11,
+     "copies": 33
+    },
+    {
+     "name": "Supervise",
+     "decks": 11,
+     "copies": 33
+    },
+    {
+     "name": "Super Solar Nutrient",
+     "decks": 11,
+     "copies": 32
+    },
+    {
+     "name": "Miracle Fertilizer",
+     "decks": 11,
+     "copies": 28
     },
     {
      "name": "Archlord Kristya",
@@ -1050,14 +1035,29 @@
      "copies": 25
     },
     {
+     "name": "Thestalos the Firestorm Monarch",
+     "decks": 11,
+     "copies": 25
+    },
+    {
+     "name": "Gigaplant",
+     "decks": 11,
+     "copies": 22
+    },
+    {
      "name": "Goblin Zombie",
      "decks": 11,
      "copies": 22
     },
     {
-     "name": "Chimeratech Overdragon",
+     "name": "Mark of the Rose",
      "decks": 11,
-     "copies": 12
+     "copies": 22
+    },
+    {
+     "name": "Copy Plant",
+     "decks": 11,
+     "copies": 13
     },
     {
      "name": "Mezuki",
@@ -1066,6 +1066,11 @@
     },
     {
      "name": "Neo-Spacian Grand Mole",
+     "decks": 11,
+     "copies": 11
+    },
+    {
+     "name": "Nettles",
      "decks": 11,
      "copies": 11
     },
@@ -1080,19 +1085,14 @@
      "copies": 11
     },
     {
-     "name": "Jinzo - Returner",
-     "decks": 10,
-     "copies": 30
-    },
-    {
      "name": "Destiny HERO - Malicious",
      "decks": 10,
      "copies": 20
     },
     {
-     "name": "Light and Darkness Dragon",
+     "name": "Divine Wrath",
      "decks": 10,
-     "copies": 18
+     "copies": 17
     },
     {
      "name": "Arcanite Magician",
@@ -1120,12 +1120,7 @@
      "copies": 10
     },
     {
-     "name": "UFO Turtle",
-     "decks": 9,
-     "copies": 20
-    },
-    {
-     "name": "Divine Wrath",
+     "name": "Light and Darkness Dragon",
      "decks": 9,
      "copies": 16
     },
@@ -1150,6 +1145,11 @@
      "copies": 21
     },
     {
+     "name": "UFO Turtle",
+     "decks": 8,
+     "copies": 17
+    },
+    {
      "name": "D.D. Warrior Lady",
      "decks": 8,
      "copies": 9
@@ -1170,17 +1170,22 @@
      "copies": 17
     },
     {
-     "name": "Mother Grizzly",
-     "decks": 7,
-     "copies": 13
-    },
-    {
      "name": "Offerings to the Doomed",
      "decks": 7,
      "copies": 9
     },
     {
+     "name": "Cyber Valley",
+     "decks": 7,
+     "copies": 7
+    },
+    {
      "name": "Doomkaiser Dragon",
+     "decks": 7,
+     "copies": 7
+    },
+    {
+     "name": "Musician King",
      "decks": 7,
      "copies": 7
     },
@@ -1195,7 +1200,17 @@
      "copies": 17
     },
     {
+     "name": "Mother Grizzly",
+     "decks": 6,
+     "copies": 11
+    },
+    {
      "name": "Shadow-Imprisoning Mirror",
+     "decks": 6,
+     "copies": 9
+    },
+    {
+     "name": "Thunder King Rai-Oh",
      "decks": 6,
      "copies": 9
     },
@@ -1210,22 +1225,12 @@
      "copies": 6
     },
     {
-     "name": "Cyber Valley",
-     "decks": 6,
-     "copies": 6
-    },
-    {
      "name": "D.D. Assailant",
      "decks": 6,
      "copies": 6
     },
     {
      "name": "Flamvell Guard",
-     "decks": 6,
-     "copies": 6
-    },
-    {
-     "name": "Musician King",
      "decks": 6,
      "copies": 6
     },
@@ -1255,9 +1260,9 @@
      "copies": 9
     },
     {
-     "name": "Anti-Spell Fragrance",
+     "name": "Doomcaliber Knight",
      "decks": 5,
-     "copies": 8
+     "copies": 7
     },
     {
      "name": "Soul of Purity and Light",
@@ -1265,9 +1270,9 @@
      "copies": 7
     },
     {
-     "name": "Thunder King Rai-Oh",
+     "name": "Destiny HERO - Plasma",
      "decks": 5,
-     "copies": 7
+     "copies": 5
     },
     {
      "name": "Light End Dragon",
@@ -1330,22 +1335,12 @@
      "copies": 7
     },
     {
-     "name": "Ancient Forest",
+     "name": "Anti-Spell Fragrance",
      "decks": 4,
      "copies": 6
     },
     {
      "name": "Chain Disappearance",
-     "decks": 4,
-     "copies": 6
-    },
-    {
-     "name": "Doomcaliber Knight",
-     "decks": 4,
-     "copies": 6
-    },
-    {
-     "name": "Eradicator Epidemic Virus",
      "decks": 4,
      "copies": 6
     },
@@ -1361,11 +1356,6 @@
     },
     {
      "name": "Cyber Twin Dragon",
-     "decks": 4,
-     "copies": 4
-    },
-    {
-     "name": "Destiny HERO - Plasma",
      "decks": 4,
      "copies": 4
     },
@@ -1425,7 +1415,12 @@
      "copies": 7
     },
     {
-     "name": "Fusilier Dragon, the Dual-Mode Beast",
+     "name": "Quickdraw Synchron",
+     "decks": 3,
+     "copies": 7
+    },
+    {
+     "name": "Drill Warrior",
      "decks": 3,
      "copies": 6
     },
@@ -1448,6 +1443,11 @@
      "name": "Super Polymerization",
      "decks": 3,
      "copies": 5
+    },
+    {
+     "name": "Ancient Forest",
+     "decks": 3,
+     "copies": 4
     },
     {
      "name": "Exodius the Ultimate Forbidden Lord",
@@ -1475,7 +1475,17 @@
      "copies": 3
     },
     {
+     "name": "Eradicator Epidemic Virus",
+     "decks": 3,
+     "copies": 3
+    },
+    {
      "name": "Exploder Dragonwing",
+     "decks": 3,
+     "copies": 3
+    },
+    {
+     "name": "Junk Archer",
      "decks": 3,
      "copies": 3
     },
@@ -1485,12 +1495,32 @@
      "copies": 3
     },
     {
+     "name": "Nitro Warrior",
+     "decks": 3,
+     "copies": 3
+    },
+    {
      "name": "Ojama Knight",
      "decks": 3,
      "copies": 3
     },
     {
+     "name": "Road Warrior",
+     "decks": 3,
+     "copies": 3
+    },
+    {
      "name": "Sea Dragon Lord Gishilnodon",
+     "decks": 3,
+     "copies": 3
+    },
+    {
+     "name": "Turbo Warrior",
+     "decks": 3,
+     "copies": 3
+    },
+    {
+     "name": "Twister",
      "decks": 3,
      "copies": 3
     },
@@ -1510,11 +1540,6 @@
      "copies": 5
     },
     {
-     "name": "Quickdraw Synchron",
-     "decks": 2,
-     "copies": 5
-    },
-    {
      "name": "Beast King Barbaros",
      "decks": 2,
      "copies": 4
@@ -1525,7 +1550,7 @@
      "copies": 4
     },
     {
-     "name": "Drill Warrior",
+     "name": "Fusilier Dragon, the Dual-Mode Beast",
      "decks": 2,
      "copies": 4
     },
@@ -1590,6 +1615,11 @@
      "copies": 2
     },
     {
+     "name": "Escape from the Dark Dimension",
+     "decks": 2,
+     "copies": 2
+    },
+    {
      "name": "Exploder Dragon",
      "decks": 2,
      "copies": 2
@@ -1611,11 +1641,6 @@
     },
     {
      "name": "Injection Fairy Lily",
-     "decks": 2,
-     "copies": 2
-    },
-    {
-     "name": "Junk Archer",
      "decks": 2,
      "copies": 2
     },
@@ -1650,11 +1675,6 @@
      "copies": 2
     },
     {
-     "name": "Nitro Warrior",
-     "decks": 2,
-     "copies": 2
-    },
-    {
      "name": "Power Filter",
      "decks": 2,
      "copies": 2
@@ -1666,11 +1686,6 @@
     },
     {
      "name": "Proto-Cyber Dragon",
-     "decks": 2,
-     "copies": 2
-    },
-    {
-     "name": "Road Warrior",
      "decks": 2,
      "copies": 2
     },
@@ -1691,16 +1706,6 @@
     },
     {
      "name": "Treacherous Trap Hole",
-     "decks": 2,
-     "copies": 2
-    },
-    {
-     "name": "Turbo Warrior",
-     "decks": 2,
-     "copies": 2
-    },
-    {
-     "name": "Twister",
      "decks": 2,
      "copies": 2
     },
@@ -1915,11 +1920,6 @@
      "copies": 1
     },
     {
-     "name": "Escape from the Dark Dimension",
-     "decks": 1,
-     "copies": 1
-    },
-    {
      "name": "Exiled Force",
      "decks": 1,
      "copies": 1
@@ -2048,6 +2048,11 @@
      "name": "White Night Dragon",
      "decks": 1,
      "copies": 1
+    },
+    {
+     "name": "Zeman the Ape King",
+     "decks": 1,
+     "copies": 1
     }
    ],
    "top_n": 200
@@ -2062,18 +2067,18 @@
     },
     {
      "name": "D.D. Crow",
-     "decks": 368,
-     "copies": 960
+     "decks": 369,
+     "copies": 964
     },
     {
      "name": "Number 101: Silent Honor ARK",
-     "decks": 348,
-     "copies": 441
+     "decks": 347,
+     "copies": 440
     },
     {
      "name": "Evilswarm Exciton Knight",
-     "decks": 335,
-     "copies": 372
+     "decks": 334,
+     "copies": 369
     },
     {
      "name": "Dark Hole",
@@ -2082,8 +2087,8 @@
     },
     {
      "name": "Abyss Dweller",
-     "decks": 330,
-     "copies": 343
+     "decks": 329,
+     "copies": 342
     },
     {
      "name": "Solemn Warning",
@@ -2097,13 +2102,13 @@
     },
     {
      "name": "Soul Charge",
-     "decks": 299,
-     "copies": 695
+     "decks": 298,
+     "copies": 693
     },
     {
      "name": "Breakthrough Skill",
-     "decks": 299,
-     "copies": 685
+     "decks": 298,
+     "copies": 683
     },
     {
      "name": "Bottomless Trap Hole",
@@ -2112,8 +2117,8 @@
     },
     {
      "name": "Mystical Space Typhoon",
-     "decks": 283,
-     "copies": 794
+     "decks": 281,
+     "copies": 790
     },
     {
      "name": "Mind Control",
@@ -2127,133 +2132,138 @@
     },
     {
      "name": "Black Horn of Heaven",
-     "decks": 247,
-     "copies": 515
+     "decks": 248,
+     "copies": 516
     },
     {
      "name": "Debunk",
-     "decks": 245,
-     "copies": 562
+     "decks": 242,
+     "copies": 554
     },
     {
      "name": "Number 80: Rhapsody in Berserk",
-     "decks": 219,
-     "copies": 219
+     "decks": 218,
+     "copies": 218
     },
     {
      "name": "Number 103: Ragnazero",
-     "decks": 187,
-     "copies": 188
+     "decks": 185,
+     "copies": 186
     },
     {
      "name": "Traptrix Trap Hole Nightmare",
-     "decks": 165,
-     "copies": 228
+     "decks": 168,
+     "copies": 233
     },
     {
      "name": "Fire Hand",
-     "decks": 160,
-     "copies": 362
+     "decks": 157,
+     "copies": 356
     },
     {
      "name": "Ice Hand",
-     "decks": 160,
-     "copies": 357
+     "decks": 157,
+     "copies": 351
     },
     {
      "name": "Pot of Duality",
-     "decks": 154,
-     "copies": 440
-    },
-    {
-     "name": "Compulsory Evacuation Device",
-     "decks": 149,
-     "copies": 149
+     "decks": 155,
+     "copies": 443
     },
     {
      "name": "Ghostrick Alucard",
+     "decks": 150,
+     "copies": 152
+    },
+    {
+     "name": "Compulsory Evacuation Device",
      "decks": 148,
-     "copies": 150
+     "copies": 148
     },
     {
      "name": "Constellar Pleiades",
-     "decks": 142,
-     "copies": 226
+     "decks": 143,
+     "copies": 227
     },
     {
      "name": "Gaia Dragon, the Thunder Charger",
-     "decks": 142,
-     "copies": 147
-    },
-    {
-     "name": "Daigusto Emeral",
-     "decks": 140,
-     "copies": 140
+     "decks": 143,
+     "copies": 148
     },
     {
      "name": "Artifact Sanctum",
-     "decks": 138,
-     "copies": 414
+     "decks": 139,
+     "copies": 417
     },
     {
      "name": "Artifact Moralltach",
-     "decks": 138,
-     "copies": 396
+     "decks": 139,
+     "copies": 401
     },
     {
      "name": "Wiretap",
-     "decks": 138,
-     "copies": 275
+     "decks": 139,
+     "copies": 277
     },
     {
-     "name": "Gagaga Cowboy",
-     "decks": 133,
-     "copies": 133
+     "name": "Daigusto Emeral",
+     "decks": 138,
+     "copies": 138
     },
     {
      "name": "Tiras, Keeper of Genesis",
-     "decks": 129,
-     "copies": 129
+     "decks": 132,
+     "copies": 132
     },
     {
      "name": "Artifact Ignition",
-     "decks": 128,
-     "copies": 381
+     "decks": 131,
+     "copies": 390
+    },
+    {
+     "name": "Gagaga Cowboy",
+     "decks": 131,
+     "copies": 131
     },
     {
      "name": "Upstart Goblin",
-     "decks": 128,
-     "copies": 379
+     "decks": 129,
+     "copies": 380
+    },
+    {
+     "name": "Call of the Haunted",
+     "decks": 129,
+     "copies": 294
     },
     {
      "name": "Traptrix Myrmeleo",
-     "decks": 126,
-     "copies": 351
+     "decks": 128,
+     "copies": 357
+    },
+    {
+     "name": "Artifact Beagalltach",
+     "decks": 128,
+     "copies": 174
     },
     {
      "name": "Fiendish Chain",
      "decks": 126,
-     "copies": 336
-    },
-    {
-     "name": "Call of the Haunted",
-     "decks": 126,
-     "copies": 286
-    },
-    {
-     "name": "Artifact Beagalltach",
-     "decks": 125,
-     "copies": 171
+     "copies": 335
     },
     {
      "name": "Double Cyclone",
-     "decks": 123,
-     "copies": 275
+     "decks": 125,
+     "copies": 281
     },
     {
      "name": "Number 82: Heartlandraco",
-     "decks": 123,
-     "copies": 123
+     "decks": 120,
+     "copies": 120
+    },
+    {
+     "name": "Mecha Phantom Beast Dracossack",
+     "decks": 116,
+     "copies": 134
     },
     {
      "name": "Number 61: Volcasaurus",
@@ -2261,49 +2271,44 @@
      "copies": 117
     },
     {
-     "name": "Forbidden Lance",
-     "decks": 115,
-     "copies": 257
-    },
-    {
-     "name": "Mecha Phantom Beast Dracossack",
-     "decks": 115,
-     "copies": 133
-    },
-    {
-     "name": "Diamond Dire Wolf",
-     "decks": 115,
-     "copies": 129
-    },
-    {
      "name": "Artifact Scythe",
-     "decks": 112,
-     "copies": 125
+     "decks": 115,
+     "copies": 130
     },
     {
      "name": "Number 11: Big Eye",
+     "decks": 113,
+     "copies": 114
+    },
+    {
+     "name": "Diamond Dire Wolf",
      "decks": 112,
-     "copies": 113
+     "copies": 126
+    },
+    {
+     "name": "Forbidden Lance",
+     "decks": 111,
+     "copies": 250
     },
     {
      "name": "Lavalval Chain",
-     "decks": 109,
-     "copies": 122
+     "decks": 108,
+     "copies": 121
     },
     {
      "name": "Dimensional Fissure",
-     "decks": 103,
-     "copies": 103
+     "decks": 105,
+     "copies": 105
     },
     {
      "name": "Acid Trap Hole",
-     "decks": 102,
-     "copies": 111
+     "decks": 103,
+     "copies": 112
     },
     {
      "name": "Wind-Up Zenmaines",
-     "decks": 99,
-     "copies": 100
+     "decks": 100,
+     "copies": 101
     },
     {
      "name": "Nobleman of Crossout",
@@ -2322,58 +2327,58 @@
     },
     {
      "name": "Book of Moon",
-     "decks": 89,
-     "copies": 89
+     "decks": 90,
+     "copies": 90
     },
     {
      "name": "Soul of Silvermountain",
-     "decks": 89,
-     "copies": 89
+     "decks": 90,
+     "copies": 90
     },
     {
      "name": "Leviair the Sea Dragon",
-     "decks": 81,
-     "copies": 107
+     "decks": 80,
+     "copies": 106
     },
     {
      "name": "Deep Dark Trap Hole",
-     "decks": 78,
-     "copies": 82
+     "decks": 80,
+     "copies": 84
     },
     {
      "name": "Constellar Ptolemy M7",
-     "decks": 77,
-     "copies": 79
+     "decks": 79,
+     "copies": 81
     },
     {
      "name": "Macro Cosmos",
-     "decks": 75,
-     "copies": 75
+     "decks": 74,
+     "copies": 74
     },
     {
      "name": "Number 30: Acid Golem of Destruction",
-     "decks": 75,
-     "copies": 75
+     "decks": 74,
+     "copies": 74
     },
     {
      "name": "Soul Drain",
+     "decks": 74,
+     "copies": 74
+    },
+    {
+     "name": "Gear Gigant X",
+     "decks": 73,
+     "copies": 202
+    },
+    {
+     "name": "Cairngorgon, Antiluminescent Knight",
      "decks": 73,
      "copies": 73
     },
     {
-     "name": "Gear Gigant X",
-     "decks": 72,
-     "copies": 199
-    },
-    {
-     "name": "Cairngorgon, Antiluminescent Knight",
-     "decks": 72,
-     "copies": 72
-    },
-    {
      "name": "Ally of Justice Cycle Reader",
-     "decks": 70,
-     "copies": 76
+     "decks": 72,
+     "copies": 78
     },
     {
      "name": "Black Rose Dragon",
@@ -2382,28 +2387,38 @@
     },
     {
      "name": "Number 85: Crazy Box",
-     "decks": 69,
-     "copies": 69
-    },
-    {
-     "name": "Cardcar D",
      "decks": 68,
-     "copies": 156
+     "copies": 68
     },
     {
      "name": "Geargiarmor",
+     "decks": 67,
+     "copies": 201
+    },
+    {
+     "name": "Geargiarsenal",
+     "decks": 67,
+     "copies": 200
+    },
+    {
+     "name": "Geargiaccelerator",
+     "decks": 67,
+     "copies": 196
+    },
+    {
+     "name": "Geargiagear",
      "decks": 66,
      "copies": 198
     },
     {
-     "name": "Geargiarsenal",
+     "name": "Geargiano Mk-II",
      "decks": 66,
-     "copies": 197
+     "copies": 196
     },
     {
-     "name": "Geargiaccelerator",
+     "name": "Cardcar D",
      "decks": 66,
-     "copies": 194
+     "copies": 150
     },
     {
      "name": "Mechquipped Angineer",
@@ -2411,24 +2426,14 @@
      "copies": 66
     },
     {
-     "name": "Geargiagear",
-     "decks": 65,
-     "copies": 195
-    },
-    {
-     "name": "Geargiano Mk-II",
-     "decks": 65,
-     "copies": 194
-    },
-    {
      "name": "Geargiano",
-     "decks": 63,
-     "copies": 63
+     "decks": 64,
+     "copies": 64
     },
     {
      "name": "Needle Ceiling",
-     "decks": 62,
-     "copies": 88
+     "decks": 60,
+     "copies": 86
     },
     {
      "name": "Foolish Burial",
@@ -2437,18 +2442,18 @@
     },
     {
      "name": "Mind Crush",
-     "decks": 58,
-     "copies": 133
+     "decks": 59,
+     "copies": 136
+    },
+    {
+     "name": "Instant Fusion",
+     "decks": 56,
+     "copies": 126
     },
     {
      "name": "Vanity's Emptiness",
      "decks": 55,
      "copies": 124
-    },
-    {
-     "name": "Instant Fusion",
-     "decks": 54,
-     "copies": 122
     },
     {
      "name": "Stardust Dragon",
@@ -2459,11 +2464,6 @@
      "name": "Leo, the Keeper of the Sacred Tree",
      "decks": 54,
      "copies": 55
-    },
-    {
-     "name": "Flying \"C\"",
-     "decks": 53,
-     "copies": 105
     },
     {
      "name": "Tidal, Dragon Ruler of Waterfalls",
@@ -2481,9 +2481,14 @@
      "copies": 51
     },
     {
-     "name": "Trap Stun",
+     "name": "Flying \"C\"",
      "decks": 50,
-     "copies": 115
+     "copies": 98
+    },
+    {
+     "name": "Trap Stun",
+     "decks": 49,
+     "copies": 113
     },
     {
      "name": "Allure of Darkness",
@@ -2496,14 +2501,14 @@
      "copies": 49
     },
     {
-     "name": "Fire Formation - Tenki",
-     "decks": 45,
-     "copies": 132
-    },
-    {
      "name": "Scrap Dragon",
      "decks": 43,
      "copies": 43
+    },
+    {
+     "name": "Fire Formation - Tenki",
+     "decks": 42,
+     "copies": 124
     },
     {
      "name": "Blaster, Dragon Ruler of Infernos",
@@ -2551,19 +2556,19 @@
      "copies": 34
     },
     {
-     "name": "Skull Meister",
-     "decks": 33,
-     "copies": 77
-    },
-    {
      "name": "Bujintei Kagutsuchi",
      "decks": 33,
      "copies": 33
     },
     {
-     "name": "Dimensional Prison",
-     "decks": 32,
-     "copies": 58
+     "name": "Constellar Omega",
+     "decks": 33,
+     "copies": 33
+    },
+    {
+     "name": "Herald of Pure Light",
+     "decks": 33,
+     "copies": 33
     },
     {
      "name": "Mirror Force",
@@ -2572,11 +2577,6 @@
     },
     {
      "name": "Crimson Blader",
-     "decks": 32,
-     "copies": 32
-    },
-    {
-     "name": "Herald of Pure Light",
      "decks": 32,
      "copies": 32
     },
@@ -2606,6 +2606,16 @@
      "copies": 84
     },
     {
+     "name": "Skull Meister",
+     "decks": 31,
+     "copies": 71
+    },
+    {
+     "name": "Dimensional Prison",
+     "decks": 31,
+     "copies": 56
+    },
+    {
      "name": "Atlantean Heavy Infantry",
      "decks": 31,
      "copies": 40
@@ -2616,12 +2626,12 @@
      "copies": 37
     },
     {
-     "name": "Atlantean Dragoons",
+     "name": "Downerd Magician",
      "decks": 31,
-     "copies": 31
+     "copies": 36
     },
     {
-     "name": "Constellar Omega",
+     "name": "Atlantean Dragoons",
      "decks": 31,
      "copies": 31
     },
@@ -2646,12 +2656,27 @@
      "copies": 66
     },
     {
-     "name": "Downerd Magician",
-     "decks": 30,
-     "copies": 35
+     "name": "Ghostrick Socuteboss",
+     "decks": 29,
+     "copies": 32
+    },
+    {
+     "name": "Daigusto Phoenix",
+     "decks": 29,
+     "copies": 31
+    },
+    {
+     "name": "Gachi Gachi Gantetsu",
+     "decks": 29,
+     "copies": 29
     },
     {
      "name": "Hieratic Sun Dragon Overlord of Heliopolis",
+     "decks": 29,
+     "copies": 29
+    },
+    {
+     "name": "Mavelus",
      "decks": 29,
      "copies": 29
     },
@@ -2666,24 +2691,39 @@
      "copies": 80
     },
     {
-     "name": "Brotherhood of the Fire Fist - Bear",
+     "name": "Rivalry of Warlords",
      "decks": 28,
-     "copies": 43
+     "copies": 52
     },
     {
-     "name": "Ghostrick Socuteboss",
-     "decks": 28,
-     "copies": 31
+     "name": "Spellbook Library of the Crescent",
+     "decks": 27,
+     "copies": 81
     },
     {
-     "name": "Daigusto Phoenix",
-     "decks": 28,
-     "copies": 30
+     "name": "Spellbook Magician of Prophecy",
+     "decks": 27,
+     "copies": 81
     },
     {
-     "name": "Gachi Gachi Gantetsu",
-     "decks": 28,
-     "copies": 28
+     "name": "Spellbook of Secrets",
+     "decks": 27,
+     "copies": 81
+    },
+    {
+     "name": "High Priestess of Prophecy",
+     "decks": 27,
+     "copies": 80
+    },
+    {
+     "name": "Justice of Prophecy",
+     "decks": 27,
+     "copies": 64
+    },
+    {
+     "name": "Spellbook of Wisdom",
+     "decks": 27,
+     "copies": 60
     },
     {
      "name": "Effect Veiler",
@@ -2691,79 +2731,49 @@
      "copies": 57
     },
     {
-     "name": "Rivalry of Warlords",
-     "decks": 27,
-     "copies": 51
-    },
-    {
-     "name": "Mavelus",
-     "decks": 27,
-     "copies": 27
-    },
-    {
-     "name": "Spellbook Library of the Crescent",
-     "decks": 26,
-     "copies": 78
-    },
-    {
-     "name": "Spellbook Magician of Prophecy",
-     "decks": 26,
-     "copies": 78
-    },
-    {
-     "name": "Spellbook of Secrets",
-     "decks": 26,
-     "copies": 78
-    },
-    {
-     "name": "High Priestess of Prophecy",
-     "decks": 26,
-     "copies": 77
-    },
-    {
-     "name": "Justice of Prophecy",
-     "decks": 26,
-     "copies": 61
-    },
-    {
-     "name": "Spellbook of Wisdom",
-     "decks": 26,
-     "copies": 58
-    },
-    {
      "name": "Spellbook of Eternity",
-     "decks": 26,
-     "copies": 52
+     "decks": 27,
+     "copies": 54
     },
     {
      "name": "Spellbook of the Master",
-     "decks": 26,
-     "copies": 52
+     "decks": 27,
+     "copies": 54
     },
     {
      "name": "The Grand Spellbook Tower",
-     "decks": 26,
-     "copies": 52
+     "decks": 27,
+     "copies": 54
     },
     {
      "name": "Spellbook of Power",
-     "decks": 26,
-     "copies": 43
-    },
-    {
-     "name": "Brotherhood of the Fire Fist - Tiger King",
-     "decks": 26,
-     "copies": 32
+     "decks": 27,
+     "copies": 44
     },
     {
      "name": "Spellbook of Life",
-     "decks": 26,
-     "copies": 27
+     "decks": 27,
+     "copies": 28
     },
     {
      "name": "Hierophant of Prophecy",
+     "decks": 27,
+     "copies": 27
+    },
+    {
+     "name": "Shining Elf",
+     "decks": 27,
+     "copies": 27
+    },
+    {
+     "name": "Spellbook of Fate",
+     "decks": 27,
+     "copies": 27
+    },
+    {
+     "name": "Ojama Knight",
      "decks": 26,
-     "copies": 26
+     "copies": 27
     },
     {
      "name": "Moulinglacia the Elemental Lord",
@@ -2771,24 +2781,14 @@
      "copies": 26
     },
     {
-     "name": "Number 106: Giant Hand",
-     "decks": 26,
-     "copies": 26
-    },
-    {
-     "name": "Shining Elf",
-     "decks": 26,
-     "copies": 26
-    },
-    {
-     "name": "Spellbook of Fate",
-     "decks": 26,
-     "copies": 26
-    },
-    {
      "name": "Temperance of Prophecy",
      "decks": 25,
      "copies": 71
+    },
+    {
+     "name": "Brotherhood of the Fire Fist - Bear",
+     "decks": 25,
+     "copies": 38
     },
     {
      "name": "Number 15: Gimmick Puppet Giant Grinder",
@@ -2806,14 +2806,19 @@
      "copies": 25
     },
     {
+     "name": "Number 106: Giant Hand",
+     "decks": 25,
+     "copies": 25
+    },
+    {
      "name": "Tempest, Dragon Ruler of Storms",
      "decks": 25,
      "copies": 25
     },
     {
-     "name": "Ojama Knight",
+     "name": "Brotherhood of the Fire Fist - Tiger King",
      "decks": 24,
-     "copies": 25
+     "copies": 30
     },
     {
      "name": "Fusionist",
@@ -2841,14 +2846,14 @@
      "copies": 23
     },
     {
-     "name": "Phoenix Wing Wind Blast",
-     "decks": 22,
-     "copies": 48
-    },
-    {
      "name": "King of the Feral Imps",
      "decks": 22,
      "copies": 25
+    },
+    {
+     "name": "Phoenix Wing Wind Blast",
+     "decks": 21,
+     "copies": 46
     },
     {
      "name": "Michael, the Arch-Lightsworn",
@@ -2857,11 +2862,6 @@
     },
     {
      "name": "Armored Kappa",
-     "decks": 21,
-     "copies": 21
-    },
-    {
-     "name": "Thunder King Rai-Oh",
      "decks": 21,
      "copies": 21
     },
@@ -2923,7 +2923,7 @@
     {
      "name": "Imperial Iron Wall",
      "decks": 18,
-     "copies": 42
+     "copies": 43
     },
     {
      "name": "Black Luster Soldier - Envoy of the Beginning",
@@ -2937,6 +2937,11 @@
     },
     {
      "name": "Number 66: Master Key Beetle",
+     "decks": 18,
+     "copies": 18
+    },
+    {
+     "name": "Thunder King Rai-Oh",
      "decks": 18,
      "copies": 18
     },
@@ -3036,6 +3041,11 @@
      "copies": 45
     },
     {
+     "name": "Thunder Sea Horse",
+     "decks": 15,
+     "copies": 45
+    },
+    {
      "name": "Lumina, Lightsworn Summoner",
      "decks": 15,
      "copies": 43
@@ -3056,6 +3066,21 @@
      "copies": 32
     },
     {
+     "name": "Mahunder",
+     "decks": 15,
+     "copies": 30
+    },
+    {
+     "name": "Wattcobra",
+     "decks": 15,
+     "copies": 30
+    },
+    {
+     "name": "Wattgiraffe",
+     "decks": 15,
+     "copies": 30
+    },
+    {
      "name": "Xyz Universe",
      "decks": 15,
      "copies": 29
@@ -3072,11 +3097,6 @@
     },
     {
      "name": "Charge of the Light Brigade",
-     "decks": 15,
-     "copies": 15
-    },
-    {
-     "name": "Coach Soldier Wolfbark",
      "decks": 15,
      "copies": 15
     },
@@ -3141,32 +3161,7 @@
      "copies": 39
     },
     {
-     "name": "Thunder Sea Horse",
-     "decks": 13,
-     "copies": 39
-    },
-    {
-     "name": "Evilswarm Ophion",
-     "decks": 13,
-     "copies": 31
-    },
-    {
      "name": "Infernity Necromancer",
-     "decks": 13,
-     "copies": 26
-    },
-    {
-     "name": "Mahunder",
-     "decks": 13,
-     "copies": 26
-    },
-    {
-     "name": "Wattcobra",
-     "decks": 13,
-     "copies": 26
-    },
-    {
-     "name": "Wattgiraffe",
      "decks": 13,
      "copies": 26
     },
@@ -3196,17 +3191,17 @@
      "copies": 13
     },
     {
-     "name": "Brotherhood of the Fire Fist - Gorilla",
-     "decks": 13,
-     "copies": 13
-    },
-    {
      "name": "Bujingi Quilin",
      "decks": 13,
      "copies": 13
     },
     {
      "name": "Burial from a Different Dimension",
+     "decks": 13,
+     "copies": 13
+    },
+    {
+     "name": "Coach Soldier Wolfbark",
      "decks": 13,
      "copies": 13
     },
@@ -3257,6 +3252,11 @@
     },
     {
      "name": "Evilswarm Mandragora",
+     "decks": 12,
+     "copies": 30
+    },
+    {
+     "name": "Evilswarm Ophion",
      "decks": 12,
      "copies": 30
     },
@@ -3316,12 +3316,12 @@
      "copies": 32
     },
     {
-     "name": "Bujingi Sinyou",
+     "name": "Brotherhood of the Fire Fist - Gorilla",
      "decks": 11,
      "copies": 11
     },
     {
-     "name": "Gem-Knight Pearl",
+     "name": "Bujingi Sinyou",
      "decks": 11,
      "copies": 11
     },
@@ -3346,11 +3346,6 @@
      "copies": 28
     },
     {
-     "name": "Evilswarm Thunderbird",
-     "decks": 10,
-     "copies": 26
-    },
-    {
      "name": "Royal Decree",
      "decks": 10,
      "copies": 22
@@ -3366,12 +3361,17 @@
      "copies": 14
     },
     {
-     "name": "Terraforming",
+     "name": "Kycoo the Ghost Destroyer",
      "decks": 10,
      "copies": 11
     },
     {
      "name": "Evilswarm Bahamut",
+     "decks": 10,
+     "copies": 10
+    },
+    {
+     "name": "Gem-Knight Pearl",
      "decks": 10,
      "copies": 10
     },
@@ -3394,6 +3394,11 @@
      "name": "Evilswarm Kerykeion",
      "decks": 9,
      "copies": 27
+    },
+    {
+     "name": "Evilswarm Thunderbird",
+     "decks": 9,
+     "copies": 23
     },
     {
      "name": "Machina Fortress",
@@ -3426,7 +3431,7 @@
      "copies": 11
     },
     {
-     "name": "Kycoo the Ghost Destroyer",
+     "name": "Terraforming",
      "decks": 9,
      "copies": 10
     },
@@ -3436,12 +3441,12 @@
      "copies": 10
     },
     {
-     "name": "Blackwing - Zephyros the Elite",
+     "name": "Infestation Infection",
      "decks": 9,
      "copies": 9
     },
     {
-     "name": "Infestation Infection",
+     "name": "Number 47: Nightmare Shark",
      "decks": 9,
      "copies": 9
     },
@@ -3467,11 +3472,6 @@
     },
     {
      "name": "Koa'ki Meiru Urnight",
-     "decks": 8,
-     "copies": 24
-    },
-    {
-     "name": "Onslaught of the Fire Kings",
      "decks": 8,
      "copies": 24
     },
@@ -3506,6 +3506,11 @@
      "copies": 11
     },
     {
+     "name": "Blackwing - Zephyros the Elite",
+     "decks": 8,
+     "copies": 8
+    },
+    {
      "name": "Dark Armed Dragon",
      "decks": 8,
      "copies": 8
@@ -3536,34 +3541,14 @@
      "copies": 8
     },
     {
-     "name": "Number 47: Nightmare Shark",
-     "decks": 8,
-     "copies": 8
-    },
-    {
      "name": "Number 74: Master of Blades",
      "decks": 8,
      "copies": 8
     },
     {
-     "name": "Fire King High Avatar Garunix",
-     "decks": 7,
-     "copies": 13
-    },
-    {
-     "name": "Fire King Avatar Yaksha",
-     "decks": 7,
-     "copies": 12
-    },
-    {
      "name": "Memory of an Adversary",
      "decks": 7,
      "copies": 11
-    },
-    {
-     "name": "Chain Whirlwind",
-     "decks": 7,
-     "copies": 10
     },
     {
      "name": "Koa'ki Meiru Drago",
@@ -3616,6 +3601,11 @@
      "copies": 18
     },
     {
+     "name": "Onslaught of the Fire Kings",
+     "decks": 6,
+     "copies": 18
+    },
+    {
      "name": "Green Gadget",
      "decks": 6,
      "copies": 15
@@ -3624,11 +3614,6 @@
      "name": "Mistake",
      "decks": 6,
      "copies": 14
-    },
-    {
-     "name": "Necrovalley",
-     "decks": 6,
-     "copies": 13
     },
     {
      "name": "Red Gadget",
@@ -3681,6 +3666,11 @@
      "copies": 15
     },
     {
+     "name": "Necrovalley",
+     "decks": 5,
+     "copies": 12
+    },
+    {
      "name": "Vortex Trooper",
      "decks": 5,
      "copies": 12
@@ -3716,6 +3706,11 @@
      "copies": 9
     },
     {
+     "name": "Fire King High Avatar Garunix",
+     "decks": 5,
+     "copies": 9
+    },
+    {
      "name": "Karakuri Watchdog mdl 313 \"Saizan\"",
      "decks": 5,
      "copies": 9
@@ -3724,6 +3719,11 @@
      "name": "Number C101: Silent Honor DARK",
      "decks": 5,
      "copies": 9
+    },
+    {
+     "name": "Fire King Avatar Yaksha",
+     "decks": 5,
+     "copies": 8
     },
     {
      "name": "My Body as a Shield",
@@ -3751,12 +3751,12 @@
      "copies": 7
     },
     {
-     "name": "Lightning Chidori",
+     "name": "A Wingbeat of Giant Dragon",
      "decks": 5,
-     "copies": 7
+     "copies": 6
     },
     {
-     "name": "A Wingbeat of Giant Dragon",
+     "name": "Chain Whirlwind",
      "decks": 5,
      "copies": 6
     },
@@ -3817,11 +3817,6 @@
     },
     {
      "name": "Miracle Fusion",
-     "decks": 4,
-     "copies": 11
-    },
-    {
-     "name": "Wind-Up Rabbit",
      "decks": 4,
      "copies": 11
     },
@@ -3911,6 +3906,11 @@
      "copies": 6
     },
     {
+     "name": "Lightning Chidori",
+     "decks": 4,
+     "copies": 5
+    },
+    {
      "name": "Yamato-no-Kami",
      "decks": 4,
      "copies": 5
@@ -3941,16 +3941,6 @@
      "copies": 4
     },
     {
-     "name": "Horn of the Phantom Beast",
-     "decks": 4,
-     "copies": 4
-    },
-    {
-     "name": "Ice Beast Zerofyne",
-     "decks": 4,
-     "copies": 4
-    },
-    {
      "name": "Number C80: Requiem in Berserk",
      "decks": 4,
      "copies": 4
@@ -3962,11 +3952,6 @@
     },
     {
      "name": "Chain Material",
-     "decks": 3,
-     "copies": 9
-    },
-    {
-     "name": "Compulsory Escape Device",
      "decks": 3,
      "copies": 9
     },
@@ -3986,9 +3971,9 @@
      "copies": 8
     },
     {
-     "name": "Black Garden",
+     "name": "Wind-Up Rabbit",
      "decks": 3,
-     "copies": 7
+     "copies": 8
     },
     {
      "name": "Electric Virus",
@@ -4041,6 +4026,11 @@
      "copies": 4
     },
     {
+     "name": "Armades, Keeper of Boundaries",
+     "decks": 3,
+     "copies": 4
+    },
+    {
      "name": "Chaos Sorcerer",
      "decks": 3,
      "copies": 4
@@ -4056,22 +4046,22 @@
      "copies": 3
     },
     {
+     "name": "Horn of the Phantom Beast",
+     "decks": 3,
+     "copies": 3
+    },
+    {
+     "name": "Ice Beast Zerofyne",
+     "decks": 3,
+     "copies": 3
+    },
+    {
      "name": "Ignition Beast Volcannon",
      "decks": 3,
      "copies": 3
     },
     {
-     "name": "Muzurhythm the String Djinn",
-     "decks": 3,
-     "copies": 3
-    },
-    {
      "name": "One for One",
-     "decks": 3,
-     "copies": 3
-    },
-    {
-     "name": "Photon Papilloperative",
      "decks": 3,
      "copies": 3
     },
@@ -4091,14 +4081,14 @@
      "copies": 3
     },
     {
-     "name": "The Seal of Orichalcos",
+     "name": "Transmodify",
      "decks": 3,
      "copies": 3
     },
     {
-     "name": "Transmodify",
-     "decks": 3,
-     "copies": 3
+     "name": "Compulsory Escape Device",
+     "decks": 2,
+     "copies": 6
     },
     {
      "name": "Cyber Dragon Core",
@@ -4136,27 +4126,7 @@
      "copies": 6
     },
     {
-     "name": "Harpie Channeler",
-     "decks": 2,
-     "copies": 6
-    },
-    {
-     "name": "Harpie Queen",
-     "decks": 2,
-     "copies": 6
-    },
-    {
      "name": "Heraldic Beast Aberconway",
-     "decks": 2,
-     "copies": 6
-    },
-    {
-     "name": "Hysteric Party",
-     "decks": 2,
-     "copies": 6
-    },
-    {
-     "name": "Hysteric Sign",
      "decks": 2,
      "copies": 6
     },
@@ -4221,6 +4191,11 @@
      "copies": 5
     },
     {
+     "name": "Black Garden",
+     "decks": 2,
+     "copies": 5
+    },
+    {
      "name": "Caius the Shadow Monarch",
      "decks": 2,
      "copies": 5
@@ -4281,11 +4256,6 @@
      "copies": 4
     },
     {
-     "name": "Harpies' Hunting Ground",
-     "decks": 2,
-     "copies": 4
-    },
-    {
      "name": "Heraldic Beast Leo",
      "decks": 2,
      "copies": 4
@@ -4326,16 +4296,6 @@
      "copies": 4
     },
     {
-     "name": "Armades, Keeper of Boundaries",
-     "decks": 2,
-     "copies": 3
-    },
-    {
-     "name": "Cyber Harpie Lady",
-     "decks": 2,
-     "copies": 3
-    },
-    {
      "name": "Dark Dust Spirit",
      "decks": 2,
      "copies": 3
@@ -4352,11 +4312,6 @@
     },
     {
      "name": "Fire King Avatar Barong",
-     "decks": 2,
-     "copies": 3
-    },
-    {
-     "name": "Harpie Dancer",
      "decks": 2,
      "copies": 3
     },
@@ -4387,6 +4342,11 @@
     },
     {
      "name": "Abyss-squall",
+     "decks": 2,
+     "copies": 2
+    },
+    {
+     "name": "Ally of Justice Catastor",
      "decks": 2,
      "copies": 2
     },
@@ -4431,11 +4391,6 @@
      "copies": 2
     },
     {
-     "name": "Elegant Egotist",
-     "decks": 2,
-     "copies": 2
-    },
-    {
      "name": "Evolzar Laggia",
      "decks": 2,
      "copies": 2
@@ -4456,16 +4411,6 @@
      "copies": 2
     },
     {
-     "name": "Harpie Lady 1",
-     "decks": 2,
-     "copies": 2
-    },
-    {
-     "name": "Icarus Attack",
-     "decks": 2,
-     "copies": 2
-    },
-    {
      "name": "Ignoble Knight of Black Laundsallyn",
      "decks": 2,
      "copies": 2
@@ -4477,6 +4422,11 @@
     },
     {
      "name": "Masked HERO Vapor",
+     "decks": 2,
+     "copies": 2
+    },
+    {
+     "name": "Muzurhythm the String Djinn",
      "decks": 2,
      "copies": 2
     },
@@ -4511,6 +4461,11 @@
      "copies": 2
     },
     {
+     "name": "Photon Papilloperative",
+     "decks": 2,
+     "copies": 2
+    },
+    {
      "name": "Red Dragon Archfiend",
      "decks": 2,
      "copies": 2
@@ -4522,6 +4477,11 @@
     },
     {
      "name": "Slacker Magician",
+     "decks": 2,
+     "copies": 2
+    },
+    {
+     "name": "The Seal of Orichalcos",
      "decks": 2,
      "copies": 2
     },
@@ -4701,7 +4661,27 @@
      "copies": 3
     },
     {
+     "name": "Harpie Channeler",
+     "decks": 1,
+     "copies": 3
+    },
+    {
+     "name": "Harpie Queen",
+     "decks": 1,
+     "copies": 3
+    },
+    {
      "name": "Herald of Perfection",
+     "decks": 1,
+     "copies": 3
+    },
+    {
+     "name": "Hysteric Party",
+     "decks": 1,
+     "copies": 3
+    },
+    {
+     "name": "Hysteric Sign",
      "decks": 1,
      "copies": 3
     },
@@ -4901,6 +4881,11 @@
      "copies": 2
     },
     {
+     "name": "Cyber Harpie Lady",
+     "decks": 1,
+     "copies": 2
+    },
+    {
      "name": "Cyber Saurus",
      "decks": 1,
      "copies": 2
@@ -4942,6 +4927,11 @@
     },
     {
      "name": "Grave Squirmer",
+     "decks": 1,
+     "copies": 2
+    },
+    {
+     "name": "Harpies' Hunting Ground",
      "decks": 1,
      "copies": 2
     },
@@ -5072,11 +5062,6 @@
     },
     {
      "name": "Adreus, Keeper of Armageddon",
-     "decks": 1,
-     "copies": 1
-    },
-    {
-     "name": "Ally of Justice Catastor",
      "decks": 1,
      "copies": 1
     },
@@ -5246,6 +5231,11 @@
      "copies": 1
     },
     {
+     "name": "Elegant Egotist",
+     "decks": 1,
+     "copies": 1
+    },
+    {
      "name": "Evigishki Gustkraken",
      "decks": 1,
      "copies": 1
@@ -5331,6 +5321,16 @@
      "copies": 1
     },
     {
+     "name": "Harpie Dancer",
+     "decks": 1,
+     "copies": 1
+    },
+    {
+     "name": "Harpie Lady 1",
+     "decks": 1,
+     "copies": 1
+    },
+    {
      "name": "Herald of Creation",
      "decks": 1,
      "copies": 1
@@ -5342,6 +5342,11 @@
     },
     {
      "name": "Heroic Champion - Gandiva",
+     "decks": 1,
+     "copies": 1
+    },
+    {
+     "name": "Icarus Attack",
      "decks": 1,
      "copies": 1
     },
