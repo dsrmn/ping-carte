@@ -560,16 +560,22 @@ tg_ok = TgFinto()
 monitor.Notifier(tg_ok, cfg_l, bs_f, sa_f, pend_f, {}, True).flush({}, {}, {})
 assert len(tg_ok.sent) == 1 and "9:3" in sa_f, (tg_ok.sent, pend_f)
 print("OCCASIONI NON MANDATE: RESTANO IN ATTESA OK")
-# più di 5 occasioni sulla stessa carta: si segnano come mandate solo le 5
-# mostrate nel messaggio, le altre ("…e altre N") restano da mandare
+# più di 5 occasioni sulla stessa carta: partono subito in più messaggi; se il
+# limite del giro ferma il secondo, si segnano come mandate solo le 5 mostrate
+# e le altre restano in attesa
 cfg_7 = {"notifications": {"max_messages_per_run": 5, "card_cooldown_min": 180, "cheap_below_eur": 1.5},
          "deal_criteria": {"big_saving_eur": 100}}
 sa_7, tg_7 = {}, TgFinto()
 seven = [dl(f"7:{i}", 5.0 + i * 0.1, 10.0) for i in range(7)]
 monitor.Notifier(tg_7, cfg_7, {"paused": False}, sa_7, {"cheap": {}, "held": {}}, {}, True).flush(
     {"Jinzo": seven}, {}, {})
-assert len(tg_7.sent) == 1 and "altre 2 inserzioni" in tg_7.sent[0], tg_7.sent
-assert sorted(sa_7) == [f"7:{i}" for i in range(5)], sorted(sa_7)
+assert len(tg_7.sent) == 2 and "5 occasioni" in tg_7.sent[0] and "2 occasioni" in tg_7.sent[1], tg_7.sent   # subito, in due messaggi
+assert sorted(sa_7) == [f"7:{i}" for i in range(7)], sorted(sa_7)
+sa_7, tg_7, pend_7 = {}, TgFinto(), {"cheap": {}, "held": {}}
+monitor.Notifier(tg_7, {**cfg_7, "notifications": dict(cfg_7["notifications"], max_messages_per_run=1)},
+                 {"paused": False}, sa_7, pend_7, {}, True).flush({"Jinzo": seven}, {}, {})
+assert len(tg_7.sent) == 1 and sorted(sa_7) == [f"7:{i}" for i in range(5)], sorted(sa_7)
+assert sorted(pend_7["held"]["Jinzo"]) == ["7:5", "7:6"], pend_7
 print("OLTRE LE 5 MOSTRATE: NON SEGNATE OK")
 # --- riepilogo economiche: niente carte silenziate e rispetto del limite di messaggi
 cfg_d = {"notifications": {"max_messages_per_run": 1, "cheap_digest_every_min": 0},
@@ -897,7 +903,7 @@ v_rows = [verifica.pack(prod(i, 1, x)) for i, x in enumerate((12, 20, 21, 19), 1
 v_photo = {"start": state.now().timestamp(), "expansion": {"100": {"1": v_rows}}, "version": {},
            "expansions_total": 1, "versions_wanted": 0, "rate_limited": 0}
 def v_state(sent=None, maxid=4):
-    return {"sent": sent or {}, "history": {}, "bot": {"overrides": {}}, "pending": {},
+    return {"cooldown": 10800, "cheap_below": 1.5, "sent": sent or {}, "history": {}, "bot": {"overrides": {}}, "pending": {},
             "scan": {"maxid": {"1": maxid}, "last": {"1": state.now().timestamp()}}}
 def v_missed(before, after=None, photo=v_photo):
     return [x["alert_key"] for x in verifica.build_report(photo, v_index, v_cfg, before, after or before)[1]]
@@ -910,4 +916,7 @@ assert v_missed(v_state({"1:1": {"p": None, "d": "x"}})) == ["1:1"]
 assert v_missed(v_state({"1:1": {"p": 1500, "d": "x"}})) == ["1:1"]   # ribasso del 20% non segnalato
 v_high = dict(v_photo, version={"1": [verifica.pack(prod(1, 1, 1200))] + v_rows[1:]})
 assert v_missed(v_state(), photo=v_high) == []                   # per versione costa 100 volte tanto: non è un'occasione
+v_wait = v_state()
+v_wait["bot"]["card_last_msg"] = {"Dark Armed Dragon": state.now().timestamp()}
+assert v_missed(v_wait) == []                                    # stessa carta avvisata da poco: aspetta, non è persa
 print("VERIFICA QUOTIDIANA OK")
