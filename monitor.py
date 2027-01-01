@@ -615,6 +615,36 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
     return plan
 
 
+TABLE_MAX_ROWS = 120      # limiti di Telegram: 500 blocchi (righe comprese) e 32768 caratteri
+TABLE_MAX_CHARS = 30000
+
+
+def format_cheap_table(cheap):
+    """Le occasioni sulle carte economiche come tabella vera di Telegram, una
+    riga per inserzione, dagli sconti più alti. Poche colonne e strette, per
+    leggerla anche dal telefono. Ritorna (html, chiavi entrate)."""
+    rows = sorted(cheap.items(), key=lambda kv: (-kv[1]["discount"], kv[1]["card"]))
+    title = f"🪙 Carte economiche · {len(rows)} occasion{'e' if len(rows) == 1 else 'i'}"
+    head = ("<table bordered striped compact><tr><th align=\"left\">Carta</th><th align=\"left\">Versione</th>"
+            "<th align=\"right\">Prezzo</th><th align=\"right\">Invece di</th><th align=\"right\">Sconto</th></tr>")
+    body, keys, size = [], [], len(head) + 200
+    for key, x in rows:
+        number = str(x.get("number") or "")
+        # codice della carta (es. LCYW-EN270); se è solo un numero, il nome del set
+        version = number if any(c.isalpha() for c in number) else x["expansion"]
+        row = (f"<tr><td align=\"left\"><a href=\"{html.escape(x['url'], quote=True)}\">{html.escape(x['card'])}</a></td>"
+               f"<td align=\"left\">{html.escape(version)} · {CONDITION_SHORT.get(x.get('condition'), '?')}</td>"
+               f"<td align=\"right\"><b>{eur(x['price'])}</b></td><td align=\"right\">{eur(x['ref'])}</td>"
+               f"<td align=\"right\">−{x['discount']}%</td></tr>")
+        if len(keys) >= TABLE_MAX_ROWS or size + len(row) > TABLE_MAX_CHARS:
+            break
+        body.append(row)
+        keys.append(key)
+        size += len(row)
+    rest = f"<p>…e altre {len(rows) - len(keys)} nel prossimo messaggio</p>" if len(keys) < len(rows) else ""
+    return f"<p><b>{title}</b></p>{head}{''.join(body)}</table>{rest}", keys
+
+
 def format_cheap_digest(cheap):
     """Un messaggio con le occasioni sulle carte economiche, una riga per carta.
     Ritorna (testo, chiavi delle occasioni entrate nel messaggio)."""
@@ -1182,9 +1212,14 @@ class Notifier:
             # stesso limite di messaggi per giro delle altre notifiche
             if not pending["cheap"] or not self._room():
                 break
-            text, keys = format_cheap_digest(pending["cheap"])
-            if not self.tg.send(text):
-                break
+            table, keys = format_cheap_table(pending["cheap"])
+            pending["last_digest_format"] = "tabella"
+            if not self.tg.send_rich(table):
+                # tabella rifiutata da Telegram: lo stesso riepilogo come testo
+                text, keys = format_cheap_digest(pending["cheap"])
+                pending["last_digest_format"] = "testo"
+                if not self.tg.send(text):
+                    break
             self.msgs += 1
             sent_any = True
             for key in keys:

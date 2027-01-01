@@ -55,6 +55,7 @@ class FakeTG:
         self.updates = []
     images = []
     buttons = []
+    def send_rich(self, content): return False   # tabella rifiutata: si prova il riepilogo come testo
     def send(self, text, image_url=None, buttons=None):
         EVENTS.append(("tg", text[:1]))
         FakeTG.sent.append(text)
@@ -531,7 +532,10 @@ assert pend["cheap"] == {} and "9:1" in pend["held"]["Dark Hole"], pend
 # limite di messaggi raggiunto o Telegram che rifiuta: le occasioni non mandate
 # restano in attesa e partono al prossimo invio (prima si perdevano)
 class TgFinto:
-    def __init__(self, ok=True): self.ok, self.sent = ok, []
+    def __init__(self, ok=True, rich=False): self.ok, self.rich, self.sent = ok, rich, []
+    def send_rich(self, content):
+        if self.rich: self.sent.append(content)
+        return self.rich
     def send(self, text, image_url=None, buttons=None):
         if self.ok: self.sent.append(text)
         return self.ok
@@ -965,3 +969,23 @@ plan_0 = monitor.plan_notifications({"Jinzo": [dl("8:1", 5.0, 10.0)]}, {"cheap":
                                     {"card_last_msg": {"Jinzo": 1000}}, {"card_cooldown_min": 0}, 10, 1001)
 assert [x["alert_key"] for x in plan_0["Jinzo"]] == ["8:1"], plan_0
 print("ATTESA PER CARTA SPENTA OK")
+
+# --- Riepilogo economiche: tabella vera di Telegram, testo se la rifiuta ------
+eco = {"9:2": dl("9:2", 0.5, 1.0) | {"card": "Dark Hole", "number": "LCYW-EN270", "url": "https://x/9"},
+       "9:4": dl("9:4", 0.6, 1.0) | {"card": "Dark Hole", "number": "012"},
+       "6:1": dl("6:1", 0.2, 0.5) | {"card": "Koa'ki & <Co>"}}
+table, tkeys = monitor.format_cheap_table(eco)
+import xml.etree.ElementTree as ET  # noqa: E402
+tree = ET.fromstring(f"<x>{table}</x>".replace(" bordered striped compact", ""))                          # HTML ben formato, nomi compresi
+rows_t = [["".join(c.itertext()) for c in r] for r in tree.iter("tr")]
+assert rows_t[0] == ["Carta", "Versione", "Prezzo", "Invece di", "Sconto"], rows_t
+assert rows_t[1] == ["Koa'ki & <Co>", "Set · NM", "0,20 €", "0,50 €", "−60%"] and tkeys == ["6:1", "9:2", "9:4"], rows_t
+assert rows_t[2][1] == "LCYW-EN270 · NM" and rows_t[3][1] == "Set · NM", rows_t
+table, tkeys = monitor.format_cheap_table({f"{i}:1": dl(f"{i}:1", 0.5, 1.0) | {"card": "N" * 60, "url": "u" * 60} for i in range(300)})
+assert len(table) <= 32768 and len(tkeys) <= 120 and f"altre {300 - len(tkeys)}" in table, (len(table), len(tkeys))
+for rich, fmt in ((True, "tabella"), (False, "testo")):
+    pend_t, sa_t, tg_t = {"cheap": dict(eco), "held": {}}, {}, TgFinto(rich=rich)
+    monitor.Notifier(tg_t, cfg_m | {"notifications": {"cheap_digest_every_min": 0}}, {"paused": False}, sa_t, pend_t, {}, True).digest()
+    assert len(tg_t.sent) == 1 and ("<table" in tg_t.sent[0]) == rich and pend_t["last_digest_format"] == fmt, tg_t.sent
+    assert sorted(sa_t) == sorted(eco) and not pend_t["cheap"], sa_t
+print("RIEPILOGO IN TABELLA OK")
