@@ -763,8 +763,9 @@
   "scan": {
     "seconds_per_run": "auto",
     "auto_end_after_boundary_s": 70,
-    "requests_per_second": 5,
-    "parallel_requests": 3,
+    "requests_per_second": 6,
+    "parallel_requests": 4,
+    "expansion_snapshots": true,
     "weights": {
       "wishlist": 4,
       "top50": 3,
