@@ -887,3 +887,27 @@ assert len(low) == 1 and low[0]["ref"] == 13 and low[0]["usual_ref"] is None, lo
 cheap_hist = {"1:1st:NM": {d: 110 for d in rise_hist["1:1st:NM"]}}
 assert rise_run(True, 1.0, 2.0, 2.1, 1.9, hist=cheap_hist) == []  # economiche: escluse
 print("PREZZO SALITO DI RECENTE OK")
+
+# --- Verifica quotidiana: trova le occasioni che il bot non ha segnalato -----
+import verifica  # noqa: E402
+v_index = {"expansions": {"100": dict(mute_exp, blueprints={"1": {"name": "Dark Armed Dragon"}})}}
+v_cfg = {"deal_criteria": {"discount_below_average_pct": 20, "min_saving_eur": 0.1}, "deal_seller_countries": ["US"],
+         "old_expansion_codes": ["ptdn"]}
+v_rows = [verifica.pack(prod(i, 1, x)) for i, x in enumerate((12, 20, 21, 19), 1)]
+v_photo = {"start": state.now().timestamp(), "expansion": {"100": {"1": v_rows}}, "version": {},
+           "expansions_total": 1, "versions_wanted": 0, "rate_limited": 0}
+def v_state(sent=None, maxid=4):
+    return {"sent": sent or {}, "history": {}, "bot": {"overrides": {}}, "pending": {},
+            "scan": {"maxid": {"1": maxid}, "last": {"1": state.now().timestamp()}}}
+def v_missed(before, after=None, photo=v_photo):
+    return [x["alert_key"] for x in verifica.build_report(photo, v_index, v_cfg, before, after or before)[1]]
+done = {"1:1": {"p": 1200, "d": "2027-01-01", "n": "Dark Armed Dragon", "s": 40}}
+assert v_missed(v_state()) == ["1:1"]                            # vista dal bot e mai segnalata
+assert v_missed(v_state(done)) == []                             # già segnalata
+assert v_missed(v_state(), v_state(done)) == []                  # segnalata dopo la foto
+assert v_missed(v_state(maxid=0)) == []                          # caricata dopo l'ultimo controllo del bot
+assert v_missed(v_state({"1:1": {"p": None, "d": "x"}})) == ["1:1"]
+assert v_missed(v_state({"1:1": {"p": 1500, "d": "x"}})) == ["1:1"]   # ribasso del 20% non segnalato
+v_high = dict(v_photo, version={"1": [verifica.pack(prod(1, 1, 1200))] + v_rows[1:]})
+assert v_missed(v_state(), photo=v_high) == []                   # per versione costa 100 volte tanto: non è un'occasione
+print("VERIFICA QUOTIDIANA OK")

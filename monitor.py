@@ -1184,6 +1184,34 @@ class Notifier:
             pending["last_digest"] = int(time.time())
 
 
+def build_settings(config, bot_state):
+    """Le regole delle occasioni, lette da config.json e dai comandi Telegram."""
+    notif, ph = config.get("notifications", {}), config.get("price_history", {})
+    return {
+        "discount": effective_discount(config, bot_state),
+        "min_saving": config["deal_criteria"].get("min_saving_eur", 0),
+        "ct_zero_only": config.get("ct_zero_only", True),
+        "min_listings": config.get("min_listings_for_average", 3),
+        "countries": set(config.get("allowed_seller_countries", [])),
+        # Paesi dei venditori da SEGNALARE (il riferimento usa comunque tutti i Paesi sopra)
+        "deal_countries": set(config.get("deal_seller_countries", [])),
+        "old_expansion_codes": {c.strip().lower() for c in config.get("old_expansion_codes", [])},
+        "old_sets_until": config.get("old_sets_until", "2012-11-03"),
+        "allowed_rarities": {r.strip().lower() for r in config.get("allowed_rarities", [])},
+        "trim_pct": config.get("trim_pct", 0.1),
+        "min_condition_rank": condition_rank(config.get("min_condition", "Moderately Played")),
+        "min_history_days": ph.get("min_days_for_reference", 7),
+        "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
+        "rising_enabled": config.get("rising_prices", {}).get("enabled", True),
+        "cheap_below": notif.get("cheap_below_eur", 1.5),
+        "scarce_enabled": config.get("new_uploads", {}).get("few_listings", True),
+        "scarce_min_price": config.get("new_uploads", {}).get("min_price_eur", 0),
+        "near_min": config.get("daily_summary", {}).get("near_deal_min_pct", 20),
+        "fallback_factors": config.get("condition_fallback_factors", {}),
+        "ref_only_factors": config.get("reference_only_condition_factors", {}),
+    }
+
+
 def main():
     dry_run = "--dry-run" in sys.argv
     ct_token = os.environ.get("CARDTRADER_TOKEN")
@@ -1219,29 +1247,7 @@ def main():
     notif = config.get("notifications", {})
     ph = config.get("price_history", {})
 
-    settings = {
-        "discount": effective_discount(config, bot_state),
-        "min_saving": config["deal_criteria"].get("min_saving_eur", 0),
-        "ct_zero_only": config.get("ct_zero_only", True),
-        "min_listings": config.get("min_listings_for_average", 3),
-        "countries": set(config.get("allowed_seller_countries", [])),
-        # Paesi dei venditori da SEGNALARE (il riferimento usa comunque tutti i Paesi sopra)
-        "deal_countries": set(config.get("deal_seller_countries", [])),
-        "old_expansion_codes": {c.strip().lower() for c in config.get("old_expansion_codes", [])},
-        "old_sets_until": config.get("old_sets_until", "2012-11-03"),
-        "allowed_rarities": {r.strip().lower() for r in config.get("allowed_rarities", [])},
-        "trim_pct": config.get("trim_pct", 0.1),
-        "min_condition_rank": condition_rank(config.get("min_condition", "Moderately Played")),
-        "min_history_days": ph.get("min_days_for_reference", 7),
-        "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
-        "rising_enabled": config.get("rising_prices", {}).get("enabled", True),
-        "cheap_below": notif.get("cheap_below_eur", 1.5),
-        "scarce_enabled": config.get("new_uploads", {}).get("few_listings", True),
-        "scarce_min_price": config.get("new_uploads", {}).get("min_price_eur", 0),
-        "near_min": config.get("daily_summary", {}).get("near_deal_min_pct", 20),
-        "fallback_factors": config.get("condition_fallback_factors", {}),
-        "ref_only_factors": config.get("reference_only_condition_factors", {}),
-    }
+    settings = build_settings(config, bot_state)
 
     for msg in health_messages(bot_state, config.get("health", {})):
         if tg.send(msg) and bot_state.pop("_token_warning_pending", False):

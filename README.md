@@ -121,6 +121,13 @@ scese di almeno `move_pct`% rispetto a 7 giorni prima, e **quasi occasioni**
 - Con `/scadenza AAAA-MM-GG` il bot avvisa `health.token_warning_days` giorni
   prima che scada il token di cron-job.org.
 
+## Verifica quotidiana
+
+Il workflow **Verifica quotidiana** fotografa il mercato (circa 5 minuti) nel
+ramo `verifica-dati`. `verifica.py rapporto` confronta la foto con gli avvisi
+mandati ed elenca le occasioni che il bot non ha segnalato. Non manda messaggi
+e non tocca gli stati del bot.
+
 ## Comandi Telegram
 
 Il bot li legge all'inizio di ogni giro e poi ogni 30 secondi mentre
