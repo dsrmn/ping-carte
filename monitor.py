@@ -771,22 +771,21 @@ def merge_listings(per_version, per_expansion):
     hanno cache separate, aggiornate in momenti diversi: a volte una vede
     un'inserzione appena caricata che l'altra non ha ancora (Brain Control TLM
     di Oneuptcg, 01/01/2027: c'era solo nella risposta per espansione).
-    - inserzioni della risposta per versione: sempre tenute;
+    - inserzioni della risposta per versione: sempre tenute, con il loro
+      prezzo (i prezzi delle due risposte differiscono spesso, e non si sa
+      quale sia quello attuale: meglio non inventare occasioni);
     - inserzioni solo nella risposta per espansione: tenute se più recenti
       (numero più alto) di tutte quelle della risposta per versione, cioè
-      caricate dopo; quelle più vecchie sono di solito copie già vendute;
-    - stessa inserzione con prezzo diverso: vale la risposta più aggiornata
-      (quella che conosce l'inserzione più recente)."""
+      caricate dopo; quelle più vecchie sono di solito copie già vendute.
+    Misura del 01/01 su 1698 versioni: 16 inserzioni nuove viste solo per
+    espansione, 2 solo per versione."""
     if not per_expansion:
         return per_version
     V = {p.get("id"): p for p in per_version}
     E = {p.get("id"): p for p in per_expansion}
     ids_v = [i for i in V if isinstance(i, int)]
-    ids_e = [i for i in E if isinstance(i, int)]
-    mv, me = max(ids_v, default=0), max(ids_e, default=0)
-    out = []
-    for i, p in V.items():
-        out.append(E[i] if i in E and me > mv else p)
+    mv = max(ids_v, default=0)
+    out = list(per_version)
     for i, p in E.items():
         if i not in V and isinstance(i, int) and i > mv:
             out.append(p)

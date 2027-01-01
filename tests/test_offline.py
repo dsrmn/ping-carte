@@ -827,9 +827,8 @@ m = {p["id"]: p["price"]["cents"] for p in monitor.merge_listings(V, E)}
 assert 484326994 in m, m                          # nuova, solo per espansione: tenuta
 assert 471091594 not in m, m                      # vecchia, solo per espansione: probabilmente venduta
 assert 475840188 in m, m                          # solo per versione: sempre tenuta
-assert m[479721086] == 1078, m                    # prezzo della risposta più aggiornata (espansione)
+assert m[479721086] == 1114, m                    # prezzo diverso: resta quello della risposta per versione
 assert monitor.merge_listings(V, []) == V and monitor.merge_listings(V, None) == V
-# risposta per espansione più vecchia: prezzi della risposta per versione
 m2 = {p["id"]: p["price"]["cents"] for p in monitor.merge_listings([L(10, 100), L(20, 200)], [L(10, 90)])}
 assert m2 == {10: 100, 20: 200}, m2
 class SnapCT:
