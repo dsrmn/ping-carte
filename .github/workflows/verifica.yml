@@ -1,0 +1,45 @@
+name: Verifica quotidiana
+
+# Fotografa il mercato per controllare se il bot perde occasioni (verifica.py).
+# Non manda messaggi e non tocca gli stati del bot: scrive solo il ramo
+# "verifica-dati". Lo avvia la verifica di Claude; l'orario è una riserva.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verifica
+  cancel-in-progress: false
+
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STATE_DIR: stato
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: stato
+          path: stato
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fotografia del mercato
+        env:
+          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
+        run: python verifica.py foto
+      - name: Salva nel ramo "verifica-dati" (un solo commit)
+        run: |
+          mkdir dati && cp verifica.json.gz dati/ && mkdir dati/stato && cp stato/*.json dati/stato/
+          export GIT_WORK_TREE="$PWD/dati" GIT_INDEX_FILE="$PWD/.git/dati-index"
+          git add -A
+          c=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+              commit-tree "$(git write-tree)" -m "Verifica del $(date -u +%Y-%m-%dT%H:%MZ)")
+          git push -f origin "$c:refs/heads/verifica-dati"
