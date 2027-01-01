@@ -41,7 +41,7 @@
     "near_deal_min_pct": 15
   },
   "notifications": {
-    "max_messages_per_run": 50,
+    "max_messages_per_run": 500,
     "renotify_if_cheaper_pct": 10,
     "forget_after_days": 60,
     "cheap_below_eur": 1.5,
