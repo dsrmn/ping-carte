@@ -74,7 +74,7 @@ da `notifications.cheap_below_eur` in su.
   che il giro finisca.
 
 - **Carte economiche** (prezzo sotto `notifications.cheap_below_eur`, 1,50 €):
-  niente messaggio singolo, finiscono in un riepilogo "🪙 Carte economiche"
+  niente messaggio singolo, finiscono in una tabella "🪙 Carte economiche"
   al massimo ogni `cheap_digest_every_min` minuti (120).
 - **Attesa per carta** (`card_cooldown_min`): spenta (0), ogni occasione parte
   subito. Con un valore in minuti, dopo un avviso su una carta le nuove
