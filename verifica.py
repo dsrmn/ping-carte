@@ -52,7 +52,8 @@ def load_states(folder):
     get = lambda name: load_json(os.path.join(folder, name), {})
     bot = get("bot_state.json")
     bot.setdefault("overrides", {})
-    return {"sent": get("sent_alerts.json"), "history": get("price_history.json"), "bot": bot,
+    notif = load_json("config.json", {}).get("notifications", {})
+    return {"cheap_below": notif.get("cheap_below_eur", 1.5), "cooldown": notif.get("card_cooldown_min", 180) * 60, "sent": get("sent_alerts.json"), "history": get("price_history.json"), "bot": bot,
             "pending": get("pending.json"), "scan": get("scan_state.json")}
 
 
@@ -78,9 +79,9 @@ def status(x, st):
     key = x["alert_key"]
     bp_id, pid = key.split(":")
     sent = st["sent"].get(key) or st["sent"].get(f"n:{key}")
-    if sent:
-        if not sent.get("p"):
-            return "muta"
+    if sent and not sent.get("p") and x["price"] < st["cheap_below"]:
+        return "segnalata"   # economica della prima versione: il bot ne registra solo il prezzo
+    if sent and sent.get("p"):
         drop = 1 - x["price"] * 100 / sent["p"]
         return "ribasso non segnalato" if drop >= 0.1 else "segnalata"
     if x["card"].lower() in silenced_cards(st["bot"]):
@@ -90,6 +91,11 @@ def status(x, st):
                                            for group in pend.get(kind, {}).values() for k in group}
     if key in waiting:
         return "in attesa"
+    # avviso recente sulla stessa carta: il bot manda questa a fine attesa
+    if time.time() - st["bot"].get("card_last_msg", {}).get(x["card"], 0) < st["cooldown"]:
+        return "in attesa"
+    if sent:
+        return "muta"
     return "appena caricata" if int(pid) > st["scan"].get("maxid", {}).get(bp_id, 0) else "persa"
 
 

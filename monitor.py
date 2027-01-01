@@ -1107,24 +1107,24 @@ class Notifier:
             if not self._can_send():
                 self._keep("held", card, deals)
                 continue
+            # più di MAX_LISTINGS_PER_MESSAGE occasioni: più messaggi di fila, così
+            # nessuna aspetta la fine dell'attesa per carta
             ordered = sorted(deals, key=lambda x: (x["discount"] >= SUSPICIOUS_DISCOUNT, -x["discount"]))
-            best = ordered[0]
-            if not self._send(format_message(card, deals, popularity.get(card), big_saving),
-                              best.get("image"), deal_buttons(best)):
-                print("  Telegram ha rifiutato l'invio: verrà ritentato più avanti.")
-                self._keep("held", card, deals)
-                continue
-            # si segnano come notificate solo le inserzioni mostrate nel messaggio
-            # (lo stesso ordine di format_message): quelle oltre il limite
-            # ("…e altre N") si ritrovano al giro dopo e partono a fine attesa
-            shown = ordered[:MAX_LISTINGS_PER_MESSAGE]
-            for x in shown:
-                sa[x["alert_key"]] = alert_record(x, card, x["discount"])
             self.pending["held"].pop(card, None)
-            self.bot_state.setdefault("card_last_msg", {})[card] = int(time.time())
-            self.total += len(shown)
-            print(f"  -> Notificata: {card} ({len(shown)}"
-                  + (f", altre {len(deals) - len(shown)} più avanti)" if len(deals) > len(shown) else ")"))
+            while ordered:
+                shown = ordered[:MAX_LISTINGS_PER_MESSAGE]
+                if not self._can_send() or not self._send(
+                        format_message(card, shown, popularity.get(card), big_saving),
+                        shown[0].get("image"), deal_buttons(shown[0])):
+                    print("  Messaggio non partito: verrà ritentato più avanti.")
+                    self._keep("held", card, ordered)
+                    break
+                ordered = ordered[MAX_LISTINGS_PER_MESSAGE:]
+                for x in shown:
+                    sa[x["alert_key"]] = alert_record(x, card, x["discount"])
+                self.bot_state.setdefault("card_last_msg", {})[card] = int(time.time())
+                self.total += len(shown)
+                print(f"  -> Notificata: {card} ({len(shown)})")
 
     def _can_send(self):
         """C'è ancora posto nel giro e Telegram non sta rifiutando tutto. Un
