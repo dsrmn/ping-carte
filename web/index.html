@@ -23,6 +23,7 @@
   main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
   h1 { font-size: 22px; margin: 0 0 2px; }
   h2 { font-size: 16px; margin: 0 0 12px; }
+  h3 { font-size: 14px; margin: 0 0 6px; }
   .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
   .grid { display: grid; gap: 14px; }
   .kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 14px; }
@@ -35,6 +36,7 @@
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
   td.n, th.n { text-align: right; white-space: nowrap; }
+  @media (max-width: 480px) { th, td { padding: 6px 4px; } #trends td, #trends th { font-size: 13px; } #trends th { font-size: 11px; } }
   .scroll { overflow-x: auto; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -47,6 +49,8 @@
   .chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px;
           padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
   .chip:hover, .chip.on { border-color: var(--accent); color: var(--accent); }
+  .chip:disabled { opacity: .45; cursor: default; border-color: var(--line); color: var(--muted); }
+  .lbl { align-self: center; min-width: 58px; } .set { display: flex; flex-wrap: wrap; gap: 6px; }
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; }
   .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px;
@@ -79,18 +83,20 @@
     <h2>Andamento del prezzo di una carta</h2>
     <input type="search" id="q" placeholder="Cerca una carta (es. Dark Hole, Gorz, Mirror Force)…" autocomplete="off">
     <div class="chips" id="matches"></div>
-    <div id="detail" class="muted small">Scrivi almeno 3 lettere. Il prezzo è il riferimento del bot (mediana delle inserzioni) per edizione, in Near Mint.</div>
+    <div id="detail" class="muted small">Scrivi almeno 3 lettere. Il prezzo è il riferimento del bot (mediana delle inserzioni) per edizione, tutte le condizioni insieme.</div>
   </section>
 
-  <section class="grid two">
-    <div class="card" id="rises">
-      <h2>Rialzi della settimana</h2>
-      <div class="scroll"><table id="t-up"></table></div>
+  <section class="card" id="trends">
+    <h2>Registro dei prezzi: chi sale e chi scende</h2>
+    <div class="chips"><span class="muted small lbl">Periodo</span><span id="t-period" class="set"></span></div>
+    <div class="chips"><span class="muted small lbl">Prezzo</span><span id="t-min" class="set"></span></div>
+    <input type="search" id="tq" placeholder="Filtra per carta, set o rarità…" autocomplete="off" aria-label="Filtra il registro">
+    <div class="grid two" style="margin-top:14px">
+      <div style="min-width:0"><h3 class="up">▲ In salita</h3><div class="scroll"><table id="t-up"></table></div></div>
+      <div style="min-width:0"><h3 class="down">▼ In discesa</h3><div class="scroll"><table id="t-down"></table></div></div>
     </div>
-    <div class="card" id="drops">
-      <h2>Ribassi della settimana</h2>
-      <div class="scroll"><table id="t-down"></table></div>
-    </div>
+    <div class="muted small" style="margin-top:10px">Prezzi chiesti dai venditori, non vendite concluse. Near Mint quando ci sono abbastanza copie, altrimenti tutte le condizioni insieme: in quel caso il prezzo può muoversi anche solo perché cambiano le copie in vendita.</div>
+    <div class="small" id="files" style="margin-top:10px"></div>
   </section>
 
   <section class="card" id="latest">
@@ -140,6 +146,7 @@
     document.getElementById("k-save").textContent = week.length ? "−" + Math.round(week.reduce((s, a) => s + a[4], 0) / week.length) + "%" : "—";
     document.getElementById("k-cov").textContent = D.coverage.checked_24h + " / " + D.coverage.versions;
     drawBars(today);
+    setupTrends();
     drawTrends();
     setupSearch();
     setupAlerts();
@@ -180,39 +187,63 @@
   }
   function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1)))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; }
 
-  // --- tendenze ------------------------------------------------------------
-  // prezzo "di adesso" e "di una settimana fa" come mediana di qualche giorno,
-  // così un singolo giorno strano non fa sembrare un rialzo del 600%
-  function med(xs) { const s = xs.slice().sort((a, b) => a - b); return s[Math.floor((s.length - 1) / 2)]; }
-  function lastAndWeekAgo(arr) {
-    const vals = arr.slice(1), n = vals.length;
-    const pick = (from, to) => vals.slice(Math.max(0, from), Math.max(0, to)).filter(v => v != null);
-    const now = pick(n - 3, n), before = pick(n - 10, n - 6);
-    if (now.length < 2 || before.length < 2) return null;
-    return [med(before), med(now)];
+  // --- registro e tendenze -------------------------------------------------
+  // D.trends (registro.py): [id, edizione, condizione, prezzo ora, 7 gg fa, 30 gg fa, 90 gg fa]
+  const PERIODS = [[7, 4], [30, 5], [90, 6]], MINS = [0, 200, 1000, 5000];
+  let period = 7, minPrice = 200, trendRows = 15;
+  function chips(id, options, isOn, pick) {
+    document.getElementById(id).replaceChildren(...options.map(([value, text, off]) => {
+      const b = el("button", { class: "chip" + (isOn(value) ? " on" : ""), "aria-pressed": isOn(value), text });
+      if (off) { b.disabled = true; b.title = "Non ci sono ancora abbastanza giorni di prezzi"; }
+      b.addEventListener("click", () => { pick(value); trendRows = 15; drawTrends(); });
+      return b;
+    }));
+  }
+  function setupTrends() {
+    document.getElementById("tq").addEventListener("input", () => { trendRows = 15; drawTrends(); });
+    const box = document.getElementById("files");
+    if (!D.files.length) return;
+    const link = (file, text) => el("a", { href: "registro/" + file, download: file, text });
+    box.append("Scarica per Excel: ", link("tendenze.csv", "tendenze di tutte le carte"));
+    for (const f of D.files) {
+      const m = f.slice(7, 14);
+      box.append(" · ", link(f, new Date(m + "-15T12:00:00").toLocaleDateString("it-IT", { month: "long", year: "numeric" })));
+    }
   }
   function drawTrends() {
+    chips("t-period", PERIODS.map(([d, i]) => [d, d + " giorni", !D.trends.some(t => t[i])]), v => v === period, v => period = v);
+    chips("t-min", MINS.map(m => [m, m ? "da " + m / 100 + " €" : "tutte"]), v => v === minPrice, v => minPrice = v);
+    const col = PERIODS.find(p => p[0] === period)[1];
+    const words = document.getElementById("tq").value.trim().toLowerCase().split(/\s+/);
     const rows = [];
-    for (const [key, arr] of Object.entries(D.history)) {
-      const r = lastAndWeekAgo(arr); if (!r) continue;
-      const [a, b] = r; if (Math.max(a, b) < 200 || a === b || !D.cards[key.split(":")[0]]) continue;
-      rows.push({ key, a, b, pct: (b - a) / a * 100 });
+    for (const t of D.trends) {
+      const c = D.cards[t[0]], a = t[col], b = t[3];
+      if (!c || !a || a === b || Math.max(a, b) < minPrice) continue;
+      const text = c.slice(0, 4).join(" ").toLowerCase();
+      if (!words.every(w => text.includes(w))) continue;
+      rows.push({ bp: t[0], ed: t[1], cls: t[2], a, b, pct: (b - a) / a * 100 });
     }
     const fill = (id, list) => {
       const t = document.getElementById(id); t.replaceChildren();
-      t.append(el("tr", {}, el("th", { text: "Carta" }), el("th", { class: "n", text: "7 gg fa" }), el("th", { class: "n", text: "Ora" }), el("th", { class: "n", text: "Var." })));
-      if (!list.length) t.append(el("tr", {}, el("td", { class: "muted", colspan: 4, text: "Ancora pochi giorni di storico." })));
-      for (const r of list) {
-        const [bp, ed] = r.key.split(":"); const c = D.cards[bp] || [];
-        const link = el("a", { href: "#", text: cardName(bp) }); link.addEventListener("click", e => { e.preventDefault(); showCard(bp); document.getElementById("search-card").scrollIntoView({ behavior: "smooth" }); });
+      t.append(el("tr", {}, el("th", { text: "Carta" }), el("th", { class: "n", text: period + " gg fa" }), el("th", { class: "n", text: "Ora" }), el("th", { class: "n", text: "Var." })));
+      if (!list.length) t.append(el("tr", {}, el("td", { class: "muted", colspan: 4, text: "Nessuna carta con questi filtri." })));
+      for (const r of list.slice(0, trendRows)) {
+        const c = D.cards[r.bp];
+        const link = el("a", { href: "#search-card", text: c[0] });
+        link.addEventListener("click", e => { e.preventDefault(); showCard(r.bp); document.getElementById("search-card").scrollIntoView({ behavior: "smooth" }); });
         t.append(el("tr", {},
-          el("td", {}, link, el("div", { class: "muted small", text: [c[2] || c[1], ED[ed] || ed].filter(Boolean).join(" · ") })),
+          el("td", {}, link, el("div", { class: "muted small", text: [c[2] || c[1], c[3], ED[r.ed], r.cls || "tutte le cond."].filter(Boolean).join(" · ") })),
           el("td", { class: "n", text: eur(r.a) }), el("td", { class: "n", text: eur(r.b) }),
           el("td", { class: "n " + (r.pct > 0 ? "up" : "down"), text: (r.pct > 0 ? "+" : "−") + Math.abs(Math.round(r.pct)) + "%" })));
       }
+      if (list.length > trendRows) {
+        const b = el("button", { class: "chip", text: "Mostra altre (" + (list.length - trendRows) + ")" });
+        b.addEventListener("click", () => { trendRows += 30; drawTrends(); });
+        t.append(el("tr", {}, el("td", { colspan: 4 }, b)));
+      }
     };
-    fill("t-up", rows.filter(r => r.pct > 0).sort((x, y) => y.pct - x.pct).slice(0, 12));
-    fill("t-down", rows.filter(r => r.pct < 0).sort((x, y) => x.pct - y.pct).slice(0, 12));
+    fill("t-up", rows.filter(r => r.pct > 0).sort((x, y) => y.pct - x.pct));
+    fill("t-down", rows.filter(r => r.pct < 0).sort((x, y) => x.pct - y.pct));
   }
 
   // --- ricerca carta e grafico ---------------------------------------------

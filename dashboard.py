@@ -3,8 +3,9 @@
 Gli acquisti non vanno nella pagina, che è pubblica: si scaricano con /acquisti.
 
 Legge gli stati (stato/) e l'indice carte e scrive in una cartella (default
-"sito/") la pagina web/index.html e il file dati dashboard.json. Il workflow
-pubblica quella cartella su GitHub Pages a ogni giro.
+"sito/") la pagina web/index.html, il file dati dashboard.json e il registro
+permanente dei prezzi (registro/, vedi registro.py). Il workflow salva quella
+cartella nel ramo "stato" a ogni giro.
 
     python dashboard.py [--out sito]
 """
@@ -15,6 +16,7 @@ import shutil
 import time
 from datetime import date, timedelta
 
+import registro
 from state import (HISTORY_FILE, SENT_ALERTS_FILE, SCAN_STATE_FILE,
                    load_json, now)
 
@@ -34,10 +36,12 @@ def card_names(index):
     return out
 
 
-def build(today=None):
+def build(today=None, history=None, files=()):
     today = today or now().date()
     names = card_names(load_json(INDEX_FILE, {}))
-    history = load_json(HISTORY_FILE, {})
+    if history is None:
+        history = load_json(HISTORY_FILE, {})
+    trends = registro.trends(history, today)
     sent = load_json(SENT_ALERTS_FILE, {})
     scan = load_json(SCAN_STATE_FILE, {})
 
@@ -46,7 +50,7 @@ def build(today=None):
     start = today - timedelta(days=HISTORY_DAYS - 1)
     series = {}
     for key, days in history.items():
-        if key.count(":") != 1 or not isinstance(days, dict):
+        if key.count(":") != 1 or key.endswith(":NM") or not isinstance(days, dict):
             continue
         vals = []
         for d_str, cents in days.items():
@@ -79,7 +83,7 @@ def build(today=None):
                        a.get("c") or "", a.get("sl") or "", kind])
     alerts.sort(key=lambda x: (x[5], x[1]), reverse=True)
 
-    used = {k.split(":")[0] for k in series} | {a[0] for a in alerts}
+    used = {k.split(":")[0] for k in series} | {a[0] for a in alerts} | {t[0] for t in trends}
     cards = {bp: names[bp] for bp in used if bp in names}
 
     checked_24h = sum(1 for t in scan.get("last", {}).values() if time.time() - t < 86400)
@@ -88,9 +92,20 @@ def build(today=None):
         "start": start.isoformat(),
         "cards": cards,
         "history": series,
+        "trends": trends,
+        "files": list(files),
         "alerts": alerts,
         "coverage": {"versions": len(scan.get("last", {})), "checked_24h": checked_24h},
     }
+
+
+def save_registry(folder, history):
+    today = now().date()
+    names = card_names(load_json(INDEX_FILE, {}))
+    series = registro.update(folder, history, names, today)
+    registro.write_trends(folder, registro.trends(series, today), names)
+    return series, sorted((f for f in os.listdir(folder) if f.startswith("prezzi-") and f.endswith(".csv")),
+                          reverse=True)
 
 
 def main():
@@ -98,7 +113,13 @@ def main():
     ap.add_argument("--out", default="sito")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    data = build()
+    history, files = load_json(HISTORY_FILE, {}), []
+    try:
+        history, files = save_registry(os.path.join(args.out, "registro"), history)
+    except Exception as e:
+        # la pagina esce lo stesso; i giorni mancanti si aggiungono al prossimo giro
+        print(f"::warning::Registro prezzi non aggiornato: {e!r}")
+    data = build(history=history, files=files)
     with open(os.path.join(args.out, "dashboard.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     shutil.copy(os.path.join(ROOT, "web", "index.html"), os.path.join(args.out, "index.html"))

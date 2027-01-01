@@ -42,8 +42,13 @@ jobs:
           path: stato
 
       - name: Prima volta, crea la cartella degli stati
+        id: nuovo
         if: steps.stato.outcome != 'success'
         run: |
+          # Se il ramo esiste ma lo scaricamento è fallito ci si ferma: ripartire
+          # da zero cancellerebbe storico, avvisi e registro dei prezzi
+          code=0; git ls-remote --exit-code --heads origin stato || code=$?
+          if [ "$code" != 2 ]; then echo "::error::Ramo stato non scaricato: giro annullato"; exit 1; fi
           mkdir -p stato
           for f in sent_alerts.json price_history.json bot_state.json wishlist.json; do
             if [ -f "$f" ]; then cp "$f" stato/; fi
@@ -116,7 +121,7 @@ jobs:
         run: python dashboard.py --out stato/pagina
 
       - name: Salva gli stati (ramo "stato", un solo commit)
-        if: ${{ always() && inputs.dry_run != true }}
+        if: ${{ always() && inputs.dry_run != true && (steps.stato.outcome == 'success' || steps.nuovo.outcome == 'success') }}
         run: |
           # Crea un commit SENZA genitori con il contenuto di stato/ e lo
           # sostituisce al ramo "stato": la storia di quel ramo resta di 1 commit.
