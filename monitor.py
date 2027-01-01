@@ -1188,8 +1188,14 @@ class Notifier:
             self.limit_said = True
         return False
 
-    def _send(self, text, image_url=None, buttons=None):
-        ok = self.tg.send(text, image_url=image_url, buttons=buttons)
+    def _send(self, text, image_url=None, buttons=None, rich=None):
+        # prima il formato strutturato; se Telegram lo rifiuta, lo stesso avviso come testo
+        ok = bool(rich) and self.tg.send_rich(rich, buttons)
+        if rich:
+            kind = "strutturati" if ok else "testo"
+            formats = self.pending.setdefault("last_formats", {})
+            formats[kind] = int(time.time())
+        ok = ok or self.tg.send(text, image_url=image_url, buttons=buttons)
         self.fails = 0 if ok else self.fails + 1
         if ok:
             self.msgs += 1
@@ -1257,7 +1263,8 @@ class Notifier:
                 shown = ordered[:MAX_LISTINGS_PER_MESSAGE]
                 if not self._can_send() or not self._send(
                         format_message(card, shown, popularity.get(card), big_saving),
-                        shown[0].get("image"), deal_buttons(shown[0])):
+                        shown[0].get("image"), deal_buttons(shown[0]),
+                        rich=format_deals_rich(card, shown, popularity.get(card), big_saving)):
                     print("  Messaggio non partito: verrà ritentato più avanti.")
                     self._keep("held", card, ordered)
                     break

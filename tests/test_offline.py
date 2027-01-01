@@ -55,7 +55,7 @@ class FakeTG:
         self.updates = []
     images = []
     buttons = []
-    def send_rich(self, content): return False   # tabella rifiutata: si prova il riepilogo come testo
+    def send_rich(self, content, buttons=None): return False   # tabella rifiutata: si prova il riepilogo come testo
     def send(self, text, image_url=None, buttons=None):
         EVENTS.append(("tg", text[:1]))
         FakeTG.sent.append(text)
@@ -533,7 +533,7 @@ assert pend["cheap"] == {} and "9:1" in pend["held"]["Dark Hole"], pend
 # restano in attesa e partono al prossimo invio (prima si perdevano)
 class TgFinto:
     def __init__(self, ok=True, rich=False): self.ok, self.rich, self.sent = ok, rich, []
-    def send_rich(self, content):
+    def send_rich(self, content, buttons=None):
         if self.rich: self.sent.append(content)
         return self.rich
     def send(self, text, image_url=None, buttons=None):
@@ -977,10 +977,10 @@ eco = {"9:2": dl("9:2", 0.5, 1.0) | {"card": "Dark Hole", "number": "LCYW-EN270"
 table, tkeys = monitor.format_cheap_table(eco)
 import xml.etree.ElementTree as ET  # noqa: E402
 tree = ET.fromstring(f"<x>{table}</x>".replace(" bordered striped compact", ""))                          # HTML ben formato, nomi compresi
-rows_t = [["".join(c.itertext()) for c in r] for r in tree.iter("tr")]
-assert rows_t[0] == ["Carta", "Versione", "Prezzo", "Invece di", "Sconto"], rows_t
-assert rows_t[1] == ["Koa'ki & <Co>", "Set · NM", "0,20 €", "0,50 €", "−60%"] and tkeys == ["6:1", "9:2", "9:4"], rows_t
-assert rows_t[2][1] == "LCYW-EN270 · NM" and rows_t[3][1] == "Set · NM", rows_t
+rows_t = [["".join(c.itertext()).replace("\u00a0", " ").replace("\u2011", "-") for c in r] for r in tree.iter("tr")]
+assert rows_t[0] == ["Carta", "Versione", "Prezzo", "Valore", "Sconto"], rows_t
+assert rows_t[1] == ["Koa'ki & <Co>", "Set NM", "0,20 €", "0,50 €", "−60%"] and tkeys == ["6:1", "9:2", "9:4"], rows_t
+assert rows_t[2][1] == "LCYW-EN270 NM" and rows_t[3][1] == "Set NM", rows_t
 table, tkeys = monitor.format_cheap_table({f"{i}:1": dl(f"{i}:1", 0.5, 1.0) | {"card": "N" * 60, "url": "u" * 60} for i in range(300)})
 assert len(table) <= 32768 and len(tkeys) <= 120 and f"altre {300 - len(tkeys)}" in table, (len(table), len(tkeys))
 for rich, fmt in ((True, "tabella"), (False, "testo")):
@@ -989,3 +989,25 @@ for rich, fmt in ((True, "tabella"), (False, "testo")):
     assert len(tg_t.sent) == 1 and ("<table" in tg_t.sent[0]) == rich and pend_t["last_digest_format"] == fmt, tg_t.sent
     assert sorted(sa_t) == sorted(eco) and not pend_t["cheap"], sa_t
 print("RIEPILOGO IN TABELLA OK")
+
+# --- Avvisi normali: scheda per una occasione, tabella per più occasioni ------
+d1 = dl("1:1", 9.25, 24.67) | {"expansion": "The Lost Millennium", "set_code": "tlm", "number": "038", "rarity": "Super Rare",
+                              "url": "https://x/1?a=1&b=2", "image": "https://x/i.jpg", "new": True}
+d2 = dl("1:2", 20.0, 30.0) | {"set_code": "tlm", "number": "TLM-EN038", "usual_ref": 21.0, "seller": "A & B 1-Day Ready"}
+def rich_tree(deals):
+    out_r = monitor.format_deals_rich("Koa'ki <x>", deals, [("Edison", 3)], 10)
+    return ET.fromstring(f"<x>{out_r}</x>".replace(" bordered striped compact", "").replace(" bordered striped", ""))
+text_of = lambda el: "".join(el.itertext()).replace("\u00a0", " ").replace("\u2011", "-")
+r1 = rich_tree([d1])
+sheet = {text_of(r[0]): text_of(r[1]) for r in r1.iter("tr")}
+assert text_of(r1.find("h3")) == "🔥 Koa'ki <x>" and sheet["Prezzo"] == "9,25 € (−63%)" and sheet["Risparmi"] == "15,42 €", sheet
+assert sheet["Versione"] == "038 · Super Rare" and sheet["Stato"] == "Near Mint · 1ª ed." and "🆕" in text_of(r1), sheet
+assert [a.get("href") for a in r1.iter("a")] == ["https://x/1?a=1&b=2"] and r1.find("details/img").get("src") == "https://x/i.jpg"
+r2 = [[text_of(c) for c in r] for r in rich_tree([d2, d1]).iter("tr")]
+assert r2[1] == ["TLM-038 NM 1ª ed. 🔥🆕", "9,25 € −63%", "24,67 €", "🇺🇸 s"], r2
+assert r2[2] == ["TLM-EN038 NM 1ª ed. 🔥📈", "20,00 € −33%", "30,00 €", "🇺🇸 A & B"], r2
+for rich in (True, False):
+    sa_r, pend_r, tg_r = {}, {"cheap": {}, "held": {}}, TgFinto(rich=rich)
+    monitor.Notifier(tg_r, cfg_m, {"paused": False}, sa_r, pend_r, {}, True).flush({"X": [dict(d1)]}, {}, {})
+    assert len(tg_r.sent) == 1 and ("<table" in tg_r.sent[0]) == rich and list(sa_r) == ["1:1"], tg_r.sent
+print("AVVISI STRUTTURATI OK")
