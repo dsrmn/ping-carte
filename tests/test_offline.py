@@ -837,6 +837,11 @@ assert m[479721086] == 1114, m                    # prezzo diverso: resta quello
 assert monitor.merge_listings(V, []) == V and monitor.merge_listings(V, None) == V
 m2 = {p["id"]: p["price"]["cents"] for p in monitor.merge_listings([L(10, 100), L(20, 200)], [L(10, 90)])}
 assert m2 == {10: 100, 20: 200}, m2
+# Caso reale 30/12/2026: le copie di un venditore circa 100 volte più care nella
+# risposta per versione. Scartate, così non falsano mediana e storico.
+m3 = {p["id"]: p["price"]["cents"] for p in monitor.merge_listings(
+    [L(10, 963348), L(20, 200), L(30, 300)], [L(10, 9708), L(20, 190), L(30, 200)])}
+assert m3 == {20: 200, 30: 300}, m3
 class SnapCT:
     def __init__(self): self.exp_calls = 0
     def get_marketplace_products(self, bp, language="en"):
