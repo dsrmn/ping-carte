@@ -277,6 +277,69 @@ def fresh_test(index, token, n=30, every=60, rounds=8):
         time.sleep(max(0, every - (time.monotonic() - t)))
 
 
+def sources_test(index, token, n_exp=40):
+    """Per le n_exp espansioni con più versioni in elenco: confronta la risposta
+    per singola versione (quella che usa il bot) con quella per espansione,
+    tutte e due solo inglese. Quali inserzioni nuove vede una sola delle due?"""
+    import random
+    from concurrent.futures import ThreadPoolExecutor
+    from cardtrader_api import product_language
+    client = CardTraderClient(token, request_delay=0.5, parallel=3)   # 2/s: gira insieme al monitor
+    exps = sorted(index["expansions"].items(), key=lambda kv: -len(kv[1]["blueprints"]))[:n_exp]
+    random.seed(1)
+    tot = {"v_new": 0, "e_new": 0, "v_old": 0, "e_old": 0, "prezzo": 0, "uguali": 0, "versioni": 0}
+    examples = []
+    for exp_id, exp in exps:
+        try:
+            by_exp = client.get_marketplace_products_by_expansion(int(exp_id), language=None)
+        except Exception as e:
+            print(f"  espansione {exp['name']}: errore {e}")
+            continue
+        bps = list(exp["blueprints"])
+        def one(b):
+            try:
+                return b, client.get_marketplace_products(int(b), language=None)
+            except Exception:
+                return b, None
+        with ThreadPoolExecutor(3) as ex:
+            per_v = dict(ex.map(one, bps))
+        for b in bps:
+            if per_v[b] is None:
+                continue
+            V = {p["id"]: p for p in per_v[b] if product_language(p) == "en"}
+            E = {p["id"]: p for p in by_exp.get(int(b), []) if product_language(p) == "en"}
+            tot["versioni"] += 1
+            mv, me = max(V, default=0), max(E, default=0)
+            for i in set(E) - set(V):
+                if i > mv:
+                    tot["e_new"] += 1
+                    p = E[i]
+                    examples.append(f"solo per ESPANSIONE (nuova): {exp['blueprints'][b]['name']} ({exp['name']}) "
+                                    f"{p['price']['cents'] / 100} € {(p.get('user') or {}).get('username')} "
+                                    f"{(p.get('user') or {}).get('country_code')}")
+                else:
+                    tot["e_old"] += 1
+            for i in set(V) - set(E):
+                if i > me:
+                    tot["v_new"] += 1
+                    p = V[i]
+                    examples.append(f"solo per VERSIONE (nuova): {exp['blueprints'][b]['name']} ({exp['name']}) "
+                                    f"{p['price']['cents'] / 100} € {(p.get('user') or {}).get('username')}")
+                else:
+                    tot["v_old"] += 1
+            for i in set(V) & set(E):
+                if V[i]["price"]["cents"] != E[i]["price"]["cents"]:
+                    tot["prezzo"] += 1
+            if set(V) == set(E):
+                tot["uguali"] += 1
+    print(f"Versioni confrontate: {tot['versioni']} (identiche: {tot['uguali']})")
+    print(f"Inserzioni nuove viste SOLO per espansione: {tot['e_new']} · SOLO per versione: {tot['v_new']}")
+    print(f"Inserzioni vecchie presenti solo per espansione: {tot['e_old']} · solo per versione: {tot['v_old']}")
+    print(f"Stessa inserzione con prezzo diverso: {tot['prezzo']}")
+    for x in examples[:40]:
+        print("  " + x)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--card", default="")
@@ -309,6 +372,9 @@ def main():
         return
     if card == "freschezza":
         fresh_test(index, os.environ["CARDTRADER_TOKEN"], n=100, every=120, rounds=16)
+        return
+    if card == "fonti":
+        sources_test(index, os.environ["CARDTRADER_TOKEN"])
         return
     if card == "aggira":
         import time
