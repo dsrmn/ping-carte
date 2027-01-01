@@ -979,10 +979,25 @@ import xml.etree.ElementTree as ET  # noqa: E402
 tree = ET.fromstring(f"<x>{table}</x>".replace(" bordered striped compact", ""))                          # HTML ben formato, nomi compresi
 rows_t = [["".join(c.itertext()).replace("\u00a0", " ").replace("\u2011", "-") for c in r] for r in tree.iter("tr")]
 assert rows_t[0] == ["Carta", "Versione", "Prezzo", "Valore", "Sconto"], rows_t
-assert rows_t[1] == ["Koa'ki & <Co>", "Set NM", "0,20 €", "0,50 €", "−60%"] and tkeys == ["6:1", "9:2", "9:4"], rows_t
-assert rows_t[2][1] == "LCYW-EN270 NM" and rows_t[3][1] == "Set NM", rows_t
+assert rows_t[1] == ["Koa'ki & <Co>", "Set NM 1ª ed.", "0,20 €", "0,50 €", "−60%"] and tkeys == ["6:1", "9:2", "9:4"], rows_t
+assert rows_t[2][1] == "LCYW-EN270 NM 1ª ed." and rows_t[3][1] == "Set NM 1ª ed.", rows_t
 table, tkeys = monitor.format_cheap_table({f"{i}:1": dl(f"{i}:1", 0.5, 1.0) | {"card": "N" * 60, "url": "u" * 60} for i in range(300)})
 assert len(table) <= 32768 and len(tkeys) <= 120 and f"altre {300 - len(tkeys)}" in table, (len(table), len(tkeys))
+# stessa versione e stato da due venditori: una riga sola con entrambi i prezzi e i link
+same = {"7:2": dl("7:2", 0.46, 0.6) | {"card": "Compulsory", "url": "https://x/b"},
+        "7:1": dl("7:1", 0.35, 0.6) | {"card": "Compulsory", "url": "https://x/a"}}
+table, tkeys = monitor.format_cheap_table(same)
+tree = ET.fromstring(f"<x>{table}</x>".replace(" bordered striped compact", ""))
+rows_t = [["".join(c.itertext()).replace("\u00a0", " ") for c in r] for r in tree.iter("tr")][1:]
+assert len(rows_t) == 1 and rows_t[0][0] == "Compulsory (2 copie)" and rows_t[0][2] == "0,35 € · 0,46 €", rows_t
+assert [a.get("href") for a in tree.iter("a")] == ["https://x/a", "https://x/b"] and tkeys == ["7:1", "7:2"] and "2 occasioni" in table
+# stesso numero ma rarità diverse: due righe, distinte dalla rarità
+table, _ = monitor.format_cheap_table({k: dl(k, 0.4, 0.6) | {"card": "Y", "rarity": r} for k, r in (("7:1", "Common"), ("8:1", "Rare"))})
+assert table.count("<tr>") == 3 and "1ª ed. Common<" in table and "1ª ed. Rare<" in table, table
+# versioni diverse della stessa carta vicine, anche con un'altra carta a sconto intermedio
+table, tkeys = monitor.format_cheap_table({"1:1": dl("1:1", 0.2, 1.0) | {"card": "A"}, "2:1": dl("2:1", 0.5, 1.0) | {"card": "B"},
+                                           "3:1": dl("3:1", 0.7, 1.0) | {"card": "A", "number": "012"}})
+assert tkeys == ["1:1", "3:1", "2:1"], tkeys
 for rich, fmt in ((True, "tabella"), (False, "testo")):
     pend_t, sa_t, tg_t = {"cheap": dict(eco), "held": {}}, {}, TgFinto(rich=rich)
     monitor.Notifier(tg_t, cfg_m | {"notifications": {"cheap_digest_every_min": 0}}, {"paused": False}, sa_t, pend_t, {}, True).digest()

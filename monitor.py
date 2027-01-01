@@ -29,6 +29,7 @@ import statistics
 import sys
 import threading
 import time
+from collections import Counter
 from datetime import datetime, timedelta
 
 from cardtrader_api import CardTraderClient
@@ -720,26 +721,40 @@ TABLE_MAX_CHARS = 30000
 
 
 def format_cheap_table(cheap):
-    """Le occasioni sulle carte economiche come tabella vera di Telegram, una
-    riga per inserzione, dagli sconti più alti. Poche colonne e strette, per
+    """Le occasioni sulle carte economiche come tabella vera di Telegram,
+    dagli sconti più alti. Le copie della stessa versione nello stesso stato
+    stanno in una riga sola, con tutti i prezzi. Poche colonne e strette, per
     leggerla anche dal telefono. Ritorna (html, chiavi entrate)."""
-    rows = sorted(cheap.items(), key=lambda kv: (-kv[1]["discount"], kv[1]["card"]))
-    title = f"🪙 Carte economiche · {len(rows)} occasion{'e' if len(rows) == 1 else 'i'}"
+    groups = {}
+    for key, x in sorted(cheap.items(), key=lambda kv: (kv[1]["price"], kv[0])):
+        label = " ".join(filter(None, [card_version(x), CONDITION_SHORT.get(x.get("condition"), "?"), edition_label(x)]))
+        groups.setdefault((x["card"], label, key.split(":")[0]), []).append((key, x))
+    looks = Counter((card, label) for card, label, _ in groups)
+    best = {}                                       # versioni diverse della stessa carta: righe vicine
+    for (card, _, _), copies in groups.items():
+        best[card] = max(best.get(card, 0), copies[0][1]["discount"])
+    rows = sorted(groups.items(), key=lambda kv: (-best[kv[0][0]], kv[0][0], -kv[1][0][1]["discount"], kv[0]))
+    title = f"🪙 Carte economiche · {len(cheap)} occasion{'e' if len(cheap) == 1 else 'i'}"
     head = ("<table bordered striped compact><tr><th align=\"left\">Carta</th><th align=\"left\">Versione</th>"
             "<th align=\"right\">Prezzo</th><th align=\"right\">Valore</th><th align=\"right\">Sconto</th></tr>")
     body, keys, size = [], [], len(head) + 200
-    for key, x in rows:
-        version = card_version(x)
-        row = (f"<tr><td align=\"left\"><a href=\"{html.escape(x['url'], quote=True)}\">{html.escape(x['card'])}</a></td>"
-               f"<td align=\"left\">{html.escape(version).replace("-", chr(0x2011))} {CONDITION_SHORT.get(x.get('condition'), '?')}</td>"
-               f"<td align=\"right\"><b>{eur(x['price'])}</b></td><td align=\"right\">{eur(x['ref'])}</td>"
+    for (card, label, _), copies in rows:
+        x = copies[0][1]                            # la più economica
+        if looks[card, label] > 1 and x.get("rarity"):  # stesso numero, rarità diverse
+            label += f" {x['rarity']}"
+        name = html.escape(card) + (f" ({len(copies)} copie)" if len(copies) > 1 else "")
+        prices = [f"<a href=\"{html.escape(c['url'], quote=True)}\">{eur(c['price'])}</a>" for _, c in copies[1:]]
+        prices = " · ".join([f"<b>{eur(x['price'])}</b>", *prices])
+        row = (f"<tr><td align=\"left\"><a href=\"{html.escape(x['url'], quote=True)}\">{name}</a></td>"
+               f"<td align=\"left\">{html.escape(label).replace("-", chr(0x2011))}</td>"
+               f"<td align=\"right\">{prices}</td><td align=\"right\">{eur(x['ref'])}</td>"
                f"<td align=\"right\">−{x['discount']}%</td></tr>")
-        if len(keys) >= TABLE_MAX_ROWS or size + len(row) > TABLE_MAX_CHARS:
+        if len(body) >= TABLE_MAX_ROWS or size + len(row) > TABLE_MAX_CHARS:
             break
         body.append(row)
-        keys.append(key)
+        keys.extend(k for k, _ in copies)
         size += len(row)
-    rest = f"<p>…e altre {len(rows) - len(keys)} nel prossimo messaggio</p>" if len(keys) < len(rows) else ""
+    rest = f"<p>…e altre {len(cheap) - len(keys)} nel prossimo messaggio</p>" if len(keys) < len(cheap) else ""
     return f"<p><b>{title}</b></p>{head}{''.join(body)}</table>{rest}".replace(" €", "\u00a0€"), keys
 
 
