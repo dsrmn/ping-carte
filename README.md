@@ -23,7 +23,12 @@ Gira su GitHub Actions, avviato da cron-job.org ogni 15 minuti.
    Cardtrader risponde "troppe richieste" (429) il ritmo si dimezza da solo
    per il resto del giro. Con `scan.seconds_per_run: "auto"` ogni giro dura
    fino a poco dopo il quarto d'ora, quando è già partito il giro dopo:
-   niente tempo morto. L'ordine parte dalle versioni controllate da più
+   niente tempo morto. Oltre alla risposta per singola versione il bot chiede una volta per
+   giro anche quella per espansione intera (`scan.expansion_snapshots`) e le
+   unisce: Cardtrader le tiene in cache separate, e a volte un'inserzione
+   appena caricata compare prima in una che nell'altra. Le inserzioni che
+   stanno solo nella risposta per espansione si usano se sono più recenti di
+   tutte quelle della risposta per versione. L'ordine parte dalle versioni controllate da più
    tempo, pesando lista desideri e carte più giocate (`scan.weights`). Poi
    calcola i prezzi di riferimento e manda prima i messaggi della lista
    desideri, poi un messaggio per carta, dagli sconti più alti (max

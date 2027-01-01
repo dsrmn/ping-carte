@@ -815,3 +815,38 @@ for w in (1, 4):
 ct_t = SlowCT()
 assert list(monitor.fetch_in_order(ct_t, qq, 4, lambda: True)) == [] and ct_t.calls == []
 print("VELOCITÀ: RITMO, DURATA E PARALLELO OK")
+
+# --- risposta per versione + risposta per espansione ---------------------------
+# Caso reale 01/01/2027: Brain Control TLM Super Rare, Oneuptcg (US) SP a 9,25 €,
+# id 484326994: c'era solo nella risposta per espansione; quella per versione
+# conosceva al massimo l'id 479721086.
+def L(i, cents): return {"id": i, "price": {"cents": cents, "currency": "EUR"}}
+V = [L(211599390, 903), L(479721086, 1114), L(475840188, 1123)]
+E = [L(211599390, 903), L(484326994, 925), L(479721086, 1078), L(471091594, 1411)]
+m = {p["id"]: p["price"]["cents"] for p in monitor.merge_listings(V, E)}
+assert 484326994 in m, m                          # nuova, solo per espansione: tenuta
+assert 471091594 not in m, m                      # vecchia, solo per espansione: probabilmente venduta
+assert 475840188 in m, m                          # solo per versione: sempre tenuta
+assert m[479721086] == 1114, m                    # prezzo diverso: resta quello della risposta per versione
+assert monitor.merge_listings(V, []) == V and monitor.merge_listings(V, None) == V
+m2 = {p["id"]: p["price"]["cents"] for p in monitor.merge_listings([L(10, 100), L(20, 200)], [L(10, 90)])}
+assert m2 == {10: 100, 20: 200}, m2
+class SnapCT:
+    def __init__(self): self.exp_calls = 0
+    def get_marketplace_products(self, bp, language="en"):
+        return [L(100 + bp, 500)]
+    def get_marketplace_products_by_expansion(self, exp_id, language="en"):
+        self.exp_calls += 1
+        return {bp: [L(100 + bp, 500), L(900 + bp, 300)] for bp in range(1, 6)}
+sct = SnapCT()
+snaps = monitor.ExpansionSnapshots(sct)
+qs = [("7", str(i)) for i in range(1, 6)]
+out = list(monitor.fetch_in_order(sct, qs, 1, lambda: False, snaps))
+assert sct.exp_calls == 1, sct.exp_calls          # una sola richiesta per espansione nel giro
+assert all(len(o[2]) == 2 for o in out) and snaps.extra == 5, (out, snaps.extra)
+class BrokenExp(SnapCT):
+    def get_marketplace_products_by_expansion(self, exp_id, language="en"):
+        raise RuntimeError("503")
+out = list(monitor.fetch_in_order(BrokenExp(), qs, 3, lambda: False, monitor.ExpansionSnapshots(BrokenExp())))
+assert all(o[3] is None and len(o[2]) == 1 for o in out), out   # espansione non disponibile: solo per versione
+print("RISPOSTE PER VERSIONE E PER ESPANSIONE UNITE OK")

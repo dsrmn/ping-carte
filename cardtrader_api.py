@@ -204,6 +204,10 @@ class CardTraderClient:
         richiesta. Ritorna dict {blueprint_id: [inserzioni]}.
         Molto più veloce che chiedere una blueprint alla volta."""
         params = {"expansion_id": expansion_id}
-        if language:
+        if language and not self.client_side_language:
             params["language"] = language
-        return self._flatten_products(self._get("/marketplace/products", params=params))
+        grouped = self._flatten_products(self._get("/marketplace/products", params=params))
+        if language and self.client_side_language:
+            grouped = {bp: [p for p in lst if product_language(p) == language.lower()]
+                       for bp, lst in grouped.items()}
+        return grouped

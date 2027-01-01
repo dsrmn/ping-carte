@@ -27,6 +27,7 @@ import os
 import signal
 import statistics
 import sys
+import threading
 import time
 from datetime import datetime, timedelta
 
@@ -765,19 +766,86 @@ def scan_budget(scan_cfg, start_ts):
     return float(min(max(next_boundary + after - start_ts, 240), every + after))
 
 
-def fetch_in_order(client, queue, workers, out_of_time):
+def merge_listings(per_version, per_expansion):
+    """Unisce le due risposte di Cardtrader per la stessa versione. Le due
+    hanno cache separate, aggiornate in momenti diversi: a volte una vede
+    un'inserzione appena caricata che l'altra non ha ancora (Brain Control TLM
+    di Oneuptcg, 01/01/2027: c'era solo nella risposta per espansione).
+    - inserzioni della risposta per versione: sempre tenute, con il loro
+      prezzo (i prezzi delle due risposte differiscono spesso, e non si sa
+      quale sia quello attuale: meglio non inventare occasioni);
+    - inserzioni solo nella risposta per espansione: tenute se più recenti
+      (numero più alto) di tutte quelle della risposta per versione, cioè
+      caricate dopo; quelle più vecchie sono di solito copie già vendute.
+    Misura del 01/01 su 1698 versioni: 16 inserzioni nuove viste solo per
+    espansione, 2 solo per versione."""
+    if not per_expansion:
+        return per_version
+    V = {p.get("id"): p for p in per_version}
+    E = {p.get("id"): p for p in per_expansion}
+    ids_v = [i for i in V if isinstance(i, int)]
+    mv = max(ids_v, default=0)
+    out = list(per_version)
+    for i, p in E.items():
+        if i not in V and isinstance(i, int) and i > mv:
+            out.append(p)
+    return out
+
+
+class ExpansionSnapshots:
+    """Risposta per espansione: chiesta una volta per giro per ogni espansione,
+    dalla prima versione che ne ha bisogno. Le altre versioni non la aspettano:
+    se non è ancora pronta usano solo la propria risposta."""
+
+    def __init__(self, client):
+        self.client = client
+        self.lock = threading.Lock()
+        self.data = {}          # exp_id -> {bp_id: [inserzioni inglesi]} oppure None
+        self.started = set()
+        self.requests = self.errors = self.extra = 0
+
+    def get(self, exp_id):
+        with self.lock:
+            if exp_id in self.data:
+                return self.data[exp_id]
+            if exp_id in self.started:
+                return None
+            self.started.add(exp_id)
+        try:
+            res = self.client.get_marketplace_products_by_expansion(int(exp_id), language="en")
+        except Exception as e:
+            print(f"  (risposta per espansione {exp_id} non disponibile: {e})")
+            res = None
+        with self.lock:
+            self.requests += 1
+            self.errors += res is None
+            self.data[exp_id] = res
+        return res
+
+
+def fetch_in_order(client, queue, workers, out_of_time, snapshots=None):
     """Scarica le inserzioni delle versioni in coda e le restituisce nello
     stesso ordine: (exp_id, bp_id, inserzioni, errore). Con workers > 1 più
     richieste sono in corso insieme (il ritmo lo tiene il client). Smette di
-    chiederne di nuove quando out_of_time() è vero."""
-    def fetch(bp_id):
-        return client.get_marketplace_products(int(bp_id), language="en")
+    chiederne di nuove quando out_of_time() è vero. Con snapshots unisce anche
+    la risposta per espansione (vedi merge_listings)."""
+    def fetch(exp_id, bp_id):
+        products = client.get_marketplace_products(int(bp_id), language="en")
+        if snapshots is not None:
+            snap = snapshots.get(exp_id)
+            if snap:
+                merged = merge_listings(products, snap.get(int(bp_id), []))
+                if len(merged) > len(products):
+                    with snapshots.lock:
+                        snapshots.extra += len(merged) - len(products)
+                products = merged
+        return products
     if workers <= 1:
         for exp_id, bp_id in queue:
             if out_of_time():
                 return
             try:
-                yield exp_id, bp_id, fetch(bp_id), None
+                yield exp_id, bp_id, fetch(exp_id, bp_id), None
             except Exception as e:
                 yield exp_id, bp_id, None, e
         return
@@ -792,7 +860,7 @@ def fetch_in_order(client, queue, workers, out_of_time):
                 nxt = next(it, None)
                 if nxt is None:
                     break
-                pending_f.append((nxt[0], nxt[1], pool.submit(fetch, nxt[1])))
+                pending_f.append((nxt[0], nxt[1], pool.submit(fetch, nxt[0], nxt[1])))
             if not pending_f:
                 return
             exp_id, bp_id, fut = pending_f.popleft()
@@ -1217,7 +1285,8 @@ def main():
                 stats["wishes"], stats["scarce"] = {}, {}
 
         pos = -1
-        stream = fetch_in_order(client, queue, workers, lambda: time.time() - start > budget)
+        snapshots = ExpansionSnapshots(client) if scan_cfg.get("expansion_snapshots", True) else None
+        stream = fetch_in_order(client, queue, workers, lambda: time.time() - start > budget, snapshots)
         for exp_id, bp_id, products, err in stream:
             pos += 1
             exp = expansions[exp_id]
@@ -1284,6 +1353,9 @@ def main():
                   f"({cs['requests'] / max(time.time() - start, 1):.2f}/s) · rifiutate per troppe richieste (429): "
                   f"{cs['rate_limited']} · errori del server: {cs['server_errors']} · "
                   f"risposta media {statistics.mean(lat):.2f} s, lenta (95%) {lat[int(len(lat) * 0.95)]:.2f} s")
+        if snapshots is not None and snapshots.requests:
+            print(f"Risposte per espansione: {snapshots.requests} (non disponibili: {snapshots.errors}) · "
+                  f"inserzioni in più trovate solo lì: {snapshots.extra}")
 
         clean_pending(pending, seen_ids, time.time(), notif.get("pending_max_hours", 24))
         print(f"Inserzioni idonee: {stats['listings']}, di cui CT Zero: {stats['ct_zero']}")
