@@ -355,6 +355,7 @@ def listing_info(p, price, bp_id, bp, exp):
     return {
         "price": price,
         "expansion": exp["name"],
+        "set_code": exp.get("code"),
         "number": bp.get("number"),
         "rarity": str(rarity) if rarity else None,
         "condition": (p.get("properties_hash") or {}).get("condition"),
@@ -615,6 +616,105 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
     return plan
 
 
+def card_version(x):
+    """Versione in breve per le tabelle: sigla del set e numero (es. TLM-038).
+    Se il numero ha già la sigla resta com'è; senza sigla, il nome del set."""
+    number, code = str(x.get("number") or ""), str(x.get("set_code") or "").upper()
+    if "-" in number:
+        return number
+    return f"{code}-{number}" if code and number else code or x["expansion"]
+
+
+def edition_label(x):
+    return {"1st": "1ª ed.", "unl": "Unl."}.get(
+        edition_key({"properties_hash": {"first_edition": x.get("first_edition")}}), "")
+
+
+def reference_note(d):
+    rc = d.get("ref_condition") or ""
+    if rc.startswith("stimata"):
+        return f"poche copie simili, valore {rc}"
+    cond = f" {rc}" if rc else ""
+    return (f"media{cond} delle ultime settimane" if d["ref_is_history"]
+            else f"mediana{cond} su {d['n_listings']} inserzioni")
+
+
+def deal_marks(d, big_saving=0):
+    """[(simbolo, spiegazione)] delle particolarità di un'occasione."""
+    marks = []
+    if is_big(d, big_saving):
+        marks.append(("🔥", f"Risparmi almeno {big_saving:g} €"))
+    if d.get("new"):
+        marks.append(("🆕", "Appena messa in vendita"))
+    if d.get("usual_ref"):
+        marks.append(("📈", "Prezzo salito di recente"))
+    if d.get("cheaper_than"):
+        marks.append(("⬇️", "Ribassata"))
+    if d["discount"] >= SUSPICIOUS_DISCOUNT:
+        marks.append(("⚠️", "Sconto sospetto, controlla"))
+    return marks
+
+
+def format_deals_rich(card_name, deals, popularity, big_saving=0):
+    """Avviso strutturato: una scheda se l'occasione è una sola, una tabella se
+    sono di più. L'immagine della carta sta in una parte da aprire."""
+    esc = lambda v: html.escape(str(v))
+    deals = sorted(deals, key=lambda d: (d["discount"] >= SUSPICIOUS_DISCOUNT, -d["discount"]))
+    icon = "🔥" if any(is_big(d, big_saving) for d in deals) else "🃏"
+    parts = [f"<h3>{icon} {esc(card_name)}</h3>"]
+    rank = "⭐ " + " · ".join(f"n° {r} in {fmt}" for fmt, r in popularity) if popularity else ""
+    # "1-Day Ready" è un'etichetta di Cardtrader in coda al nome: qui occupa solo spazio
+    seller = lambda d: f"{flag(d.get('country') or '')}\u00a0{esc(str(d['seller']).removesuffix(' 1-Day Ready'))}".strip()
+    if len(deals) == 1:
+        d = deals[0]
+        if rank:
+            parts.append(f"<p>{rank}</p>")
+        rows = [("Prezzo", f"<b>{eur(d['price'])}</b> (−{d['discount']}%)"), ("Valore", eur(d["ref"])),
+                ("Risparmi", eur(d["ref"] - d["price"]))]
+        if d.get("usual_ref"):
+            rows.append(("Prima valeva", f"circa {eur(d['usual_ref'])} 📈"))
+        if d.get("cheaper_than"):
+            rows.append(("Prima costava", f"{eur(d['cheaper_than'])} ⬇️"))
+        rows += [("Set", esc(d["expansion"])),
+                 ("Versione", " · ".join(esc(v) for v in (d.get("number"), d.get("rarity")) if v)),
+                 ("Stato", " · ".join(v for v in (esc(d.get("condition") or "?"), edition_label(d)) if v)),
+                 ("Venditore", seller(d))]
+        parts.append("<table bordered striped>" + "".join(
+            f"<tr><td align=\"left\">{name}</td><td align=\"left\">{value}</td></tr>"
+            for name, value in rows if value) + "</table>")
+        notes = [f"{s} {t}" for s, t in deal_marks(d) if s in "🆕⚠️"]
+        if notes:
+            parts.append(f"<p>{' · '.join(notes)}</p>")
+        parts.append(f"<p><a href=\"{html.escape(d['url'], quote=True)}\">Apri su Cardtrader</a></p>")
+        foot = f"Confronto: {esc(reference_note(d))}"
+    else:
+        parts.append(f"<p>{len(deals)} occasioni, la migliore a <b>{eur(deals[0]['price'])}</b> "
+                     f"(−{deals[0]['discount']}%)</p>")
+        if rank:
+            parts.append(f"<p>{rank}</p>")
+        body, legend = [], {}
+        for d in deals:
+            marks = deal_marks(d, big_saving)
+            legend.update(marks)
+            state = "\u00a0".join(v for v in (CONDITION_SHORT.get(d.get("condition"), "?"), edition_label(d)) if v)
+            body.append(
+                f"<tr><td align=\"left\"><a href=\"{html.escape(d['url'], quote=True)}\">{esc(card_version(d)).replace('-', chr(0x2011))}</a> "
+                f"{state}{' ' + ''.join(s for s, _ in marks) if marks else ''}</td>"
+                f"<td align=\"right\"><b>{eur(d['price'])}</b> −{d['discount']}%</td>"
+                f"<td align=\"right\">{eur(d['ref'])}</td><td align=\"left\">{seller(d)}</td></tr>")
+        parts.append("<table bordered striped compact><tr>" + "".join(
+            f"<th align=\"{a}\">{t}</th>" for t, a in (("Versione", "left"), ("Prezzo", "right"),
+                                                     ("Valore", "right"), ("Venditore", "left")))
+                     + "</tr>" + "".join(body) + "</table>")
+        foot = " · ".join(f"{s} {t}" for s, t in legend.items())
+    if deals[0].get("image"):
+        parts.append(f"<details><summary>Mostra la carta</summary>"
+                     f"<img src=\"{html.escape(deals[0]['image'], quote=True)}\"/></details>")
+    if foot:
+        parts.append(f"<footer>{foot}</footer>")
+    return "".join(parts).replace(" €", "\u00a0€")
+
+
 TABLE_MAX_ROWS = 120      # limiti di Telegram: 500 blocchi (righe comprese) e 32768 caratteri
 TABLE_MAX_CHARS = 30000
 
@@ -626,14 +726,12 @@ def format_cheap_table(cheap):
     rows = sorted(cheap.items(), key=lambda kv: (-kv[1]["discount"], kv[1]["card"]))
     title = f"🪙 Carte economiche · {len(rows)} occasion{'e' if len(rows) == 1 else 'i'}"
     head = ("<table bordered striped compact><tr><th align=\"left\">Carta</th><th align=\"left\">Versione</th>"
-            "<th align=\"right\">Prezzo</th><th align=\"right\">Invece di</th><th align=\"right\">Sconto</th></tr>")
+            "<th align=\"right\">Prezzo</th><th align=\"right\">Valore</th><th align=\"right\">Sconto</th></tr>")
     body, keys, size = [], [], len(head) + 200
     for key, x in rows:
-        number = str(x.get("number") or "")
-        # codice della carta (es. LCYW-EN270); se è solo un numero, il nome del set
-        version = number if any(c.isalpha() for c in number) else x["expansion"]
+        version = card_version(x)
         row = (f"<tr><td align=\"left\"><a href=\"{html.escape(x['url'], quote=True)}\">{html.escape(x['card'])}</a></td>"
-               f"<td align=\"left\">{html.escape(version)} · {CONDITION_SHORT.get(x.get('condition'), '?')}</td>"
+               f"<td align=\"left\">{html.escape(version).replace("-", chr(0x2011))} {CONDITION_SHORT.get(x.get('condition'), '?')}</td>"
                f"<td align=\"right\"><b>{eur(x['price'])}</b></td><td align=\"right\">{eur(x['ref'])}</td>"
                f"<td align=\"right\">−{x['discount']}%</td></tr>")
         if len(keys) >= TABLE_MAX_ROWS or size + len(row) > TABLE_MAX_CHARS:
@@ -642,7 +740,7 @@ def format_cheap_table(cheap):
         keys.append(key)
         size += len(row)
     rest = f"<p>…e altre {len(rows) - len(keys)} nel prossimo messaggio</p>" if len(keys) < len(rows) else ""
-    return f"<p><b>{title}</b></p>{head}{''.join(body)}</table>{rest}", keys
+    return f"<p><b>{title}</b></p>{head}{''.join(body)}</table>{rest}".replace(" €", "\u00a0€"), keys
 
 
 def format_cheap_digest(cheap):
@@ -1090,8 +1188,14 @@ class Notifier:
             self.limit_said = True
         return False
 
-    def _send(self, text, image_url=None, buttons=None):
-        ok = self.tg.send(text, image_url=image_url, buttons=buttons)
+    def _send(self, text, image_url=None, buttons=None, rich=None):
+        # prima il formato strutturato; se Telegram lo rifiuta, lo stesso avviso come testo
+        ok = bool(rich) and self.tg.send_rich(rich, buttons)
+        if rich:
+            kind = "strutturati" if ok else "testo"
+            formats = self.pending.setdefault("last_formats", {})
+            formats[kind] = int(time.time())
+        ok = ok or self.tg.send(text, image_url=image_url, buttons=buttons)
         self.fails = 0 if ok else self.fails + 1
         if ok:
             self.msgs += 1
@@ -1159,7 +1263,8 @@ class Notifier:
                 shown = ordered[:MAX_LISTINGS_PER_MESSAGE]
                 if not self._can_send() or not self._send(
                         format_message(card, shown, popularity.get(card), big_saving),
-                        shown[0].get("image"), deal_buttons(shown[0])):
+                        shown[0].get("image"), deal_buttons(shown[0]),
+                        rich=format_deals_rich(card, shown, popularity.get(card), big_saving)):
                     print("  Messaggio non partito: verrà ritentato più avanti.")
                     self._keep("held", card, ordered)
                     break
