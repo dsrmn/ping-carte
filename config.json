@@ -779,5 +779,8 @@
   "new_uploads": {
     "few_listings": true,
     "min_price_eur": 0
+  },
+  "rising_prices": {
+    "enabled": true
   }
 }

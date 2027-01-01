@@ -172,7 +172,7 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
             series[d] = int(round(current * 100))
         hist_ref = history_reference(series, settings["min_history_days"])
         ref = min(current, hist_ref) if hist_ref else current
-        return ref, bool(hist_ref) and hist_ref < current, hist_ref
+        return ref, bool(hist_ref) and hist_ref < current, hist_ref, current
 
     # Per confrontare un'inserzione con le ALTRE (senza il suo prezzo, che con
     # poche copie abbassa la mediana proprio quando è conveniente):
@@ -184,9 +184,11 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
         cls = CONDITION_CLASS.get((item[1].get("properties_hash") or {}).get("condition"), "?")
         by_class.setdefault(cls, []).append(item)
     refs = {}
+    todays = {}  # classe -> riferimento dalle sole inserzioni di oggi, quando lo storico lo abbassa
     for cls, items in by_class.items():
         if len(items) >= settings["min_listings"]:
-            ref, from_hist, hist_ref = reference(items, f"{base}:{cls}")
+            ref, from_hist, hist_ref, current = reference(items, f"{base}:{cls}")
+            todays[cls] = current
             refs[cls] = (ref, from_hist, len(items), cls)
             pools[cls] = ([x for x, _, _ in items], 1.0, hist_ref)
     # NM con troppe poche copie: NON la mediana grezza di tutte le condizioni
@@ -201,6 +203,7 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
         for cls, factor in factors.items():
             if cls in by_class and cls not in refs:
                 refs[cls] = (nm_ref * factor, nm_hist, nm_n, f"stimata da NM −{round((1 - factor) * 100)}%")
+                todays[cls] = todays["NM"] * factor
     # Ultima possibilità: poche copie per ogni condizione e nessuna base NM.
     # Si usano TUTTE le copie dell'edizione, riportate a "equivalente NM"
     # (prezzo / fattore della loro condizione), e si torna alla condizione
@@ -236,6 +239,7 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
         # ultima risorsa (es. condizioni non riconosciute): la mediana grezza
         refs["NM"] = (overall[0], overall[1], len(eligible), None)
         pools["NM"] = ([x for x, _, _ in eligible], 1.0, overall[2])
+        todays["NM"] = overall[3]
 
     for price, p, hub in eligible:
         cls = CONDITION_CLASS.get((p.get("properties_hash") or {}).get("condition"), "?")
@@ -249,6 +253,7 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                     scarce.append(item)
             continue
         ref, from_hist, n_ref, ref_cls = refs[cls]
+        ref_today = todays.get(cls, ref)
         if cls in pools:
             vals, f, hist_ref = pools[cls]
             rest = list(vals)
@@ -259,10 +264,19 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                     current = trimmed_median(rest, settings["trim_pct"]) * f
                     ref = min(current, hist_ref) if hist_ref else current
                     from_hist = bool(hist_ref) and hist_ref < current
+                    ref_today = current
         if settings["ct_zero_only"] and not hub:
             continue
         if settings["deal_countries"] and (p.get("user") or {}).get("country_code") not in settings["deal_countries"]:
             continue
+        # Prezzo salito di recente: rispetto alle ultime settimane non è
+        # un'occasione, ma rispetto alle inserzioni di oggi sì. Si segnala con
+        # una nota (config: rising_prices), tranne le carte economiche.
+        usual_ref = None
+        if (settings.get("rising_enabled") and from_hist and price >= settings.get("cheap_below", 0)
+                and round((1 - price / ref) * 100) < settings["discount"]
+                and round((1 - price / ref_today) * 100) >= settings["discount"]):
+            usual_ref, ref, from_hist = ref, ref_today, False
         if ref - price < settings["min_saving"]:
             continue
         discount = round((1 - price / ref) * 100)
@@ -296,6 +310,7 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
         found.append(listing_info(p, price, bp_id, bp, exp) | {
             "ref": round(ref, 2),
             "ref_is_history": from_hist,
+            "usual_ref": round(usual_ref, 2) if usual_ref else None,
             "ref_condition": ref_cls,
             "discount": discount,
             "n_listings": n_ref,
@@ -504,6 +519,8 @@ def format_message(card_name, deals, popularity, big_saving=0):
         lines += ["", f"💰 <b>{eur(d['price'])}</b> invece di {eur(d['ref'])} (−{d['discount']}%) · {ref_note}"]
         if is_big(d, big_saving):
             lines.append(f"🔥 Risparmi {eur(d['ref'] - d['price'])}")
+        if d.get("usual_ref"):
+            lines.append(f"📈 Prezzo salito di recente: nelle ultime settimane valeva circa {eur(d['usual_ref'])}")
         if d.get("new"):
             lines.append("🆕 Appena messa in vendita")
         if d["discount"] >= SUSPICIOUS_DISCOUNT:
@@ -1217,6 +1234,7 @@ def main():
         "min_condition_rank": condition_rank(config.get("min_condition", "Moderately Played")),
         "min_history_days": ph.get("min_days_for_reference", 7),
         "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
+        "rising_enabled": config.get("rising_prices", {}).get("enabled", True),
         "cheap_below": notif.get("cheap_below_eur", 1.5),
         "scarce_enabled": config.get("new_uploads", {}).get("few_listings", True),
         "scarce_min_price": config.get("new_uploads", {}).get("min_price_eur", 0),

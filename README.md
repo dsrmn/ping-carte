@@ -63,6 +63,11 @@ segnati come sospetti. Le occasioni che fanno risparmiare almeno
 `deal_criteria.big_saving_eur` (10 €) sono segnate con 🔥 e arrivano per prime. Un'inserzione già segnalata torna solo se cala di
 almeno `notifications.renotify_if_cheaper_pct`%.
 
+**Prezzo salito di recente** (`rising_prices.enabled`): se un'inserzione non è
+un'occasione rispetto alle ultime settimane ma lo è rispetto alla mediana di
+oggi, viene segnalata con la nota 📈 e il valore delle ultime settimane. Solo
+da `notifications.cheap_below_eur` in su.
+
 ## Come arrivano i messaggi
 
 - Ogni occasione parte **appena trovata**, durante il giro, senza aspettare
