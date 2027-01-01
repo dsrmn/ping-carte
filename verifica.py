@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 
 from cardtrader_api import CardTraderClient
-from monitor import (SUSPICIOUS_DISCOUNT, build_settings, check_expansion, find_prop, is_ct_zero,
+from monitor import (SUSPICIOUS_DISCOUNT, build_settings, check_expansion, find_prop, is_ct_zero, repeat_reason,
                      merge_listings)
 from state import TZ, load_json, now, silenced_cards
 
@@ -53,7 +53,7 @@ def load_states(folder):
     bot = get("bot_state.json")
     bot.setdefault("overrides", {})
     notif = load_json("config.json", {}).get("notifications", {})
-    return {"cheap_below": notif.get("cheap_below_eur", 1.5), "cooldown": notif.get("card_cooldown_min", 180) * 60, "sent": get("sent_alerts.json"), "history": get("price_history.json"), "bot": bot,
+    return {"renotify_pct": notif.get("renotify_if_cheaper_pct", 10), "cheap_below": notif.get("cheap_below_eur", 1.5), "cooldown": notif.get("card_cooldown_min", 180) * 60, "sent": get("sent_alerts.json"), "history": get("price_history.json"), "bot": bot,
             "pending": get("pending.json"), "scan": get("scan_state.json")}
 
 
@@ -81,14 +81,14 @@ def status(x, st):
     sent = st["sent"].get(key) or st["sent"].get(f"n:{key}")
     if sent and not sent.get("p") and x["price"] < st["cheap_below"]:
         return "segnalata"   # economica della prima versione: il bot ne registra solo il prezzo
+    pend = st["pending"]
+    waiting = set(pend.get("cheap", {})) | set(pend.get("repeat", {})) | {
+        k for kind in ("held", "wishes", "scarce") for group in pend.get(kind, {}).values() for k in group}
     if sent and sent.get("p"):
-        drop = 1 - x["price"] * 100 / sent["p"]
-        return "ribasso non segnalato" if drop >= 0.1 else "segnalata"
+        dropped = key not in waiting and repeat_reason(sent, x["price"], st) == "ribasso"
+        return "ribasso non segnalato" if dropped else "segnalata"
     if x["card"].lower() in silenced_cards(st["bot"]):
         return "silenziata"
-    pend = st["pending"]
-    waiting = set(pend.get("cheap", {})) | {k for kind in ("held", "wishes", "scarce")
-                                           for group in pend.get(kind, {}).values() for k in group}
     if key in waiting:
         return "in attesa"
     # avviso recente sulla stessa carta: il bot manda questa a fine attesa

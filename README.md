@@ -61,7 +61,10 @@ basso tra la mediana di oggi e quella delle ultime settimane.
 almeno `min_saving_eur` in meno del riferimento. Sconti oltre l'80% sono
 segnati come sospetti. Le occasioni che fanno risparmiare almeno
 `deal_criteria.big_saving_eur` (10 €) sono segnate con 🔥 e arrivano per prime. Un'inserzione già segnalata torna solo se cala di
-almeno `notifications.renotify_if_cheaper_pct`%.
+almeno `notifications.renotify_if_cheaper_pct`% (3) o se dopo
+`repeat_after_days` giorni (7) è ancora in vendita: in quel caso finisce in
+una tabella "🔁 Ancora in vendita", una volta al giorno dalle `repeat_hour`
+(9). Quelle sotto `cheap_below_eur` si ripropongono solo con `repeat_cheap: true`.
 
 **Prezzo salito di recente** (`rising_prices.enabled`): se un'inserzione non è
 un'occasione rispetto alle ultime settimane ma lo è rispetto alla mediana di
