@@ -793,6 +793,16 @@ def scan_budget(scan_cfg, start_ts):
     return float(min(max(next_boundary + after - start_ts, 240), every + after))
 
 
+WRONG_PRICE_RATIO = 20
+
+
+def wrong_price(in_version, in_expansion):
+    """La stessa inserzione costa molto di più nella risposta per versione."""
+    a, b = (((p or {}).get("price") or {}).get("cents") for p in (in_version, in_expansion))
+    return (isinstance(a, (int, float)) and isinstance(b, (int, float))
+            and b > 0 and a >= b * WRONG_PRICE_RATIO)
+
+
 def merge_listings(per_version, per_expansion):
     """Unisce le due risposte di Cardtrader per la stessa versione. Le due
     hanno cache separate, aggiornate in momenti diversi: a volte una vede
@@ -804,6 +814,10 @@ def merge_listings(per_version, per_expansion):
     - inserzioni solo nella risposta per espansione: tenute se più recenti
       (numero più alto) di tutte quelle della risposta per versione, cioè
       caricate dopo; quelle più vecchie sono di solito copie già vendute.
+    - inserzioni che nella risposta per versione costano almeno WRONG_PRICE_RATIO
+      volte quella per espansione: scartate. Dal 30/12/2026 succede con tutte
+      le copie di un venditore (LITTLESPECTACLES, circa 100 volte): falsavano
+      mediane e storico (Enemy Controller DR2 da 23 € a 1.971 €).
     Misura del 01/01 su 1698 versioni: 16 inserzioni nuove viste solo per
     espansione, 2 solo per versione."""
     if not per_expansion:
@@ -812,7 +826,7 @@ def merge_listings(per_version, per_expansion):
     E = {p.get("id"): p for p in per_expansion}
     ids_v = [i for i in V if isinstance(i, int)]
     mv = max(ids_v, default=0)
-    out = list(per_version)
+    out = [p for p in per_version if not wrong_price(p, E.get(p.get("id")))]
     for i, p in E.items():
         if i not in V and isinstance(i, int) and i > mv:
             out.append(p)
