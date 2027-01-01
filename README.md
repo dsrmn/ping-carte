@@ -76,10 +76,9 @@ da `notifications.cheap_below_eur` in su.
 - **Carte economiche** (prezzo sotto `notifications.cheap_below_eur`, 1,50 €):
   niente messaggio singolo, finiscono in un riepilogo "🪙 Carte economiche"
   al massimo ogni `cheap_digest_every_min` minuti (120).
-- **Una carta, un messaggio ogni tanto**: dopo un avviso su una carta, le
-  nuove occasioni della stessa carta aspettano `card_cooldown_min` minuti
-  (180) e poi arrivano tutte insieme. Le occasioni 🔥 e i ribassi di
-  un'inserzione già segnalata partono comunque subito.
+- **Attesa per carta** (`card_cooldown_min`): spenta (0), ogni occasione parte
+  subito. Con un valore in minuti, dopo un avviso su una carta le nuove
+  occasioni della stessa carta aspettano e arrivano insieme (tranne 🔥 e ribassi).
 - Le occasioni in attesa vendute nel frattempo, o più vecchie di
   `pending_max_hours` ore, vengono scartate.
 - **Carte con poche o nessun'altra inserzione** (meno di
