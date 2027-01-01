@@ -1,12 +1,13 @@
 """
 Fotografia del mercato per la verifica delle occasioni perse: scarica le
-inserzioni in inglese di tutte le versioni monitorate (risposta per versione e
-per espansione) in un file compatto. Non manda messaggi e non salva stati.
+inserzioni in inglese di tutte le versioni monitorate (una richiesta per
+espansione) e, per confronto, 250 versioni a campione chieste una per una. Non manda messaggi e non salva stati.
 Si ferma al primo 429 per non disturbare il monitor.
 """
 import gzip
 import json
 import os
+import random
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +16,7 @@ from cardtrader_api import CardTraderClient
 from monitor import find_prop, is_ct_zero
 from state import load_json
 
-RATE, MAX_SECONDS = 2.0, 40 * 60
+RATE, MAX_SECONDS, SAMPLE = 2.5, 8 * 60, 250  # il monitor usa già 6 delle 10 richieste/s
 
 
 def row(p):
@@ -29,7 +30,7 @@ def row(p):
 def main():
     index = load_json("cards_index.json", {})
     scan = load_json(os.path.join(os.environ.get("STATE_DIR", "."), "scan_state.json"), {})
-    client = CardTraderClient(os.environ["CARDTRADER_TOKEN"], request_delay=1 / RATE, parallel=2)
+    client = CardTraderClient(os.environ["CARDTRADER_TOKEN"], request_delay=1 / RATE, parallel=4)
     start = time.time()
     out = {"start": start, "version": {}, "expansion": {}}
     wanted = {b for e in index["expansions"].values() for b in e["blueprints"]}
@@ -50,14 +51,11 @@ def main():
                 out["version"][i] = [time.time(), [row(p) for p in client.get_marketplace_products(int(i), language="en")]]
         except Exception as e:
             print(f"! {kind} {i}: {str(e)[:80]}")
-    val, count = scan.get("val", {}), scan.get("count", {})
-    exps = sorted(index["expansions"].items(), key=lambda kv: -max([val.get(b, 0) for b in kv[1]["blueprints"]] or [0]))
-    # per ogni espansione: prima la risposta per espansione, poi le sue versioni
-    jobs = []
-    for eid, e in exps:
-        jobs.append(("e", eid))
-        jobs += [("v", b) for b in e["blueprints"] if count.get(b, 1)]
-    with ThreadPoolExecutor(2) as ex:
+    count = scan.get("count", {})
+    live = sorted(b for b in wanted if count.get(b, 1))
+    sample = random.Random(1).sample(live, min(SAMPLE, len(live)))
+    jobs = [("e", e) for e in index["expansions"]] + [("v", b) for b in sample]
+    with ThreadPoolExecutor(4) as ex:
         list(ex.map(one, jobs))
     with gzip.open("audit.json.gz", "wt", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"), ensure_ascii=False)
