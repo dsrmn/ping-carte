@@ -850,3 +850,22 @@ class BrokenExp(SnapCT):
 out = list(monitor.fetch_in_order(BrokenExp(), qs, 3, lambda: False, monitor.ExpansionSnapshots(BrokenExp())))
 assert all(o[3] is None and len(o[2]) == 1 for o in out), out   # espansione non disponibile: solo per versione
 print("RISPOSTE PER VERSIONE E PER ESPANSIONE UNITE OK")
+
+# --- Avvisi della prima versione del bot, salvati senza prezzo: non più muti ---
+mute_cfg = {"discount": 20, "min_saving": 0.1, "ct_zero_only": True, "min_listings": 3, "countries": set(),
+            "deal_countries": {"US"}, "old_expansion_codes": {"ptdn"}, "allowed_rarities": set(), "trim_pct": 0.1,
+            "min_condition_rank": 3, "min_history_days": 7, "renotify_pct": 10, "near_min": 15, "cheap_below": 1.5}
+mute_exp = {"name": "Phantom Darkness", "code": "ptdn", "blueprints": {"1": {"name": "Dark Armed Dragon"}}}
+def mute_run(sent, *prices):
+    prods = {1: [prod(i, 1, x) for i, x in enumerate(prices, 1)]}
+    got = monitor.check_expansion(mute_exp, prods, mute_cfg, sent, {}, {"listings": 0, "ct_zero": 0})
+    return [x["alert_key"] for x in got.get("Dark Armed Dragon", [])]
+sent = {"1:1": {"p": None, "d": "2026-11-20"}}
+assert mute_run(sent, 12, 20, 21, 19) == ["1:1"]                 # da 1,50 € in su: torna a essere segnalata
+sent["1:1"] = {"p": 1200, "d": "2027-01-01", "n": "Dark Armed Dragon", "s": 40}
+assert mute_run(sent, 12, 20, 21, 19) == []                      # una volta sola
+sent = {"1:1": {"p": None, "d": "2026-11-20"}}
+assert mute_run(sent, 1.0, 2.0, 2.1, 1.9) == [] and sent["1:1"]["p"] == 100   # economica: si registra il prezzo
+assert mute_run(sent, 0.95, 2.0, 2.1, 1.9) == []                 # ribasso piccolo: niente
+assert mute_run(sent, 0.8, 2.0, 2.1, 1.9) == ["1:1"]             # ribasso vero: avviso
+print("AVVISI VECCHI SENZA PREZZO OK")
