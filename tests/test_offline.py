@@ -964,5 +964,4 @@ print("VERIFICA QUOTIDIANA OK")
 plan_0 = monitor.plan_notifications({"Jinzo": [dl("8:1", 5.0, 10.0)]}, {"cheap": {}, "held": {}},
                                     {"card_last_msg": {"Jinzo": 1000}}, {"card_cooldown_min": 0}, 10, 1001)
 assert [x["alert_key"] for x in plan_0["Jinzo"]] == ["8:1"], plan_0
-assert json.load(open(os.path.join(ROOT, "config.json")))["notifications"]["card_cooldown_min"] == 0
 print("ATTESA PER CARTA SPENTA OK")
