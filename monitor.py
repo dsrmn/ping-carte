@@ -277,6 +277,16 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
         # già avvisata come copia nuova di una carta con poche inserzioni: si
         # riavvisa solo se il prezzo scende, come per le occasioni
         previous = sent_alerts.get(alert_key) or sent_alerts.get(f"n:{alert_key}")
+        if previous is not None and not previous.get("p"):
+            # Avviso della prima versione del bot (fino al 20/11/2026), salvato
+            # senza prezzo: senza un prezzo da confrontare l'inserzione restava
+            # muta anche dopo un ribasso. Ora torna a valere come nuova. Quelle
+            # economiche sono centinaia: si registra solo il prezzo di oggi, e
+            # si riavvisa se scende.
+            if price < settings.get("cheap_below", 0):
+                previous["p"] = int(round(price * 100))
+                continue
+            previous = None
         cheaper_than = None
         if previous is not None:
             prev_cents = previous.get("p")
@@ -1207,6 +1217,7 @@ def main():
         "min_condition_rank": condition_rank(config.get("min_condition", "Moderately Played")),
         "min_history_days": ph.get("min_days_for_reference", 7),
         "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
+        "cheap_below": notif.get("cheap_below_eur", 1.5),
         "scarce_enabled": config.get("new_uploads", {}).get("few_listings", True),
         "scarce_min_price": config.get("new_uploads", {}).get("min_price_eur", 0),
         "near_min": config.get("daily_summary", {}).get("near_deal_min_pct", 20),
