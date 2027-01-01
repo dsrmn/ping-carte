@@ -730,7 +730,10 @@ def format_cheap_table(cheap):
         label = " ".join(filter(None, [card_version(x), CONDITION_SHORT.get(x.get("condition"), "?"), edition_label(x)]))
         groups.setdefault((x["card"], label, key.split(":")[0]), []).append((key, x))
     looks = Counter((card, label) for card, label, _ in groups)
-    rows = sorted(groups.items(), key=lambda kv: (-kv[1][0][1]["discount"], kv[0]))
+    best = {}                                       # versioni diverse della stessa carta: righe vicine
+    for (card, _, _), copies in groups.items():
+        best[card] = max(best.get(card, 0), copies[0][1]["discount"])
+    rows = sorted(groups.items(), key=lambda kv: (-best[kv[0][0]], kv[0][0], -kv[1][0][1]["discount"], kv[0]))
     title = f"🪙 Carte economiche · {len(cheap)} occasion{'e' if len(cheap) == 1 else 'i'}"
     head = ("<table bordered striped compact><tr><th align=\"left\">Carta</th><th align=\"left\">Versione</th>"
             "<th align=\"right\">Prezzo</th><th align=\"right\">Valore</th><th align=\"right\">Sconto</th></tr>")

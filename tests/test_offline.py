@@ -994,6 +994,10 @@ assert [a.get("href") for a in tree.iter("a")] == ["https://x/a", "https://x/b"]
 # stesso numero ma rarità diverse: due righe, distinte dalla rarità
 table, _ = monitor.format_cheap_table({k: dl(k, 0.4, 0.6) | {"card": "Y", "rarity": r} for k, r in (("7:1", "Common"), ("8:1", "Rare"))})
 assert table.count("<tr>") == 3 and "1ª ed. Common<" in table and "1ª ed. Rare<" in table, table
+# versioni diverse della stessa carta vicine, anche con un'altra carta a sconto intermedio
+table, tkeys = monitor.format_cheap_table({"1:1": dl("1:1", 0.2, 1.0) | {"card": "A"}, "2:1": dl("2:1", 0.5, 1.0) | {"card": "B"},
+                                           "3:1": dl("3:1", 0.7, 1.0) | {"card": "A", "number": "012"}})
+assert tkeys == ["1:1", "3:1", "2:1"], tkeys
 for rich, fmt in ((True, "tabella"), (False, "testo")):
     pend_t, sa_t, tg_t = {"cheap": dict(eco), "held": {}}, {}, TgFinto(rich=rich)
     monitor.Notifier(tg_t, cfg_m | {"notifications": {"cheap_digest_every_min": 0}}, {"paused": False}, sa_t, pend_t, {}, True).digest()
