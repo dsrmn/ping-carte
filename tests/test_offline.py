@@ -869,3 +869,21 @@ assert mute_run(sent, 1.0, 2.0, 2.1, 1.9) == [] and sent["1:1"]["p"] == 100   # 
 assert mute_run(sent, 0.95, 2.0, 2.1, 1.9) == []                 # ribasso piccolo: niente
 assert mute_run(sent, 0.8, 2.0, 2.1, 1.9) == ["1:1"]             # ribasso vero: avviso
 print("AVVISI VECCHI SENZA PREZZO OK")
+
+# --- Prezzo salito di recente: occasione solo rispetto a oggi, con nota ------
+rise_hist = {"1:1st:NM": {(state.now() - timedelta(days=i)).date().isoformat(): 1300 for i in range(1, 12)}}
+def rise_run(enabled, *prices, hist=rise_hist):
+    cfg_r = dict(mute_cfg, rising_enabled=enabled)
+    got = monitor.check_expansion(mute_exp, {1: [prod(i, 1, x) for i, x in enumerate(prices, 1)]}, cfg_r, {},
+                                  json.loads(json.dumps(hist)), {"listings": 0, "ct_zero": 0})
+    return got.get("Dark Armed Dragon", [])
+assert rise_run(False, 12, 20, 21, 19) == []                     # spento: come prima
+up = rise_run(True, 12, 20, 21, 19)                              # 12 € contro 20 € oggi, ma 13 € nelle settimane scorse
+assert [x["alert_key"] for x in up] == ["1:1"] and up[0]["ref"] == 20 and up[0]["usual_ref"] == 13, up
+msg = monitor.format_message("Dark Armed Dragon", up, None)
+assert "📈 Prezzo salito di recente" in msg and "13,00 €" in msg and "mediana NM" in msg, msg
+low = rise_run(True, 8, 20, 21, 19)                              # occasione anche per lo storico: messaggio normale
+assert len(low) == 1 and low[0]["ref"] == 13 and low[0]["usual_ref"] is None, low
+cheap_hist = {"1:1st:NM": {d: 110 for d in rise_hist["1:1st:NM"]}}
+assert rise_run(True, 1.0, 2.0, 2.1, 1.9, hist=cheap_hist) == []  # economiche: escluse
+print("PREZZO SALITO DI RECENTE OK")
