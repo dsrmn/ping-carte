@@ -42,7 +42,10 @@
   },
   "notifications": {
     "max_messages_per_run": 500,
-    "renotify_if_cheaper_pct": 10,
+    "renotify_if_cheaper_pct": 3,
+    "repeat_after_days": 7,
+    "repeat_cheap": false,
+    "repeat_hour": 9,
     "forget_after_days": 60,
     "cheap_below_eur": 1.5,
     "cheap_digest_every_min": 120,

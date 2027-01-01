@@ -946,7 +946,7 @@ v_rows = [verifica.pack(prod(i, 1, x)) for i, x in enumerate((12, 20, 21, 19), 1
 v_photo = {"start": state.now().timestamp(), "expansion": {"100": {"1": v_rows}}, "version": {},
            "expansions_total": 1, "versions_wanted": 0, "rate_limited": 0}
 def v_state(sent=None, maxid=4):
-    return {"cooldown": 10800, "cheap_below": 1.5, "sent": sent or {}, "history": {}, "bot": {"overrides": {}}, "pending": {},
+    return {"renotify_pct": 3, "cooldown": 10800, "cheap_below": 1.5, "sent": sent or {}, "history": {}, "bot": {"overrides": {}}, "pending": {},
             "scan": {"maxid": {"1": maxid}, "last": {"1": state.now().timestamp()}}}
 def v_missed(before, after=None, photo=v_photo):
     return [x["alert_key"] for x in verifica.build_report(photo, v_index, v_cfg, before, after or before)[1]]
@@ -1026,3 +1026,34 @@ for rich in (True, False):
     monitor.Notifier(tg_r, cfg_m, {"paused": False}, sa_r, pend_r, {}, True).flush({"X": [dict(d1)]}, {}, {})
     assert len(tg_r.sent) == 1 and ("<table" in tg_r.sent[0]) == rich and list(sa_r) == ["1:1"], tg_r.sent
 print("AVVISI STRUTTURATI OK")
+
+# --- Inserzione già segnalata: torna solo se cala o dopo 7 giorni interi ------
+day = lambda n: (state.now() - timedelta(days=n)).date().isoformat()
+rp_cfg = dict(mute_cfg, renotify_pct=3, repeat_days=7, repeat_cheap=False)
+reason = lambda p, n, price, **kw: monitor.repeat_reason({"p": p, "d": day(n)}, price, dict(rp_cfg, **kw))
+assert reason(1200, 0, 12.0) is None and reason(1200, 7, 12.0) is None       # meno di 7 giorni interi
+assert reason(1200, 8, 12.0) == "ancora" and reason(1200, 8, 11.0) == "ribasso"
+assert reason(1200, 1, 11.0) == "ribasso" and reason(1200, 1, 11.9) is None  # sotto il 3%: cambio del dollaro
+assert reason(30, 1, 0.29) is None and reason(30, 1, 0.27) == "ribasso"      # 1 centesimo non conta
+assert reason(100, 30, 1.0) is None and reason(100, 30, 1.0, repeat_cheap=True) == "ancora"
+def rp_run(n, price=12):
+    prods = {1: [prod(i, 1, x) for i, x in enumerate((price, 20, 21, 19), 1)]}
+    sent_n = {"1:1": {"p": 1200, "d": day(n), "n": "Dark Armed Dragon", "s": 40}}
+    return monitor.check_expansion(mute_exp, prods, rp_cfg, sent_n, {}, {"listings": 0, "ct_zero": 0}), sent_n
+assert rp_run(3)[0].get("Dark Armed Dragon", []) == []
+found_r, sent_r = rp_run(8)
+pend_r, tg_r = {"cheap": {}, "held": {}}, TgFinto(rich=True)
+cfg_r = {"notifications": {"cheap_below_eur": 1.5, "card_cooldown_min": 0, "repeat_hour": 0}, "deal_criteria": {"big_saving_eur": 10}}
+def notif_r(tg): return monitor.Notifier(tg, cfg_r, {"paused": False}, sent_r, pend_r, {}, True)
+notif_r(tg_r).flush(found_r, {}, {})
+assert tg_r.sent == [] and list(pend_r["repeat"]) == ["1:1"]                 # aspetta la tabella del giorno
+notif_r(tg_r).digest()
+assert len(tg_r.sent) == 1 and "Ancora in vendita dopo 7 giorni" in tg_r.sent[0] and sent_r["1:1"]["d"] == day(0)
+assert pend_r["repeat"] == {} and pend_r["last_repeat"] == day(0) and not pend_r.get("last_digest")
+pend_r["repeat"] = {"1:1": found_r["Dark Armed Dragon"][0]}
+notif_r(tg_r).digest()
+assert len(tg_r.sent) == 1                                                   # una tabella al giorno
+found_r = rp_run(8, 11)[0]
+notif_r(tg_r).flush(found_r, {}, {})
+assert len(tg_r.sent) == 2 and "Prima costava" in tg_r.sent[1] and pend_r["repeat"] == {}   # ribasso: subito
+print("INSERZIONI GIÀ SEGNALATE OK")

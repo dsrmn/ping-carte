@@ -14,7 +14,8 @@ OCCASIONE: inserzione di un venditore CT Zero (config: ct_zero_only) che costa
   - almeno discount_below_average_pct% meno del riferimento, e
   - almeno min_saving_eur in meno (evita "occasioni" da pochi centesimi).
 Un'inserzione già notificata viene segnalata di nuovo solo se il prezzo
-scende ancora di almeno notifications.renotify_if_cheaper_pct%.
+scende di almeno notifications.renotify_if_cheaper_pct%, o se è ancora in
+vendita dopo notifications.repeat_after_days giorni (tabella, una volta al giorno).
 
 Una volta al giorno (dopo daily_summary.hour) arriva un riepilogo con le
 carte salite o scese di più nell'ultima settimana.
@@ -151,6 +152,23 @@ def edition_key(product):
     if fe is False or str(fe).lower() in ("false", "0", "no"):
         return "unl"
     return "?"
+
+
+def repeat_reason(previous, price, settings):
+    """Un'inserzione già segnalata torna per due motivi soli: "ribasso" (prezzo
+    sceso almeno di renotify_pct% rispetto all'ultimo messaggio; 1 centesimo
+    non conta, è il cambio del dollaro) o "ancora" (più di repeat_days giorni
+    interi dal messaggio; le economiche solo con repeat_cheap). None: niente."""
+    prev_cents, cents = previous.get("p"), int(round(price * 100))
+    if not prev_cents:
+        return None
+    if prev_cents - cents >= 2 and cents <= prev_cents * (1 - settings["renotify_pct"] / 100):
+        return "ribasso"
+    days = settings.get("repeat_days", 0)
+    if days and (price >= settings.get("cheap_below", 0) or settings.get("repeat_cheap")):
+        if (previous.get("d") or today()) < (now() - timedelta(days=days)).date().isoformat():
+            return "ancora"
+    return None
 
 
 def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, history, d, near,
@@ -302,12 +320,12 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
                 previous["p"] = int(round(price * 100))
                 continue
             previous = None
-        cheaper_than = None
+        cheaper_than = reason = None
         if previous is not None:
-            prev_cents = previous.get("p")
-            if not prev_cents or price * 100 > prev_cents * (1 - settings["renotify_pct"] / 100):
+            reason = repeat_reason(previous, price, settings)
+            if reason is None:
                 continue
-            cheaper_than = prev_cents / 100
+            cheaper_than = previous["p"] / 100 if reason == "ribasso" else None
         found.append(listing_info(p, price, bp_id, bp, exp) | {
             "ref": round(ref, 2),
             "ref_is_history": from_hist,
@@ -316,6 +334,7 @@ def deals_for_group(bp_id, bp, exp, edition, eligible, settings, sent_alerts, hi
             "discount": discount,
             "n_listings": n_ref,
             "cheaper_than": cheaper_than,
+            "repeat": reason == "ancora",
             "alert_key": alert_key,
         })
     return found
@@ -383,12 +402,12 @@ def wishlist_hits(bp_id, bp, exp, eligible, settings, wishlist, sent_alerts):
             continue
         key = f"w:{bp_id}:{p.get('id')}"
         previous = sent_alerts.get(key)
-        cheaper_than = None
+        cheaper_than = reason = None
         if previous is not None:
-            prev_cents = previous.get("p")
-            if not prev_cents or price * 100 > prev_cents * (1 - settings["renotify_pct"] / 100):
+            reason = repeat_reason(previous, price, settings)
+            if reason is None:
                 continue
-            cheaper_than = prev_cents / 100
+            cheaper_than = previous["p"] / 100 if reason == "ribasso" else None
         hits.append(listing_info(p, price, bp_id, bp, exp) | {
             "target": w["max"], "cheaper_than": cheaper_than, "alert_key": key, "discount": 0})
     return hits
@@ -565,7 +584,8 @@ def clean_pending(pending, seen_ids, nowt, max_hours):
         if bp_id in seen_ids and pid not in seen_ids[bp_id]:
             return False
         return nowt - x.get("_t", nowt) <= max_hours * 3600
-    pending["cheap"] = {k: x for k, x in pending["cheap"].items() if keep(k, x)}
+    for kind in ("cheap", "repeat"):
+        pending[kind] = {k: x for k, x in pending.get(kind, {}).items() if keep(k, x)}
     for kind in ("held", "wishes", "scarce"):
         group = pending.setdefault(kind, {})
         for card in list(group):
@@ -577,6 +597,7 @@ def clean_pending(pending, seen_ids, nowt, max_hours):
 def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, nowt):
     """Decide cosa mandare subito. Ritorna {carta: [occasioni]} da mandare ora;
     il resto va in pending:
+      - occasioni già segnalate e ancora in vendita -> tabella una volta al giorno;
       - occasioni sotto cheap_below_eur (non 🔥) -> riepilogo carte economiche;
       - carte già avvisate da meno di card_cooldown_min minuti -> trattenute e
         mandate tutte insieme a fine attesa (le 🔥 partono comunque subito);
@@ -593,7 +614,10 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
         for x in deals:
             x["card"], x["_t"] = card, int(nowt)
             key = x["alert_key"]
-            if is_big(x, big_saving):
+            pending.setdefault("repeat", {}).pop(key, None)
+            if x.get("repeat"):
+                pending["repeat"][key] = x
+            elif is_big(x, big_saving):
                 plan.setdefault(card, []).append(x)
             elif x["price"] < cheap_below:
                 old = pending["cheap"].get(key)
@@ -720,7 +744,7 @@ TABLE_MAX_ROWS = 120      # limiti di Telegram: 500 blocchi (righe comprese) e 3
 TABLE_MAX_CHARS = 30000
 
 
-def format_cheap_table(cheap):
+def format_cheap_table(cheap, heading="🪙 Carte economiche"):
     """Le occasioni sulle carte economiche come tabella vera di Telegram,
     dagli sconti più alti. Le copie della stessa versione nello stesso stato
     stanno in una riga sola, con tutti i prezzi. Poche colonne e strette, per
@@ -734,7 +758,7 @@ def format_cheap_table(cheap):
     for (card, _, _), copies in groups.items():
         best[card] = max(best.get(card, 0), copies[0][1]["discount"])
     rows = sorted(groups.items(), key=lambda kv: (-best[kv[0][0]], kv[0][0], -kv[1][0][1]["discount"], kv[0]))
-    title = f"🪙 Carte economiche · {len(cheap)} occasion{'e' if len(cheap) == 1 else 'i'}"
+    title = f"{heading} · {len(cheap)} occasion{'e' if len(cheap) == 1 else 'i'}"
     head = ("<table bordered striped compact><tr><th align=\"left\">Carta</th><th align=\"left\">Versione</th>"
             "<th align=\"right\">Prezzo</th><th align=\"right\">Valore</th><th align=\"right\">Sconto</th></tr>")
     body, keys, size = [], [], len(head) + 200
@@ -758,7 +782,7 @@ def format_cheap_table(cheap):
     return f"<p><b>{title}</b></p>{head}{''.join(body)}</table>{rest}".replace(" €", "\u00a0€"), keys
 
 
-def format_cheap_digest(cheap):
+def format_cheap_digest(cheap, heading="🪙 Carte economiche"):
     """Un messaggio con le occasioni sulle carte economiche, una riga per carta.
     Ritorna (testo, chiavi delle occasioni entrate nel messaggio)."""
     by_card = {}
@@ -766,7 +790,8 @@ def format_cheap_digest(cheap):
         by_card.setdefault(x["card"], []).append((key, x))
     rows = sorted(by_card.items(), key=lambda kv: -max(x["discount"] for _, x in kv[1]))
     n_all = len(cheap)
-    head = (f"🪙 <b>Carte economiche</b> · {n_all} occasion{'e' if n_all == 1 else 'i'} "
+    icon, name = heading.split(" ", 1)
+    head = (f"{icon} <b>{name}</b> · {n_all} occasion{'e' if n_all == 1 else 'i'} "
             f"su {len(by_card)} cart{'a' if len(by_card) == 1 else 'e'}")
     lines, keys = [head], []
     for i, (card, xs) in enumerate(rows):
@@ -1315,42 +1340,51 @@ class Notifier:
         return {card: list(items.values()) for card, items in merged.items() if items}
 
     def digest(self):
-        """Riepilogo delle carte economiche, al massimo ogni cheap_digest_every_min.
-        Se non ci stanno in un messaggio se ne mandano fino a 3; il resto
-        aspetta il prossimo riepilogo."""
-        pending = self.pending
-        # carte silenziate con 🔕 dopo che le loro occasioni economiche erano
-        # già in attesa: non devono arrivare nemmeno nel riepilogo
+        """Riepilogo delle carte economiche, al massimo ogni cheap_digest_every_min,
+        e una volta al giorno (dalle repeat_hour) quello delle occasioni già
+        segnalate più di repeat_after_days giorni fa e ancora in vendita."""
+        pending, notif = self.pending, self.notif
+        # carte silenziate con 🔕 dopo che le loro occasioni erano già in attesa:
+        # non devono arrivare nemmeno nei riepiloghi
         silenced = silenced_cards(self.bot_state)
-        pending["cheap"] = {k: x for k, x in pending["cheap"].items()
-                            if str(x.get("card", "")).lower() not in silenced}
-        every = self.notif.get("cheap_digest_every_min", 120) * 60
-        if not pending["cheap"] or time.time() - (pending.get("last_digest") or 0) < every:
-            return
-        sent_any = False
+        for kind in ("cheap", "repeat"):
+            pending[kind] = {k: x for k, x in pending.get(kind, {}).items()
+                             if str(x.get("card", "")).lower() not in silenced}
+        every = notif.get("cheap_digest_every_min", 120) * 60
+        if time.time() - (pending.get("last_digest") or 0) >= every and self._tables("cheap", "🪙 Carte economiche"):
+            pending["last_digest"] = int(time.time())
+        if now().hour >= notif.get("repeat_hour", 9) and pending.get("last_repeat") != today():
+            heading = f"🔁 Ancora in vendita dopo {notif.get('repeat_after_days', 7)} giorni"
+            if self._tables("repeat", heading):
+                pending["last_repeat"] = today()
+
+    def _tables(self, kind, heading):
+        """Manda in tabella le occasioni in attesa di quel tipo. Se non ci stanno
+        in un messaggio se ne mandano fino a 3; il resto aspetta il prossimo
+        riepilogo. True se ne è partito almeno uno."""
+        pending, sent_any = self.pending, False
         for _ in range(3):
             # stesso limite di messaggi per giro delle altre notifiche
-            if not pending["cheap"] or not self._room():
+            if not pending[kind] or not self._room():
                 break
-            table, keys = format_cheap_table(pending["cheap"])
+            table, keys = format_cheap_table(pending[kind], heading)
             pending["last_digest_format"] = "tabella"
             if not self.tg.send_rich(table):
                 # tabella rifiutata da Telegram: lo stesso riepilogo come testo
-                text, keys = format_cheap_digest(pending["cheap"])
+                text, keys = format_cheap_digest(pending[kind], heading)
                 pending["last_digest_format"] = "testo"
                 if not self.tg.send(text):
                     break
             self.msgs += 1
             sent_any = True
             for key in keys:
-                x = pending["cheap"].pop(key)
+                x = pending[kind].pop(key)
                 self.sent_alerts[key] = alert_record(x, x["card"], x["discount"])
             self.total += len(keys)
-            print(f"  -> Riepilogo carte economiche: {len(keys)} occasioni")
+            print(f"  -> {heading}: {len(keys)} occasioni")
             if not self.dry_run:
                 time.sleep(1)
-        if sent_any:
-            pending["last_digest"] = int(time.time())
+        return sent_any
 
 
 def build_settings(config, bot_state):
@@ -1371,6 +1405,8 @@ def build_settings(config, bot_state):
         "min_condition_rank": condition_rank(config.get("min_condition", "Moderately Played")),
         "min_history_days": ph.get("min_days_for_reference", 7),
         "renotify_pct": notif.get("renotify_if_cheaper_pct", 10),
+        "repeat_days": notif.get("repeat_after_days", 7),
+        "repeat_cheap": notif.get("repeat_cheap", False),
         "rising_enabled": config.get("rising_prices", {}).get("enabled", True),
         "cheap_below": notif.get("cheap_below_eur", 1.5),
         "scarce_enabled": config.get("new_uploads", {}).get("few_listings", True),
