@@ -13,6 +13,9 @@ on:
 # Cardtrader e non si supera il suo limite di richieste.
 # La prova "freschezza" è leggera (meno di 1 richiesta al secondo): gira in
 # parallelo al monitor senza superare il limite di Cardtrader.
+permissions:
+  contents: write
+
 concurrency:
   group: verifica-occasioni
   cancel-in-progress: false
@@ -40,10 +43,10 @@ jobs:
           CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
           CARD: ${{ inputs.card }}
         run: python audit_snapshot.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: audit
-          path: |
-            audit.json.gz
-            stato/*.json
-          retention-days: 7
+      - name: Salva la fotografia nel ramo verifica-dati (un solo commit)
+        run: |
+          mkdir dati && cp audit.json.gz dati/ && cp -r stato dati/stato && rm -rf dati/stato/.git dati/stato/pagina
+          export GIT_WORK_TREE="$PWD/dati" GIT_INDEX_FILE="$PWD/.git/dati-index"
+          git add -A
+          c=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit-tree "$(git write-tree)" -m "Dati della verifica")
+          git push -f origin "$c:refs/heads/verifica-dati"
