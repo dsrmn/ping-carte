@@ -1,42 +1,19 @@
 name: Diagnosi
-
-# Spiega perché il bot segnala o scarta le inserzioni. Non manda messaggi.
 on:
   workflow_dispatch:
-    inputs:
-      card:
-        description: "Nome inglese di una carta (vuoto = riepilogo su tutte)"
-        required: false
-        default: ""
-
-# Nella stessa coda del monitor: così le due cose non chiedono insieme a
-# Cardtrader e non si supera il suo limite di richieste.
-# La prova "freschezza" è leggera (meno di 1 richiesta al secondo): gira in
-# parallelo al monitor senza superare il limite di Cardtrader.
 concurrency:
-  group: ${{ inputs.card == 'freschezza' && 'freschezza' || 'monitor' }}
-  cancel-in-progress: false
-
+  group: prova-messaggi
 jobs:
-  diagnose:
+  prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      STATE_DIR: stato
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Scarica gli stati
-        continue-on-error: true
-        uses: actions/checkout@v5
-        with:
-          ref: stato
-          path: stato
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Diagnosi
-        env:
-          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
-          CARD: ${{ inputs.card }}
-        run: python diagnose.py --card "$CARD"
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python prova_messaggi.py
