@@ -94,10 +94,25 @@ da `notifications.cheap_below_eur` in su.
 ## Pagina web
 
 A ogni giro il bot rifà una pagina: occasioni al giorno, andamento del
-prezzo di una carta, rialzi e ribassi della settimana, ultime occasioni.
+prezzo di una carta, registro dei prezzi con rialzi e ribassi, ultime occasioni.
 Si apre su https://raw.githack.com/dsrmn/ping-carte/stato/pagina/index.html
 (i file stanno nel ramo `stato`, cartella `pagina/`; non serve attivare
 nulla). La pagina è pubblica come il repository; gli acquisti non ci sono.
+
+## Registro dei prezzi
+
+`registro.py` conserva per sempre i prezzi analizzati (lo storico del bot,
+`price_history.json`, tiene solo `price_history.keep_days` giorni). I file
+stanno nel ramo `stato`, cartella `pagina/registro/`, e si scaricano dalla
+pagina web:
+- `prezzi-AAAA-MM.csv`: un file al mese, una riga per versione, edizione e
+  condizione (Near Mint oppure tutte), una colonna al giorno;
+- `tendenze.csv`: prezzo di adesso e variazione a 7, 30 e 90 giorni.
+
+Il trend confronta la mediana degli ultimi giorni con quella di pochi giorni
+intorno alla data di confronto, così un solo giorno strano non conta. Le
+variazioni di oltre 10 volte si scartano come errori. Sono prezzi chiesti dai
+venditori, non vendite concluse.
 
 ## Lista desideri
 

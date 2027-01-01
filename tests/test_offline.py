@@ -676,8 +676,42 @@ dd = dashboard.build()
 assert dd["history"] and dd["alerts"] and "1" in dd["cards"], list(dd)
 k = next(iter(dd["history"]))
 assert k.count(":") == 1 and isinstance(dd["history"][k][0], int)
+assert isinstance(dd["trends"], list) and dd["files"] == []
 assert all(len(a) == 9 and not a[0].startswith(("n", "w")) for a in dd["alerts"]), dd["alerts"]
 print("PAGINA WEB OK")
+
+# --- registro permanente dei prezzi e trend -------------------------------------
+import tempfile
+import registro
+from datetime import date
+def rdays(today, n, cents): return {(today - timedelta(days=i)).isoformat(): cents(i) for i in range(n)}
+rnames = {"1": ["Dark Armed Dragon", "Phantom Darkness", "PTDN", "Secret Rare", ""]}
+with tempfile.TemporaryDirectory() as rd:
+    t1 = date(2027, 3, 1)
+    h1 = {"1:1st": rdays(t1, 40, lambda i: 5000), "1:1st:NM": rdays(t1, 40, lambda i: 2050 if i < 5 else 1000),
+          "1:1st:SP": rdays(t1, 40, lambda i: 800)}
+    s1 = registro.update(rd, h1, rnames, t1)
+    assert s1 == {k: h1[k] for k in ("1:1st", "1:1st:NM")}, s1                     # SP fuori, centesimi intatti
+    assert sorted(os.listdir(rd)) == ["prezzi-2027-01.csv", "prezzi-2027-02.csv", "prezzi-2027-03.csv"]
+    assert registro.trends(s1, t1) == [["1", "1st", "NM", 2050, 1000, 1000, None]]  # NM preferita
+    # due mesi dopo il bot ha dimenticato i giorni vecchi e la carta non è più
+    # nell'indice: il registro tiene prezzi e descrizione
+    t2 = date(2027, 5, 1)
+    s2 = registro.update(rd, {"1:1st:NM": rdays(t2, 64, lambda i: 3000)}, {}, t2)
+    feb = registro.read_month(os.path.join(rd, "prezzi-2027-02.csv"))["1:1st:NM"]
+    assert feb[0][1] == "Dark Armed Dragon" and feb[1]["2027-02-10"] == 1000 and len(feb[1]) == 28, feb
+    assert registro.changes(s2["1:1st:NM"], t2) == (3000, {7: 3000, 30: 3000, 90: 1000})
+    registro.write_trends(rd, registro.trends(s2, t2), rnames)
+    with open(os.path.join(rd, "tendenze.csv"), encoding="utf-8-sig") as f:
+        assert "30,00;30,00;0;30,00;0;10,00;200" in f.read()
+# giorni con i prezzi sbagliati di un venditore: fuori solo i valori gonfiati
+assert registro.clean({"2026-12-29": 2349, "2026-12-30": 196901, "2026-12-31": 2400, "2027-01-03": 9000}) == {
+    "2026-12-29": 2349, "2026-12-31": 2400, "2027-01-03": 9000}
+# un salto di oltre 10 volte è un errore, non un trend; un solo giorno non basta
+assert registro.changes(rdays(t1, 20, lambda i: 100 if i < 5 else 20000), t1) == (100, {})
+assert registro.changes(rdays(t1, 1, lambda i: 100), t1) == (None, {})
+assert registro.split_key("5") == ("5", "", "") and registro.split_key("5:NM") == ("5", "", "NM")
+print("REGISTRO PREZZI E TREND OK")
 
 # --- nuovi caricamenti con poche/nessun'altra inserzione ----------------------
 exp_s = {"name": "Phantom Darkness", "code": "ptdn",
