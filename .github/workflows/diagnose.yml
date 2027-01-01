@@ -14,13 +14,13 @@ on:
 # La prova "freschezza" è leggera (meno di 1 richiesta al secondo): gira in
 # parallelo al monitor senza superare il limite di Cardtrader.
 concurrency:
-  group: ${{ inputs.card == 'freschezza' && 'freschezza' || 'monitor' }}
+  group: verifica-occasioni
   cancel-in-progress: false
 
 jobs:
   diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     env:
       STATE_DIR: stato
     steps:
@@ -39,4 +39,11 @@ jobs:
         env:
           CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
           CARD: ${{ inputs.card }}
-        run: python diagnose.py --card "$CARD"
+        run: python audit_snapshot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit
+          path: |
+            audit.json.gz
+            stato/*.json
+          retention-days: 7
