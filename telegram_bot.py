@@ -121,14 +121,17 @@ class Telegram:
             return False
         return True
 
-    def send_rich(self, content, _retry=True):
+    def send_rich(self, content, buttons=None, _retry=True):
         """Messaggio "ricco" (tabelle, titoli: Bot API 10.1, giugno 2026).
         True se inviato; False se rifiutato, così chi chiama può mandare testo."""
         if self.dry_run:
             print("----- [dry-run] messaggio Telegram con tabella -----\n" + content + "\n")
             return True
+        extra = {}
+        if buttons:
+            extra["reply_markup"] = {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in buttons]]}
         try:
-            resp = self._call("sendRichMessage", chat_id=self.chat_id, rich_message={"html": content})
+            resp = self._call("sendRichMessage", chat_id=self.chat_id, rich_message={"html": content}, **extra)
         except requests.RequestException as e:
             print(f"  ! Errore invio tabella Telegram: {e}")
             return False
@@ -138,9 +141,10 @@ class Telegram:
             except (ValueError, KeyError, TypeError):
                 wait = 5
             time.sleep(min(max(wait, 1), 60))
-            return self.send_rich(content, _retry=False)
+            return self.send_rich(content, buttons, _retry=False)
         if resp.status_code != 200:
-            print(f"  ! Tabella rifiutata da Telegram: {resp.status_code} {resp.text[:300]}")
+            self.last_error = f"{resp.status_code} {resp.text[:300]}"
+            print(f"  ! Tabella rifiutata da Telegram: {self.last_error}")
             return False
         return True
 

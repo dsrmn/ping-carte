@@ -712,7 +712,7 @@ def format_deals_rich(card_name, deals, popularity, big_saving=0):
                      f"<img src=\"{html.escape(deals[0]['image'], quote=True)}\"/></details>")
     if foot:
         parts.append(f"<footer>{foot}</footer>")
-    return "".join(parts)
+    return "".join(parts).replace(" €", "\u00a0€")
 
 
 TABLE_MAX_ROWS = 120      # limiti di Telegram: 500 blocchi (righe comprese) e 32768 caratteri
@@ -740,7 +740,7 @@ def format_cheap_table(cheap):
         keys.append(key)
         size += len(row)
     rest = f"<p>…e altre {len(rows) - len(keys)} nel prossimo messaggio</p>" if len(keys) < len(rows) else ""
-    return f"<p><b>{title}</b></p>{head}{''.join(body)}</table>{rest}", keys
+    return f"<p><b>{title}</b></p>{head}{''.join(body)}</table>{rest}".replace(" €", "\u00a0€"), keys
 
 
 def format_cheap_digest(cheap):
