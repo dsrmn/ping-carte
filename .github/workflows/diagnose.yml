@@ -1,42 +1,30 @@
 name: Diagnosi
-
-# Spiega perché il bot segnala o scarta le inserzioni. Non manda messaggi.
 on:
   workflow_dispatch:
     inputs:
-      card:
-        description: "Nome inglese di una carta (vuoto = riepilogo su tutte)"
-        required: false
-        default: ""
-
-# Nella stessa coda del monitor: così le due cose non chiedono insieme a
-# Cardtrader e non si supera il suo limite di richieste.
-# La prova "freschezza" è leggera (meno di 1 richiesta al secondo): gira in
-# parallelo al monitor senza superare il limite di Cardtrader.
+      passo:
+        default: immagini
+permissions:
+  contents: write
 concurrency:
-  group: ${{ inputs.card == 'freschezza' && 'freschezza' || 'monitor' }}
-  cancel-in-progress: false
-
+  group: prova-foto
 jobs:
-  diagnose:
+  prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      STATE_DIR: stato
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Scarica gli stati
-        continue-on-error: true
-        uses: actions/checkout@v5
-        with:
-          ref: stato
-          path: stato
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Diagnosi
+      - if: inputs.passo == 'immagini'
+        run: |
+          python prova_foto.py immagini
+          git config user.name prova && git config user.email prova@users.noreply.github.com
+          git checkout -q --orphan prova-foto-img && git rm -rqf . && git add -f img && git commit -qm img && git push -qf origin prova-foto-img
+      - if: inputs.passo == 'invia'
         env:
-          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
-          CARD: ${{ inputs.card }}
-        run: python diagnose.py --card "$CARD"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python prova_foto.py invia
