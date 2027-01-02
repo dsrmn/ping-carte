@@ -595,14 +595,17 @@ def clean_pending(pending, seen_ids, nowt, max_hours):
                 del group[card]
 
 
-def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, nowt):
+def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, nowt, routes=None):
     """Decide cosa mandare subito. Ritorna {carta: [occasioni]} da mandare ora;
     il resto va in pending:
       - occasioni già segnalate e ancora in vendita -> tabella una volta al giorno;
       - occasioni sotto cheap_below_eur (non 🔥) -> riepilogo carte economiche;
       - carte già avvisate da meno di card_cooldown_min minuti -> trattenute e
         mandate tutte insieme a fine attesa (le 🔥 partono comunque subito);
-      - carte silenziate con 🔕 -> ignorate."""
+      - carte silenziate con 🔕 -> ignorate.
+    routes (facoltativo, un Counter) conta dove è finita ogni occasione trovata,
+    per il riepilogo nel log del giro."""
+    routes = Counter() if routes is None else routes
     cheap_below = notif.get("cheap_below_eur", 1.5)
     cooldown = notif.get("card_cooldown_min", 180) * 60
     silenced = silenced_cards(bot_state)
@@ -610,6 +613,7 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
     plan = {}
     for card, deals in deals_by_card.items():
         if card.lower() in silenced:
+            routes["silenziate"] += len(deals)
             continue
         in_cooldown = card in last_msg and nowt - last_msg[card] < cooldown
         for x in deals:
@@ -618,17 +622,22 @@ def plan_notifications(deals_by_card, pending, bot_state, notif, big_saving, now
             pending.setdefault("repeat", {}).pop(key, None)
             if x.get("repeat"):
                 pending["repeat"][key] = x
+                routes["ancora"] += 1
             elif is_big(x, big_saving):
                 plan.setdefault(card, []).append(x)
+                routes["subito"] += 1
             elif x["price"] < cheap_below:
                 old = pending["cheap"].get(key)
                 if old is None or x["price"] < old["price"]:
                     pending["cheap"][key] = x
+                routes["economiche"] += 1
             elif in_cooldown and not x.get("cheaper_than"):
                 # i ribassi di un'inserzione già segnalata partono comunque subito
                 pending["held"].setdefault(card, {}).setdefault(key, x)
+                routes["trattenute"] += 1
             else:
                 plan.setdefault(card, []).append(x)
+                routes["subito"] += 1
     # carte con occasioni trattenute e attesa finita: si mandano insieme
     for card, held in list(pending["held"].items()):
         if card.lower() in silenced:
@@ -1221,6 +1230,7 @@ class Notifier:
         self.max_msgs = self.notif.get("max_messages_per_run", 30)
         self.big_saving = config["deal_criteria"].get("big_saving_eur", 0)
         self.msgs = self.total = self.found = self.fails = 0
+        self.routes = Counter()   # dove sono finite le occasioni trovate (solo per il log)
         self.limit_said = False
 
     def _room(self):
@@ -1289,7 +1299,8 @@ class Notifier:
             print(f"  -> Nuovo caricamento (poche inserzioni): {card} ({len(items)})")
         # Infine le occasioni: subito, nel riepilogo economiche o trattenute
         big_saving = self.big_saving
-        plan = plan_notifications(deals_by_card, self.pending, self.bot_state, self.notif, big_saving, time.time())
+        plan = plan_notifications(deals_by_card, self.pending, self.bot_state, self.notif, big_saving, time.time(),
+                                  self.routes)
 
         def priority(kv):
             # prima le occasioni 🔥 (risparmio più alto), poi gli sconti "credibili"
@@ -1396,6 +1407,23 @@ class Notifier:
             if not self.dry_run:
                 time.sleep(1)
         return sent_any
+
+
+ROUTE_LABELS = (
+    ("subito", "da mandare subito"),
+    ("economiche", "nel riepilogo carte economiche"),
+    ("ancora", "già segnalate da più di {days} giorni, nella tabella del mattino"),
+    ("trattenute", "trattenute per l'attesa sulla carta"),
+    ("silenziate", "di carte silenziate"),
+)
+
+
+def routes_note(routes, days=7):
+    """" · di cui: 3 da mandare subito, 160 già segnalate ..." per il log del
+    giro. Prima il log diceva "mandate subito" anche quando nessuna partiva,
+    perché quasi tutte erano già segnalate e aspettavano la tabella del mattino."""
+    parts = [f"{routes[k]} {label.format(days=days)}" for k, label in ROUTE_LABELS if routes.get(k)]
+    return f" · di cui: {', '.join(parts)}" if parts else ""
 
 
 def build_settings(config, bot_state):
@@ -1614,7 +1642,7 @@ def main():
             print("ATTENZIONE: nessuna inserzione riconosciuta come CT Zero: controlla is_ct_zero() "
                   "con i campi stampati sopra.")
 
-        print(f"Occasioni trovate in questo giro: {notifier.found} (mandate subito, appena trovate)")
+        print(f"Occasioni trovate in questo giro: {notifier.found}{routes_note(notifier.routes, notif.get("repeat_after_days", 7))}")
         if bot_state["paused"]:
             print("Bot in pausa: nessuna notifica inviata.")
         else:

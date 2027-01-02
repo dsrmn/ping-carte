@@ -2,6 +2,7 @@
 Uso: python tests/test_offline.py"""
 import json, os, shutil, sys, tempfile
 from datetime import timedelta
+from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import build_card_index, monitor, telegram_bot, state  # noqa: E402
@@ -1098,3 +1099,23 @@ telegram_bot.requests.post = old_post
 sent_rich = json.loads(posts[0][1]["data"]["rich_message"])
 assert sent_rich["media"][0]["id"] == "carta" and posts[0][1]["files"]["foto"][1] == b"jpg" and "inline_keyboard" in posts[0][1]["data"]["reply_markup"]
 print("FOTO IN CIMA OK")
+
+# --- Log del giro: dove finiscono le occasioni trovate ----------------------
+# (il log diceva "mandate subito" anche quando nessuna partiva: erano già
+# segnalate e aspettavano la tabella del mattino)
+routes_t = Counter()
+pend_t = {"cheap": {}, "held": {}}
+bs_t = {"card_last_msg": {"Dark Hole": 1000}, "silenced": {"rescue cat": "2999-01-01"}}
+deals_t = {"Dark Hole": [deal("9:1", 3.0, 5.0), deal("9:2", 0.5, 1.0), deal("9:3", 20.0, 40.0),
+                         deal("9:4", 3.0, 6.0, repeat=True)],
+           "Mirror Force": [deal("8:1", 4.0, 6.0)], "Rescue Cat": [deal("7:1", 4.0, 6.0)]}
+monitor.plan_notifications(deals_t, pend_t, bs_t, notif, 10, 1000 + 600, routes_t)
+assert routes_t == {"subito": 2, "economiche": 1, "ancora": 1, "trattenute": 1, "silenziate": 1}, routes_t
+assert sum(routes_t.values()) == sum(len(v) for v in deals_t.values())
+note_t = monitor.routes_note(routes_t, 7)
+assert note_t.startswith(" · di cui: 2 da mandare subito, 1 nel riepilogo") and "più di 7 giorni" in note_t, note_t
+assert monitor.routes_note(Counter()) == ""
+# senza contatore funziona come prima
+assert sorted(monitor.plan_notifications({"Mirror Force": [deal("8:2", 4.0, 6.0)]}, {"cheap": {}, "held": {}},
+                                         {}, notif, 10, 5000)) == ["Mirror Force"]
+print("LOG DEL GIRO OK")
