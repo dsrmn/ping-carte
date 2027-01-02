@@ -90,6 +90,9 @@ da `notifications.cheap_below_eur` in su.
   dallo storico. Stessi filtri delle occasioni (CT Zero, Stati Uniti/Canada).
   Si spegne con `new_uploads.few_listings: false`; `new_uploads.min_price_eur`
   imposta un prezzo minimo.
+- In cima a ogni occasione c'è la **foto piccola** della carta (`foto.py`): una
+  striscia larga e bassa composta dal bot. Se l'immagine non si scarica,
+  l'avviso parte lo stesso, con la foto in "Mostra la carta".
 - Sotto ogni messaggio: **✅ Comprata** (segna l'acquisto) e **🔕 Silenzia 7 gg**
   (niente avvisi su quella carta per 7 giorni).
 
