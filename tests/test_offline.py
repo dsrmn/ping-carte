@@ -7,6 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import build_card_index, monitor, telegram_bot, state  # noqa: E402
 
+monitor.card_strip = lambda url: None   # niente scaricamenti nei test
+
 
 def prod(pid, bp, eur, country="US", cond="Near Mint", rarity="Secret Rare", hub=True):
     return {"id": pid, "blueprint_id": bp, "price": {"cents": int(round(eur * 100)), "currency": "EUR"},
@@ -56,7 +58,7 @@ class FakeTG:
         self.updates = []
     images = []
     buttons = []
-    def send_rich(self, content, buttons=None): return False   # tabella rifiutata: si prova il riepilogo come testo
+    def send_rich(self, content, buttons=None, photo=None): return False   # tabella rifiutata: si prova il riepilogo come testo
     def send(self, text, image_url=None, buttons=None):
         EVENTS.append(("tg", text[:1]))
         FakeTG.sent.append(text)
@@ -534,7 +536,7 @@ assert pend["cheap"] == {} and "9:1" in pend["held"]["Dark Hole"], pend
 # restano in attesa e partono al prossimo invio (prima si perdevano)
 class TgFinto:
     def __init__(self, ok=True, rich=False): self.ok, self.rich, self.sent = ok, rich, []
-    def send_rich(self, content, buttons=None):
+    def send_rich(self, content, buttons=None, photo=None):
         if self.rich: self.sent.append(content)
         return self.rich
     def send(self, text, image_url=None, buttons=None):
@@ -1058,6 +1060,45 @@ found_r = rp_run(8, 11)[0]
 notif_r(tg_r).flush(found_r, {}, {})
 assert len(tg_r.sent) == 2 and "Prima costava" in tg_r.sent[1] and pend_r["repeat"] == {}   # ribasso: subito
 print("INSERZIONI GIÀ SEGNALATE OK")
+
+# --- Foto piccola in cima agli avvisi; se manca o è rifiutata, senza foto -----
+import io  # noqa: E402
+import foto  # noqa: E402
+import requests  # noqa: E402
+from PIL import Image  # noqa: E402
+buf_f = io.BytesIO()
+Image.new("RGBA", (357, 520), "red").save(buf_f, "PNG")
+strip = Image.open(io.BytesIO(foto.compose_strip(buf_f.getvalue())))
+assert strip.size == (900, 300) and strip.format == "JPEG"
+assert foto.card_strip(None) is None
+def no_net(*a, **k): raise requests.ConnectionError("giù")
+old_get, foto.requests.get = foto.requests.get, no_net
+assert foto.card_strip("https://x/i.jpg") is None
+foto.requests.get = old_get
+class TgFoto(TgFinto):
+    def __init__(self, photo_ok): super().__init__(rich=True); self.photo_ok, self.photos = photo_ok, []
+    def send_rich(self, content, buttons=None, photo=None):
+        self.photos.append(photo)
+        return super().send_rich(content) if photo is None or self.photo_ok else False
+old_strip, old_sleep = monitor.card_strip, monitor.time.sleep
+monitor.time.sleep = lambda s: None
+for got, photo_ok, kind in ((b"jpg", True, "con foto"), (b"jpg", False, "strutturati"), (None, True, "strutturati")):
+    monitor.card_strip = lambda url: got
+    sa_p, pend_p, tg_p = {}, {"cheap": {}, "held": {}}, TgFoto(photo_ok)
+    monitor.Notifier(tg_p, cfg_m, {"paused": False}, sa_p, pend_p, {}, False).flush({"X": [dict(d1)]}, {}, {})
+    top = tg_p.sent[0].startswith(monitor.PHOTO_TAG)
+    assert len(tg_p.sent) == 1 and top == (kind == "con foto") and ("<details>" in tg_p.sent[0]) != top, tg_p.sent
+    assert list(pend_p["last_formats"]) == [kind] and list(sa_p) == ["1:1"], pend_p
+monitor.card_strip, monitor.time.sleep = old_strip, old_sleep
+# richiesta vera a Telegram: foto caricata insieme al messaggio, pulsanti compresi
+posts = []
+class RespOk: status_code = 200
+old_post, telegram_bot.requests.post = telegram_bot.requests.post, lambda url, **k: posts.append((url, k)) or RespOk()
+assert telegram_bot.Telegram("T", 5).send_rich(monitor.PHOTO_TAG, [("a", "b")], b"jpg")
+telegram_bot.requests.post = old_post
+sent_rich = json.loads(posts[0][1]["data"]["rich_message"])
+assert sent_rich["media"][0]["id"] == "carta" and posts[0][1]["files"]["foto"][1] == b"jpg" and "inline_keyboard" in posts[0][1]["data"]["reply_markup"]
+print("FOTO IN CIMA OK")
 
 # --- Log del giro: dove finiscono le occasioni trovate ----------------------
 # (il log diceva "mandate subito" anche quando nessuna partiva: erano già

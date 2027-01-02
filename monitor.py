@@ -34,12 +34,13 @@ from collections import Counter
 from datetime import datetime, timedelta
 
 from cardtrader_api import CardTraderClient
+from foto import card_strip
 
 from state import (CONFIG_FILE, BOT_STATE_FILE, SENT_ALERTS_FILE, HISTORY_FILE, SCAN_STATE_FILE, TZ,
                    PENDING_FILE, PURCHASES_FILE, WISHLIST_FILE, silenced_cards,
                    now, today, load_json, save_json, load_bot_state, load_sent_alerts,
                    load_wishlist, prune_sent_alerts, effective_discount, alerts_of_day)
-from telegram_bot import Telegram, process_commands
+from telegram_bot import PHOTO_TAG, Telegram, process_commands
 
 INDEX_FILE = "cards_index.json"
 INDEX_VERSION = 4
@@ -689,13 +690,15 @@ def deal_marks(d, big_saving=0):
     return marks
 
 
-def format_deals_rich(card_name, deals, popularity, big_saving=0):
+def format_deals_rich(card_name, deals, popularity, big_saving=0, photo=False):
     """Avviso strutturato: una scheda se l'occasione è una sola, una tabella se
-    sono di più. L'immagine della carta sta in una parte da aprire."""
+    sono di più. Con photo la foto piccola (foto.py, caricata con il messaggio)
+    sta in cima; senza, l'immagine della carta sta in una parte da aprire."""
     esc = lambda v: html.escape(str(v))
     deals = sorted(deals, key=lambda d: (d["discount"] >= SUSPICIOUS_DISCOUNT, -d["discount"]))
     icon = "🔥" if any(is_big(d, big_saving) for d in deals) else "🃏"
-    parts = [f"<h3>{icon} {esc(card_name)}</h3>"]
+    parts = [PHOTO_TAG] if photo else []
+    parts.append(f"<h3>{icon} {esc(card_name)}</h3>")
     rank = "⭐ " + " · ".join(f"n° {r} in {fmt}" for fmt, r in popularity) if popularity else ""
     # "1-Day Ready" è un'etichetta di Cardtrader in coda al nome: qui occupa solo spazio
     seller = lambda d: f"{flag(d.get('country') or '')}\u00a0{esc(str(d['seller']).removesuffix(' 1-Day Ready'))}".strip()
@@ -741,7 +744,7 @@ def format_deals_rich(card_name, deals, popularity, big_saving=0):
                                                      ("Valore", "right"), ("Venditore", "left")))
                      + "</tr>" + "".join(body) + "</table>")
         foot = " · ".join(f"{s} {t}" for s, t in legend.items())
-    if deals[0].get("image"):
+    if deals[0].get("image") and not photo:
         parts.append(f"<details><summary>Mostra la carta</summary>"
                      f"<img src=\"{html.escape(deals[0]['image'], quote=True)}\"/></details>")
     if foot:
@@ -1239,10 +1242,17 @@ class Notifier:
         return False
 
     def _send(self, text, image_url=None, buttons=None, rich=None):
-        # prima il formato strutturato; se Telegram lo rifiuta, lo stesso avviso come testo
-        ok = bool(rich) and self.tg.send_rich(rich, buttons)
+        # prima il formato strutturato con la foto in cima, poi senza foto; se
+        # Telegram lo rifiuta, lo stesso avviso come testo. rich(con_foto) -> html
+        ok = False
         if rich:
-            kind = "strutturati" if ok else "testo"
+            photo = None if self.dry_run else card_strip(image_url)
+            kind = "con foto"
+            ok = bool(photo) and self.tg.send_rich(rich(True), buttons, photo)
+            if not ok:
+                kind = "strutturati"
+                ok = self.tg.send_rich(rich(False), buttons)
+            kind = kind if ok else "testo"
             formats = self.pending.setdefault("last_formats", {})
             formats[kind] = int(time.time())
         ok = ok or self.tg.send(text, image_url=image_url, buttons=buttons)
@@ -1315,7 +1325,8 @@ class Notifier:
                 if not self._can_send() or not self._send(
                         format_message(card, shown, popularity.get(card), big_saving),
                         shown[0].get("image"), deal_buttons(shown[0]),
-                        rich=format_deals_rich(card, shown, popularity.get(card), big_saving)):
+                        rich=lambda photo, shown=shown: format_deals_rich(
+                            card, shown, popularity.get(card), big_saving, photo)):
                     print("  Messaggio non partito: verrà ritentato più avanti.")
                     self._keep("held", card, ordered)
                     break
